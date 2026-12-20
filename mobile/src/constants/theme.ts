@@ -1,24 +1,34 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * LIFTELY brand palette.
+ * Dark values are sampled from the approved website reference screenshot.
+ * Light mode keeps the same green identity on a clean white canvas.
  */
-
 import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#172018',
+    background: '#FFFFFF',
+    backgroundElement: '#F2F7EC',
+    backgroundSelected: '#E4F2D8',
+    textSecondary: '#657064',
+    primary: '#75B83C',
+    onPrimary: '#14200E',
+    border: '#DCE7D5',
+    surface: '#F8FBF5',
+    accent: '#75B83C',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F2F5F1',
+    background: '#0B0D0C',
+    backgroundElement: '#121614',
+    backgroundSelected: '#202B1D',
+    textSecondary: '#A0AAA2',
+    primary: '#C2F870',
+    onPrimary: '#10150C',
+    border: '#252D28',
+    surface: '#121614',
+    accent: '#C2F870',
   },
 } as const;
 
@@ -26,13 +36,9 @@ export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
