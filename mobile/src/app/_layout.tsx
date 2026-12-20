@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'react-native';
 import { useEffect } from 'react';
 
+import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import {
   ColorSchemeProvider,
@@ -20,6 +21,20 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 function RootNavigator() {
   const { user, loading } = useAuth();
   const { colorScheme } = useColorSchemePreference();
+  const palette = Colors[colorScheme === 'dark' ? 'dark' : 'light'];
+  const baseTheme = colorScheme === 'dark' ? DarkTheme : DefaultTheme;
+  const navigationTheme = {
+    ...baseTheme,
+    colors: {
+      ...baseTheme.colors,
+      primary: palette.primary,
+      background: palette.background,
+      card: palette.backgroundElement,
+      text: palette.text,
+      border: palette.border,
+      notification: palette.primary,
+    },
+  };
 
   useEffect(() => {
     if (!loading) {
@@ -28,9 +43,10 @@ function RootNavigator() {
   }, [loading]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navigationTheme}>
       <StatusBar
         barStyle={colorScheme === 'dark' ? 'light-content' : 'dark-content'}
+        backgroundColor={palette.background}
       />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={!loading && !!user}>
