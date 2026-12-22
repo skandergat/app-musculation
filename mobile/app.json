@@ -8,12 +8,14 @@
     "scheme": "liftely",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.liftely.app",
       "icon": "./assets/images/icon.png",
       "config": {
         "usesNonExemptEncryption": false
       }
     },
     "android": {
+      "package": "com.liftely.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
