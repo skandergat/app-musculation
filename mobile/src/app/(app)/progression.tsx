@@ -177,12 +177,12 @@ export default function ProgressionScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F7' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
   containerDark: { backgroundColor: '#0B0B0D' },
   cardDark: { backgroundColor: '#1C1C1E' },
   textDark: { color: '#FFFFFF' },
   mutedDark: { color: '#A1A1A6' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#F5F5F7' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#FFFFFF' },
   list: { padding: 20, paddingBottom: 40 },
   title: { fontSize: 30, fontWeight: '800', color: '#111', marginBottom: 4 },
   subtitle: { fontSize: 15, color: '#8A8A8E', marginBottom: 20 },
