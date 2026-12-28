@@ -1,12 +1,6 @@
 name: LIFTELY SDK 58 dependency refresh
 
 on:
-  push:
-    branches:
-      - chore/expo-sdk-58-upgrade
-    paths:
-      - mobile/package.json
-      - mobile/package-lock.json
   workflow_dispatch:
 
 permissions:
