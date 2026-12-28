@@ -12,6 +12,13 @@ Ce journal sépare les modifications réellement poussées, les contrôles en co
 - `mobile/src/config/api.ts` : ajoute une validation d'URL absolue HTTPS pour les builds production/preview, au lieu de vérifier uniquement le préfixe de chaîne.
 - `mobile/scripts/check-preview-api-isolation.cjs` : renforce le contrôle statique sur la validation URL et les garde-fous preview.
 - 10 écrans mobiles (auth, accueil, séance, historique, progression, templates, profil, paramètres) : remplace le bleu d'accent `#0A84FF` par le vert LIFTELY `#15803D` et les fonds de thème clair `#F5F5F7` par blanc. Le thème sombre reste proche du graphite/noir déjà en place.
+- `docs/store-metadata-draft.json` : prépare les textes localisés FR/EN Apple App Store et Google Play (titre, sous-titre, mots-clés, description, texte promo) sans claims non confirmés.
+- `mobile/scripts/check-store-metadata.cjs` + `check:store-metadata` : contrôle les limites de caractères Apple/Google ; intégré à CI. Les 16 champs vérifiés restent dans leurs limites.
+- `docs/STORE_PRIVACY_DECLARATIONS_DRAFT.md` : prépare une cartographie provisoire des données/finalités pour App Privacy et Data Safety, avec les questions fournisseurs/légales ouvertes clairement marquées.
+- `docs/RELEASE_READINESS_2026-12-20.md` : actualise le statut CI vert et les nouveaux livrables store/privacy ; sépare la preuve CI des tests natifs et de la conformité finale.
+- `mobile/src/config/api.ts` : corrige l'extraction de l'adresse LAN IPv6 d'Expo (les URI `[IPv6]:port` conservaient auparavant un crochet final incorrect dans le host local).
+- `mobile/scripts/test-api-config.cjs` + `test:api-config` : ajoute des tests d'exécution sur URL dev LAN IPv4/IPv6, preview staging, production, URL manquante, HTTP non sécurisé, URL relative et interdiction de preview vers production ; intégré à CI.
+- `.github/workflows/sdk58-dependency-refresh.yml` : restreint le workflow de refresh des dépendances à un lancement manuel, pour éviter qu'un changement de manifeste déclenche un auto-refresh/commit à chaque push.
 - `mobile/package.json` et `mobile/package-lock.json` : alignés automatiquement par `npx expo install --fix` sur les versions compatibles SDK 58 (Expo 58.1.5, React Native 0.88.2, Expo Router 58.1.2, Expo UI 58.2.1, Screens 4.31.0, Worklets 0.13.3 et packages Expo associés). La mise à jour a été générée sur un runner GitHub, contrôlée et poussée sur cette branche.
 - Workflow temporaire contrôlé `.github/workflows/sdk58-dependency-refresh.yml` : utilise `npm audit fix` sans `--force`, `expo install --fix`, Expo Doctor, traductions, lint et TypeScript ; ne touche qu'au manifeste et lockfile de la branche candidate. Il commit seulement si ces deux fichiers changent.
 
