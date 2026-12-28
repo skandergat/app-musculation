@@ -403,7 +403,7 @@ export default function ProfilScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F5F5F7' },
+  screen: { flex: 1, backgroundColor: '#FFFFFF' },
   containerDark: { backgroundColor: '#0B0B0D' },
   content: { padding: 20, paddingBottom: 40, gap: 14 },
   title: { fontSize: 30, fontWeight: '800', marginTop: 8, color: '#111' },
