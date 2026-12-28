@@ -37,6 +37,16 @@ assert.equal(
 );
 assert.match(
   apiConfig,
+  /Production and preview API URLs must be valid absolute HTTPS URLs/,
+  'Production builds must reject malformed, relative, or non-HTTPS API URLs',
+);
+assert.match(
+  apiConfig,
+  /new URL\(configuredApiUrl\)/,
+  'Runtime must parse the configured API URL instead of trusting a prefix',
+);
+assert.match(
+  apiConfig,
   /Preview builds require a dedicated staging EXPO_PUBLIC_API_URL/,
   'Runtime must fail closed when preview has no dedicated API URL',
 );
