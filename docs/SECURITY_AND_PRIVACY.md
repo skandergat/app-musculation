@@ -20,8 +20,15 @@ RLS actif sur 11 tables. Après la migration `20261113114438`, aucun grant direc
 ## Dépendances et analyse statique
 CodeQL analyse chaque semaine le code Python et JavaScript/TypeScript ; Dependabot vérifie mensuellement npm, pip et GitHub Actions et ouvre des propositions soumises à revue. Aucun auto-merge n'est activé. 
 
-## Dépendances
-Dernier audit après fusion de la PR #78 : **0 vulnérabilité npm** (0 low, 0 moderate, 0 high, 0 critical). Le dernier correctif ajoute un override `minimatch` vers 11.0.8, sans downgrade Expo SDK 57. La CI a validé npm ci, traductions, lint, TypeScript, Expo Doctor 21/21, export Web, intégration PostgreSQL et CodeQL. La PR #92 ajoute `pip-audit` à la CI pour auditer les dépendances Python backend ; son dernier résultat est `No known vulnerabilities found`. Continuer les audits à chaque release et ne pas utiliser `npm audit fix --force`.
+## Dépendances et analyse statique
+
+CodeQL analyse le code Python et JavaScript/TypeScript ; Dependabot propose des mises à jour npm, pip et GitHub Actions soumises à revue. Aucun auto-merge n'est activé.
+
+**État historique de `main` (SDK 57) :** l'audit réalisé après fusion de la PR #78 rapportait 0 vulnérabilité npm, Expo Doctor 21/21, et CI verte pour npm ci, traductions, lint, TypeScript, export Web, intégration PostgreSQL et CodeQL. La PR #92 a ajouté `pip-audit` à la CI Python ; un résultat antérieur indiquait `No known vulnerabilities found`.
+
+**Candidat release SDK 58 (branche `chore/expo-sdk-58-upgrade`, audit du 26 décembre 2026) :** TypeScript, ESLint, traductions FR/EN/AR/DE, isolation API preview et export Web étaient annoncés verts. Expo Doctor signalait 12 incompatibilités de versions SDK 58 ; l'audit npm signalait 1 vulnérabilité critique transitive, 1 modérée et 2 faibles. Ces résultats sont historiques et doivent être reconfirmés sur le HEAD actuel par CI avant fusion ou build.
+
+Ne pas présenter l'état SDK 57 comme preuve de sécurité de SDK 58. Ne pas utiliser `npm audit fix --force` ni effectuer de downgrade Expo/RN aveugle. Traiter les vulnérabilités via une branche dédiée, vérifier les versions compatibles Expo et relancer tous les contrôles.
 
 ## Données personnelles
 Données : nom, e-mail, hash mot de passe, jetons, séances, charges, répétitions, templates et historique. Langue/thème locaux. Base Londres ; API Render Oregon ; e-mails via Brevo. Les nouveaux mots de passe sont hashés en Argon2id ; les anciens hashes PBKDF2 restent vérifiables et sont migrés après connexion réussie. La durée réelle de conservation des logs et des sauvegardes doit être confirmée auprès des fournisseurs avant toute déclaration publique.
