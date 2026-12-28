@@ -43,7 +43,7 @@ assert.equal(
 );
 assert.equal(
   loadConfig({ hostUri: '[fe80::1]:8081' }).API_URL,
-  'http://fe80::1:5001',
+  'http://[fe80::1]:5001',
   'Development should normalize bracketed IPv6 Expo hosts',
 );
 assert.equal(
