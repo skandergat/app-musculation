@@ -9,6 +9,9 @@ Ce journal sépare les modifications réellement poussées, les contrôles en co
 - `README.md` : clarifie que `main` reste SDK 57, que la migration SDK 58 est isolée dans la branche release et que PR #121 n'est pas encore validée. Corrige le tableau des technologies en distinguant les versions de main et de la branche candidate. Ajoute les garde-fous de publication.
 - `docs/RELEASE_AND_EAS.md` : actualise le guide pour SDK 58 / React Native 0.88 / React 19.3, décrit le statut brouillon de PR #121 et ajoute les exigences CI/vulnérabilités avant builds.
 - Ce journal : centralise l'état et les limites de vérification pour éviter de déclarer les tâches terminées sans preuve.
+- `mobile/src/config/api.ts` : ajoute une validation d'URL absolue HTTPS pour les builds production/preview, au lieu de vérifier uniquement le préfixe de chaîne.
+- `mobile/scripts/check-preview-api-isolation.cjs` : renforce le contrôle statique sur la validation URL et les garde-fous preview.
+- 10 écrans mobiles (auth, accueil, séance, historique, progression, templates, profil, paramètres) : remplace le bleu d'accent `#0A84FF` par le vert LIFTELY `#15803D` et les fonds de thème clair `#F5F5F7` par blanc. Le thème sombre reste proche du graphite/noir déjà en place.
 
 ## Vérifications faites via GitHub / fournisseurs
 
