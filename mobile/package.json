@@ -62,7 +62,8 @@
     "lint": "expo lint",
     "postinstall": "patch-package",
     "check:translations": "node scripts/check-translations.cjs",
-    "check:preview-isolation": "node scripts/check-preview-api-isolation.cjs"
+    "check:preview-isolation": "node scripts/check-preview-api-isolation.cjs",
+    "check:store-metadata": "node scripts/check-store-metadata.cjs"
   },
   "private": true
 }
