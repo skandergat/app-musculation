@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   refresh:
@@ -30,6 +30,9 @@ jobs:
       - name: Install current locked dependencies
         run: npm ci
 
+      - name: Apply safe npm security updates within declared ranges
+        run: npm audit fix
+
       - name: Align dependencies with Expo SDK 58
         run: npx expo install --fix
 
@@ -44,6 +47,20 @@ jobs:
 
       - name: TypeScript
         run: npx tsc --noEmit
+
+      - name: Commit refreshed manifest and lockfile to the release branch
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No dependency changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(mobile): align SDK 58 dependencies and fix npm audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload refreshed package manifest and lockfile
         if: always()
