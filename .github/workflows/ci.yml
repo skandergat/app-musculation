@@ -381,6 +381,10 @@ jobs:
         working-directory: mobile
         run: npm run check:translations
 
+      - name: Store listing metadata character limits
+        working-directory: mobile
+        run: npm run check:store-metadata
+
       - name: Dependency audit summary
         working-directory: mobile
         run: |
