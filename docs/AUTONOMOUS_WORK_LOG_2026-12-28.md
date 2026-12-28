@@ -16,6 +16,7 @@ Ce journal sépare les modifications réellement poussées, les contrôles en co
 - `mobile/scripts/check-store-metadata.cjs` + `check:store-metadata` : contrôle les limites de caractères Apple/Google ; intégré à CI. Les 16 champs vérifiés restent dans leurs limites.
 - `docs/STORE_PRIVACY_DECLARATIONS_DRAFT.md` : prépare une cartographie provisoire des données/finalités pour App Privacy et Data Safety, avec les questions fournisseurs/légales ouvertes clairement marquées.
 - `docs/STORE_SCREENSHOT_AND_PROMO_BRIEF.md` : prépare un storyboard de 6 captures store + un promo vertical de 20 secondes FR/EN, en exigeant de vraies captures du build et en interdisant les features inventées.
+- `docs/store-privacy-inventory.md` : rafraîchit la date de revue code et explicite que les détails de rétention, logs et sauvegardes fournisseur restent à confirmer.
 - `docs/RELEASE_READINESS_2026-12-20.md` : actualise le statut CI vert et les nouveaux livrables store/privacy ; sépare la preuve CI des tests natifs et de la conformité finale.
 - `mobile/src/config/api.ts` : corrige l'extraction de l'adresse LAN IPv6 d'Expo (les URI `[IPv6]:port` conservaient auparavant un crochet final incorrect dans le host local).
 - `mobile/scripts/test-api-config.cjs` + `test:api-config` : ajoute des tests d'exécution sur URL dev LAN IPv4/IPv6, preview staging, production, URL manquante, HTTP non sécurisé, URL relative et interdiction de preview vers production ; intégré à CI.
