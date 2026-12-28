@@ -262,12 +262,12 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container:{flex:1,backgroundColor:'#F5F5F7'},
+  container:{flex:1,backgroundColor:'#FFFFFF'},
   containerDark:{backgroundColor:'#0B0B0D'},
   cardDark:{backgroundColor:'#1C1C1E'},
   textDark:{color:'#FFFFFF'},
   mutedDark:{color:'#A1A1A6'},
-  centered:{flex:1,backgroundColor:'#F5F5F7',justifyContent:'center',alignItems:'center',padding:24},
+  centered:{flex:1,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center',padding:24},
   contenu:{flex:1,padding:20},
   titreHome:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8},
   sousTitreHome:{fontSize:16,color:'#8A8A8E',marginTop:4,marginBottom:24},
