@@ -381,6 +381,14 @@ jobs:
         working-directory: mobile
         run: npm run check:translations
 
+      - name: API URL configuration runtime tests
+        working-directory: mobile
+        run: npm run test:api-config
+
+      - name: Store listing metadata character limits
+        working-directory: mobile
+        run: npm run check:store-metadata
+
       - name: Store listing metadata character limits
         working-directory: mobile
         run: npm run check:store-metadata
