@@ -25,11 +25,21 @@ if (isProductionBuild && !configuredApiUrl) {
   );
 }
 
-if (
-  isProductionBuild &&
-  !configuredApiUrl.startsWith('https://')
-) {
-  throw new Error('Production and preview API URLs must use HTTPS.');
+if (isProductionBuild) {
+  let productionUrl: URL;
+  try {
+    productionUrl = new URL(configuredApiUrl);
+  } catch {
+    throw new Error(
+      'Production and preview API URLs must be valid absolute HTTPS URLs.',
+    );
+  }
+
+  if (productionUrl.protocol !== 'https:' || !productionUrl.hostname) {
+    throw new Error(
+      'Production and preview API URLs must be valid absolute HTTPS URLs.',
+    );
+  }
 }
 
 if (isPreviewBuild) {
