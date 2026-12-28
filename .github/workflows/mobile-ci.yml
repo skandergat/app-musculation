@@ -41,6 +41,12 @@ jobs:
       - name: Check preview API isolation
         run: npm run check:preview-isolation
 
+      - name: API URL configuration runtime tests
+        run: npm run test:api-config
+
+      - name: Store listing metadata character limits
+        run: npm run check:store-metadata
+
       - name: Lint
         run: npm run lint
 
