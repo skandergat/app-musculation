@@ -1575,7 +1575,7 @@ export default function SeanceScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#FFFFFF',
   },
   containerDark: { backgroundColor: '#0B0B0D' },
   cardDark: { backgroundColor: '#1C1C1E' },
