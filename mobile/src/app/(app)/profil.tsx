@@ -339,7 +339,7 @@ export default function ProfilScreen() {
         </View>
 
         {loading ? (
-          <View style={styles.loading}><ActivityIndicator size="large" color="#0A84FF" /></View>
+          <View style={styles.loading}><ActivityIndicator size="large" color="#15803D" /></View>
         ) : progressError ? (
           <View style={card}>
             <Text style={[styles.note, muted, rtl]}>{progressError}</Text>
