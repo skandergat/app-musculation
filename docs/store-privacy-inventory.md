@@ -1,6 +1,6 @@
 # LIFTELY — inventaire de confidentialité pour les stores
 
-Cet inventaire reflète l'architecture contrôlée le 13 novembre 2026. Il doit être comparé aux paramètres finaux Render, Supabase, Brevo, logs et sauvegardes avant de remplir Apple App Privacy et Google Play Data safety.
+Inventaire de référence initial contrôlé le 13 novembre 2026, puis comparé au code mobile et Flask de la branche SDK 58 le 28 décembre 2026. Les données fonctionnelles listées correspondent au code examiné ; les paramètres fournisseurs (logs, sauvegardes, rétention, sous-traitants et transferts) restent à confirmer avant Apple App Privacy et Google Play Data safety. Voir aussi `docs/STORE_PRIVACY_DECLARATIONS_DRAFT.md` pour le mapping provisoire.
 
 ## Données traitées
 
@@ -21,7 +21,7 @@ Cet inventaire reflète l'architecture contrôlée le 13 novembre 2026. Il doit 
 - **E-mails transactionnels :** Brevo API via HTTPS. L'URL publique utilisée pour les liens d'action est `https://liftely-api.onrender.com`.
 - **Logs :** Render conserve des journaux de service et de requêtes selon les paramètres du compte. La durée exacte doit être vérifiée dans le Dashboard.
 - **Sauvegardes :** confirmer les paramètres de sauvegarde, la rétention et les procédures de restauration Supabase avant de déclarer une durée.
-- Aucun SDK d'analytics ou de publicité n'a été identifié dans les dépendances mobiles examinées. Recontrôler si un fournisseur est ajouté.
+- Aucun SDK d'analytics ou de publicité n'a été identifié dans les dépendances mobiles examinées le 28 décembre 2026. Cela ne permet pas de conclure sur les logs techniques des fournisseurs ni sur d'éventuels services activés hors dépôt. Recontrôler le build natif et la configuration des fournisseurs avant soumission.
 
 Le service Render et la base Supabase sont dans des régions différentes. Cela peut augmenter la latence des requêtes, mais ne change pas la région de stockage de la base, qui est Londres.
 
