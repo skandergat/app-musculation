@@ -1,22 +1,23 @@
 # Builds EAS et publication mobile
 
 ## État
-Expo SDK 57, Expo Router, schéma URL liftely://. Assets présents dans mobile/assets/images/ : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. Les bundle IDs iOS/Android et l'identifiant projet EAS ne sont pas configurés. Ils sont permanents et doivent être choisis par le propriétaire.
+La branche de release `chore/expo-sdk-58-upgrade` prépare Expo SDK 58 / React Native 0.88 / React 19.3 et Expo Router. La PR #121 est encore en brouillon et n'est pas fusionnée ; les checks CI et les tests sur appareils doivent être confirmés avant publication. La branche `main` reste sur SDK 57 tant que la migration n'est pas validée. Schéma URL : `liftely://`. Assets présents dans `mobile/assets/images/` : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. Les bundle IDs iOS/Android et l'identifiant projet EAS ne sont pas configurés. Ils sont permanents et doivent être choisis par le propriétaire.
 
 ## EAS
-mobile/eas.json définit les profils development, preview et production, ainsi que submit.production. Le paquet expo-dev-client est installé pour le profil development. Le projet EAS doit encore être créé dans le compte qui appartiendra au propriétaire, puis lié via expo.extra.eas.projectId dans mobile/app.json.
+`mobile/eas.json` définit les profils development, preview et production, ainsi que submit.production. Le paquet expo-dev-client est installé pour le profil development. Le projet EAS doit encore être créé dans le compte qui appartiendra au propriétaire, puis lié via `expo.extra.eas.projectId` dans `mobile/app.json`.
 
 Ne pas lancer de build avant :
-- vérification de disponibilité et choix de ios.bundleIdentifier et android.package ;
+- vérification de disponibilité et choix de `ios.bundleIdentifier` et `android.package` ;
 - création/lien du projet EAS ;
 - comptes Apple/Google et credentials confirmés ;
-- privacy et pages publiques finalisées.
+- privacy et pages publiques finalisées ;
+- CI de la branche SDK 58 verte et revue des vulnérabilités.
 
 ## Identifiants
-Choisir un reverse-DNS stable, par exemple com.organisation.liftely, uniquement après vérification et confirmation de propriété. Ne pas utiliser une valeur exemple. Changer l'identifiant après publication peut empêcher la mise à jour d'une app existante.
+Choisir un reverse-DNS stable, par exemple `com.organisation.liftely`, uniquement après vérification et confirmation de propriété. Ne pas utiliser une valeur exemple. Changer l'identifiant après publication peut empêcher la mise à jour d'une app existante.
 
 ## Commandes
-Depuis mobile/ :
+Depuis `mobile/` :
 ~~~powershell
 npm ci
 npx.cmd eas-cli@latest login
