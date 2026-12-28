@@ -173,7 +173,7 @@ export default function HistoriqueScreen() {
       <SafeAreaView style={[styles.centre, dark && styles.containerDark]}>
         <ActivityIndicator
           size="large"
-          color="#0A84FF"
+          color="#15803D"
         />
       </SafeAreaView>
     );
@@ -363,7 +363,7 @@ export default function HistoriqueScreen() {
           <RefreshControl
             refreshing={rafraichissement}
             onRefresh={onRefresh}
-            tintColor="#0A84FF"
+            tintColor="#15803D"
           />
         }
         ListEmptyComponent={
@@ -536,7 +536,7 @@ const styles = StyleSheet.create({
   duree: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0A84FF',
+    color: '#15803D',
   },
 
   sousTitre: {
@@ -582,12 +582,12 @@ const styles = StyleSheet.create({
   ouvrirTexte: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#0A84FF',
+    color: '#15803D',
   },
 
   fleche: {
     fontSize: 24,
-    color: '#0A84FF',
+    color: '#15803D',
     lineHeight: 24,
   },
 
@@ -632,7 +632,7 @@ const styles = StyleSheet.create({
 
   flecheRetour: {
     fontSize: 36,
-    color: '#0A84FF',
+    color: '#15803D',
     lineHeight: 36,
     marginRight: 4,
   },
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
   retourTexte: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#0A84FF',
+    color: '#15803D',
   },
 
   detailTitre: {
