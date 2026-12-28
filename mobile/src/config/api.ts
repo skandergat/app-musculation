@@ -8,11 +8,14 @@ const appEnvironment =
 
 const expoHostUri = Constants.expoConfig?.hostUri?.trim() || '';
 const expoHost = expoHostUri
-  ? expoHostUri.replace(/^\[|\]$/g, '').replace(/:\d+$/, '')
+  ? expoHostUri.startsWith('[')
+    ? expoHostUri.slice(1, expoHostUri.indexOf(']'))
+    : expoHostUri.replace(/:\d+$/, '')
   : '';
+const localApiHost = expoHost.includes(':') ? `[${expoHost}]` : expoHost;
 
-const localApiUrl = expoHost
-  ? `http://${expoHost}:5001`
+const localApiUrl = localApiHost
+  ? `http://${localApiHost}:5001`
   : 'http://127.0.0.1:5001';
 
 const isProductionBuild = process.env.NODE_ENV === 'production';
