@@ -59,7 +59,7 @@ assert.equal(
 
 assert.throws(
   () => loadConfig({ appEnv: 'preview', nodeEnv: 'production' }),
-  /Preview builds require a dedicated staging EXPO_PUBLIC_API_URL/,
+  /EXPO_PUBLIC_API_URL must be configured/,
   'Preview must fail closed when no staging URL is configured',
 );
 assert.throws(
