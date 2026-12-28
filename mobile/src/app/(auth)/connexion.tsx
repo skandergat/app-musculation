@@ -194,7 +194,7 @@ export default function ConnexionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#FFFFFF',
   },
   containerDark: { backgroundColor: '#0B0B0D' },
   textDark: { color: '#FFFFFF' },
