@@ -118,7 +118,7 @@ export default function HomeScreen() {
 
     if (loading) return (
       <SafeAreaView style={[styles.centered, dark && styles.containerDark]}>
-        <ActivityIndicator size="large" color="#0A84FF" />
+        <ActivityIndicator size="large" color="#15803D" />
       </SafeAreaView>
     );
 
