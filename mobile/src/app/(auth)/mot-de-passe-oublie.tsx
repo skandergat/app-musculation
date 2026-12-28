@@ -105,7 +105,7 @@ export default function MotDePasseOublieScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F7' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
   containerDark: { backgroundColor: '#0B0B0D' },
   content: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
   back: { marginBottom: 24 },
