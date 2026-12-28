@@ -293,7 +293,7 @@ export default function ParametresScreen() {
 }
 
 const styles = StyleSheet.create({
-  container:{flex:1,backgroundColor:'#F5F5F7'},
+  container:{flex:1,backgroundColor:'#FFFFFF'},
   containerDark:{backgroundColor:'#0B0B0D'},
   contenu:{flexGrow:1,padding:20,paddingBottom:36},
   titre:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8,marginBottom:24},
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
   modalCarte:{backgroundColor:'#FFF',borderRadius:18,padding:22},
   modalTitre:{fontSize:21,fontWeight:'700',color:'#111',marginBottom:10},
   modalDescription:{fontSize:14,color:'#555',lineHeight:21,marginBottom:10},
-  inputSuppression:{height:50,backgroundColor:'#F5F5F7',borderRadius:12,paddingHorizontal:14,fontSize:16,color:'#111',marginTop:6},
+  inputSuppression:{height:50,backgroundColor:'#FFFFFF',borderRadius:12,paddingHorizontal:14,fontSize:16,color:'#111',marginTop:6},
   inputDark:{backgroundColor:'#2C2C2E',color:'#FFF'},
   modalActions:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:18},
   modalCancel:{color:'#15803D',fontSize:16,fontWeight:'600',padding:10},
