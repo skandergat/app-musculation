@@ -12,6 +12,8 @@ Ce journal sépare les modifications réellement poussées, les contrôles en co
 - `mobile/src/config/api.ts` : ajoute une validation d'URL absolue HTTPS pour les builds production/preview, au lieu de vérifier uniquement le préfixe de chaîne.
 - `mobile/scripts/check-preview-api-isolation.cjs` : renforce le contrôle statique sur la validation URL et les garde-fous preview.
 - 10 écrans mobiles (auth, accueil, séance, historique, progression, templates, profil, paramètres) : remplace le bleu d'accent `#0A84FF` par le vert LIFTELY `#15803D` et les fonds de thème clair `#F5F5F7` par blanc. Le thème sombre reste proche du graphite/noir déjà en place.
+- `mobile/package.json` et `mobile/package-lock.json` : alignés automatiquement par `npx expo install --fix` sur les versions compatibles SDK 58 (Expo 58.1.5, React Native 0.88.2, Expo Router 58.1.2, Expo UI 58.2.1, Screens 4.31.0, Worklets 0.13.3 et packages Expo associés). La mise à jour a été générée sur un runner GitHub, contrôlée et poussée sur cette branche.
+- Workflow temporaire contrôlé `.github/workflows/sdk58-dependency-refresh.yml` : utilise `npm audit fix` sans `--force`, `expo install --fix`, Expo Doctor, traductions, lint et TypeScript ; ne touche qu'au manifeste et lockfile de la branche candidate. Il commit seulement si ces deux fichiers changent.
 
 ## Vérifications faites via GitHub / fournisseurs
 
@@ -20,7 +22,8 @@ Ce journal sépare les modifications réellement poussées, les contrôles en co
 - Le profil EAS preview ne contient pas l'URL de production ; le code exige une URL de staging dédiée et rejette le host production.
 - Render : services API production, API staging et site vitrine existants ; aucune configuration ou déploiement Render n'a été modifié.
 - Supabase : audit en lecture seule, RLS actif sur 11 tables ; aucun test destructif ni migration exécutée.
-- Une CI GitHub vient de démarrer sur le commit des mises à jour documentaires ; résultat final à vérifier.
+- CI du commit pré-correction : traductions, isolation preview, lint et TypeScript verts ; Expo Doctor a échoué avec 13 versions de packages SDK 58 non alignées. Tests backend/sécurité/compte et intégration PostgreSQL verts ; CodeQL vert.
+- Workflow de refresh après `npm audit fix` et `expo install --fix` : Expo Doctor, traductions, lint et TypeScript ont tous réussi avant le push automatique du manifeste/lockfile. Les checks complets sur le nouveau HEAD doivent encore être confirmés ; GitHub a renvoyé `action_required` pour les runs lancés par le bot.
 - Audit antérieur (26 décembre) : TypeScript, lint, traduction, isolation preview et export Web annoncés verts ; Expo Doctor signalait des incompatibilités de versions SDK 58 ; audit npm signalait 1 critique transitif, 1 modérée et 2 faibles. Ces résultats sont historiques et doivent être reconfirmés sur le HEAD actuel.
 
 ## Prochaines tâches autonomes à traiter
