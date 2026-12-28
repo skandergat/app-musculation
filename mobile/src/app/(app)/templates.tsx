@@ -348,9 +348,9 @@ export default function TemplatesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container:{flex:1,backgroundColor:'#F5F5F7'},
+  container:{flex:1,backgroundColor:'#FFFFFF'},
   darkBg:{backgroundColor:'#0B0B0D'},
-  center:{flex:1,justifyContent:'center',alignItems:'center',backgroundColor:'#F5F5F7'},
+  center:{flex:1,justifyContent:'center',alignItems:'center',backgroundColor:'#FFFFFF'},
   content:{padding:20,paddingBottom:50},
   headerRow:{flexDirection:'row',alignItems:'center',marginBottom:18,gap:10},
   back:{fontSize:40,lineHeight:40,color:'#15803D'},
