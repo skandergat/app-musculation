@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
   bouton: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#0A84FF',
+    backgroundColor: '#15803D',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   lien: {
-    color: '#0A84FF',
+    color: '#15803D',
     fontSize: 15,
     fontWeight: '700',
   },
