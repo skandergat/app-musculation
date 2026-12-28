@@ -63,7 +63,8 @@
     "postinstall": "patch-package",
     "check:translations": "node scripts/check-translations.cjs",
     "check:preview-isolation": "node scripts/check-preview-api-isolation.cjs",
-    "check:store-metadata": "node scripts/check-store-metadata.cjs"
+    "check:store-metadata": "node scripts/check-store-metadata.cjs",
+    "test:api-config": "node scripts/test-api-config.cjs"
   },
   "private": true
 }
