@@ -1,0 +1,42 @@
+# LIFTELY — journal des travaux autonomes
+Date : 28 décembre 2026
+Branche : `chore/expo-sdk-58-upgrade`
+PR : #121 (brouillon, non fusionnée)
+Ce journal sépare les modifications réellement poussées, les contrôles en cours et les blocages qui exigent le propriétaire ou un appareil réel.
+
+## Modifications poussées dans cette session
+
+- `README.md` : clarifie que `main` reste SDK 57, que la migration SDK 58 est isolée dans la branche release et que PR #121 n'est pas encore validée. Corrige le tableau des technologies en distinguant les versions de main et de la branche candidate. Ajoute les garde-fous de publication.
+- `docs/RELEASE_AND_EAS.md` : actualise le guide pour SDK 58 / React Native 0.88 / React 19.3, décrit le statut brouillon de PR #121 et ajoute les exigences CI/vulnérabilités avant builds.
+- Ce journal : centralise l'état et les limites de vérification pour éviter de déclarer les tâches terminées sans preuve.
+
+## Vérifications faites via GitHub / fournisseurs
+
+- PR #121 toujours ouverte, brouillon et non fusionnée.
+- La branche candidate contient la migration SDK 58 et la configuration EAS dev/preview/production.
+- Le profil EAS preview ne contient pas l'URL de production ; le code exige une URL de staging dédiée et rejette le host production.
+- Render : services API production, API staging et site vitrine existants ; aucune configuration ou déploiement Render n'a été modifié.
+- Supabase : audit en lecture seule, RLS actif sur 11 tables ; aucun test destructif ni migration exécutée.
+- Une CI GitHub vient de démarrer sur le commit des mises à jour documentaires ; résultat final à vérifier.
+- Audit antérieur (26 décembre) : TypeScript, lint, traduction, isolation preview et export Web annoncés verts ; Expo Doctor signalait des incompatibilités de versions SDK 58 ; audit npm signalait 1 critique transitif, 1 modérée et 2 faibles. Ces résultats sont historiques et doivent être reconfirmés sur le HEAD actuel.
+
+## Prochaines tâches autonomes à traiter
+
+1. Lire les résultats CI récents et logs exacts, puis corriger les échecs reproductibles sur la branche.
+2. Auditer les dépendances SDK 58 et traiter les vulnérabilités sans downgrade forcé ni mise à jour aveugle.
+3. Ajouter/renforcer des tests ciblés pour la configuration API, l'isolation preview, l'auth mobile et les états d'erreur, puis exécuter CI.
+4. Revoir les écrans et composants pour les bugs de logique, accessibilité et cohérence thème/langues ; modifier le code lorsque la correction est étayée.
+5. Mettre à jour la documentation technique à partir des résultats effectivement obtenus.
+
+## Blocages non exécutables de façon autonome
+
+- Choix et vérification de propriété des bundle IDs iOS / package Android.
+- Création ou liaison d'un projet EAS dans le compte du propriétaire et credentials Apple/Google.
+- Build natif de production, installation et tests de parcours sur iPhone/Android réels.
+- Déclarations juridiques RGPD / App Privacy / Data Safety et confirmation des durées fournisseurs.
+- Soumission aux stores, acceptation des contrats et publication.
+- Déploiement Render, modification Supabase, migration ou opération destructive en production : hors périmètre sans autorisation explicite distincte.
+
+## Règle de statut
+
+Une tâche ne devient « terminée » que si le changement est poussé et/ou le contrôle est réellement exécuté avec un résultat observable. Documentation, préparation et tests simulés ne valent pas validation sur appareils ou conformité juridique.
