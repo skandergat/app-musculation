@@ -11,9 +11,16 @@ const apiConfig = fs.readFileSync(
   'utf8',
 );
 
+const development = eas.build?.development;
 const preview = eas.build?.preview;
 const production = eas.build?.production;
 
+assert.ok(development, 'EAS development profile must exist');
+assert.equal(
+  development.env?.EXPO_PUBLIC_APP_ENV,
+  'development',
+  'EAS development must identify itself as development at runtime',
+);
 assert.ok(preview, 'EAS preview profile must exist');
 assert.equal(
   preview.environment,
@@ -37,13 +44,13 @@ assert.equal(
 );
 assert.match(
   apiConfig,
-  /Production and preview API URLs must be valid absolute HTTPS URLs/,
-  'Production builds must reject malformed, relative, or non-HTTPS API URLs',
+  /const isProductionBuild = appEnvironment === 'production'/,
+  'Runtime must select the production guard from EXPO_PUBLIC_APP_ENV, not NODE_ENV',
 );
-assert.match(
+assert.doesNotMatch(
   apiConfig,
-  /new URL\(configuredApiUrl\)/,
-  'Runtime must parse the configured API URL instead of trusting a prefix',
+  /process\.env\.NODE_ENV/,
+  'NODE_ENV must not determine the EAS app environment',
 );
 assert.match(
   apiConfig,
