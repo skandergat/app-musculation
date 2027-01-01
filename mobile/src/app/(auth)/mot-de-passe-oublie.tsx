@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   containerDark: { backgroundColor: '#0B0B0D' },
   content: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
   back: { marginBottom: 24 },
-  link: { color: '#15803D', fontSize: 16, fontWeight: '600' },
+  link: { color: '#2563EB', fontSize: 16, fontWeight: '600' },
   title: { color: '#111111', fontSize: 28, fontWeight: '700', marginBottom: 8 },
   subtitle: { color: '#8A8A8E', fontSize: 15, lineHeight: 22, marginBottom: 24 },
   mutedDark: { color: '#A1A1A6' },
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   button: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#15803D',
+    backgroundColor: '#2563EB',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
