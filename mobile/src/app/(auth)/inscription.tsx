@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   },
   retourTexte: {
     fontSize: 16,
-    color: '#2563EB',
+    color: '#75B83C',
     fontWeight: '600',
   },
   titre: {
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
   bouton: {
     height: 52,
     borderRadius: 12,
-    backgroundColor: '#2563EB',
+    backgroundColor: '#75B83C',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   lien: {
-    color: '#2563EB',
+    color: '#75B83C',
     fontSize: 15,
     fontWeight: '700',
   },
