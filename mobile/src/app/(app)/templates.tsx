@@ -245,7 +245,7 @@ export default function TemplatesScreen() {
     ]);
   };
 
-  if (loading) return <SafeAreaView style={[styles.center, dark && styles.darkBg]}><ActivityIndicator size="large" color="#2563EB"/></SafeAreaView>;
+  if (loading) return <SafeAreaView style={[styles.center, dark && styles.darkBg]}><ActivityIndicator size="large" color="#75B83C"/></SafeAreaView>;
 
   if (selected) {
     const ids = new Set(templateExercises.map(x => x.exercice_id));
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
   center:{flex:1,justifyContent:'center',alignItems:'center',backgroundColor:'#FFFFFF'},
   content:{padding:20,paddingBottom:50},
   headerRow:{flexDirection:'row',alignItems:'center',marginBottom:18,gap:10},
-  back:{fontSize:40,lineHeight:40,color:'#2563EB'},
+  back:{fontSize:40,lineHeight:40,color:'#75B83C'},
   title:{fontSize:30,fontWeight:'800',color:'#111'},
   subtitle:{fontSize:14,color:'#8A8A8E',marginTop:4,marginBottom:18},
   white:{color:'#FFF'},
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
   createCard:{backgroundColor:'#FFF',borderRadius:16,padding:12,marginBottom:16,flexDirection:'row',gap:10},
   input:{flex:1,height:46,backgroundColor:'#F2F2F7',borderRadius:10,paddingHorizontal:12,color:'#111'},
   inputDark:{backgroundColor:'#2C2C2E',color:'#FFF'},
-  createButton:{backgroundColor:'#2563EB',borderRadius:10,paddingHorizontal:18,justifyContent:'center'},
+  createButton:{backgroundColor:'#75B83C',borderRadius:10,paddingHorizontal:18,justifyContent:'center'},
   createText:{color:'#FFF',fontWeight:'800'},
   templateCard:{backgroundColor:'#FFF',borderRadius:16,padding:16,marginBottom:10,flexDirection:'row',alignItems:'center'},
   templateIcon:{width:44,height:44,borderRadius:12,backgroundColor:'#111',alignItems:'center',justifyContent:'center',marginRight:12},
@@ -374,14 +374,14 @@ const styles = StyleSheet.create({
   number:{width:32,height:32,borderRadius:9,backgroundColor:'#F2F2F7',alignItems:'center',justifyContent:'center'},
   numberText:{fontSize:12,fontWeight:'700',color:'#8A8A8E'},
   exerciseName:{fontSize:16,fontWeight:'700',color:'#111'},
-  action:{fontSize:20,color:'#2563EB',paddingHorizontal:4},
+  action:{fontSize:20,color:'#75B83C',paddingHorizontal:4},
   delete:{fontSize:25,color:'#FF3B30',paddingHorizontal:4},
   addButton:{backgroundColor:'#FFF',borderRadius:14,paddingVertical:16,alignItems:'center',marginBottom:12},
-  addText:{color:'#2563EB',fontWeight:'800'},
+  addText:{color:'#75B83C',fontWeight:'800'},
   libraryRow:{flexDirection:'row',alignItems:'center',paddingVertical:13,borderBottomWidth:1,borderBottomColor:'#E5E5EA'},
-  plus:{fontSize:25,color:'#2563EB'},
+  plus:{fontSize:25,color:'#75B83C'},
   disabled:{color:'#34C759'},
-  start:{backgroundColor:'#2563EB',borderRadius:10,paddingHorizontal:12,paddingVertical:11},
+  start:{backgroundColor:'#75B83C',borderRadius:10,paddingHorizontal:12,paddingVertical:11},
   startText:{color:'#FFF',fontSize:12,fontWeight:'800'},
   deleteTemplate:{padding:18,alignItems:'center'},
   deleteTemplateText:{color:'#FF3B30',fontWeight:'800'},
