@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 
 const configuredApiUrl =
-  (process.env.EXPO_PUBLIC_API_URL?.trim() || '').replace(/\\/+$/, '');
+  (process.env.EXPO_PUBLIC_API_URL?.trim() || '').replace(/\/+$/, '');
 
 const appEnvironment =
   process.env.EXPO_PUBLIC_APP_ENV?.trim() || 'development';
@@ -10,7 +10,7 @@ const expoHostUri = Constants.expoConfig?.hostUri?.trim() || '';
 const expoHost = expoHostUri
   ? expoHostUri.startsWith('[')
     ? expoHostUri.slice(1, expoHostUri.indexOf(']'))
-    : expoHostUri.replace(/:\\d+$/, '')
+    : expoHostUri.replace(/:\d+$/, '')
   : '';
 const localApiHost = expoHost.includes(':') ? `[${expoHost}]` : expoHost;
 
