@@ -1653,7 +1653,7 @@ const styles = StyleSheet.create({
   },
 
   reordonnerTexte: {
-    color: '#2563EB',
+    color: '#75B83C',
     fontSize: 18,
     fontWeight: '800',
   },
@@ -1796,7 +1796,7 @@ const styles = StyleSheet.create({
   },
 
   timerBoutonTexte: {
-    color: '#2563EB',
+    color: '#75B83C',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1849,7 +1849,7 @@ const styles = StyleSheet.create({
   boutonAjouterExerciceTexte: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#2563EB',
+    color: '#75B83C',
   },
 
   menu: {
@@ -1914,11 +1914,11 @@ const styles = StyleSheet.create({
 
   plus: {
     fontSize: 24,
-    color: '#2563EB',
+    color: '#75B83C',
   },
 
   boutonTerminer: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#75B83C',
     borderRadius: 14,
     paddingVertical: 17,
     alignItems: 'center',
