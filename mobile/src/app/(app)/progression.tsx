@@ -76,7 +76,7 @@ export default function ProgressionScreen() {
   if (loading) {
     return (
       <SafeAreaView style={[styles.center, dark && styles.containerDark]}>
-        <ActivityIndicator size="large" color="#2563EB" />
+        <ActivityIndicator size="large" color="#75B83C" />
       </SafeAreaView>
     );
   }
