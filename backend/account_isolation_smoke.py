@@ -143,4 +143,62 @@ assert client.get(
     f"/templates/{template_id}", headers=headers_a
 ).status_code == 200
 
-print("LIFTELY account isolation smoke test: OK")
+# Completed workout history can be edited and deleted only by its owner.
+finished = client.post(f"/seances/{session_id}/terminer", headers=headers_a)
+assert finished.status_code == 200, finished.data
+history_a = client.get("/historique", headers=headers_a)
+assert history_a.status_code == 200, history_a.data
+completed = next(item for item in history_a.get_json() if item["id"] == session_id)
+completed_series = completed["series"]
+assert len(completed_series) == 1, completed_series
+completed_series_id = completed_series[0]["id"]
+
+edited = client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{
+        "id": completed_series_id,
+        "poids": 50,
+        "repetitions": 10,
+    }]},
+)
+assert edited.status_code == 200, edited.data
+assert edited.get_json()["updated_sets"] == 1
+
+# Cross-account edits and deletes must be rejected.
+assert client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_b,
+    json={"series": [{
+        "id": completed_series_id,
+        "poids": 1,
+        "repetitions": 1,
+    }]},
+).status_code == 404
+assert client.delete(
+    f"/seances/{session_id}", headers=headers_b
+).status_code == 404
+
+# Invalid/mismatched series IDs are rejected without partial writes.
+invalid_edit = client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{
+        "id": completed_series_id + 99999,
+        "poids": 1,
+        "repetitions": 1,
+    }]},
+)
+assert invalid_edit.status_code == 400, invalid_edit.data
+
+updated_history = client.get("/historique", headers=headers_a)
+updated_row = next(item for item in updated_history.get_json() if item["id"] == session_id)
+assert updated_row["series"][0]["poids"] == 50
+assert updated_row["series"][0]["repetitions"] == 10
+
+deleted = client.delete(f"/seances/{session_id}", headers=headers_a)
+assert deleted.status_code == 200, deleted.data
+assert deleted.get_json()["deleted"] is True
+assert client.get("/historique", headers=headers_a).get_json() == []
+
+print("LIFTELY account isolation and completed workout smoke test: OK")
