@@ -58,6 +58,12 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - Les noms des variables de responsable, adresse, contact confidentialité, hébergeur, région, e-mail, base de données et secrets sont présents en production ; leurs valeurs secrètes n'ont pas été lues ni copiées.
 - Les variables `LIFTELY_LOG_RETENTION` et `LIFTELY_BACKUP_RETENTION` sont absentes du service Render production.
 
+### Supabase staging
+
+- Projet `liftely-staging`, ref `ybwvfprbpilijbzbujiw`, état `ACTIVE_HEALTHY`, PostgreSQL, région à confirmer dans le dashboard.
+- Deux migrations appliquées : `staging_initial_schema_and_lockdown` et `harden_rls_default_privileges`.
+- Les 11 tables sont présentes et RLS activé, mais les tables sont actuellement vides, y compris `exercices` (0 ligne). Le staging n'est donc pas prêt pour une recette fonctionnelle complète avant l'import contrôlé du catalogue d'exercices et la vérification de la configuration e-mail.
+
 ### Supabase production
 
 - Projet `liftely`, ref `hzeggvylikhxpktbznqf`, état `ACTIVE_HEALTHY`, PostgreSQL 17.11, région Londres `eu-west-2`.
