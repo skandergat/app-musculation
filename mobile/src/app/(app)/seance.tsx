@@ -1593,13 +1593,13 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  containerDark: { backgroundColor: '#0B0B0D' },
-  cardDark: { backgroundColor: '#1C1C1E' },
+  containerDark: { backgroundColor: '#000000' },
+  cardDark: { backgroundColor: '#171A15' },
   inputDark: { backgroundColor: '#2C2C2E', color: '#FFFFFF' },
   boutonAjouterExerciceDark: { borderColor: '#38383A' },
   optionExerciceDark: { borderTopColor: '#38383A' },
   textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
+  mutedDark: { color: '#B0B4BA' },
 
   contenu: {
     paddingHorizontal: 18,
@@ -1626,7 +1626,7 @@ const styles = StyleSheet.create({
 
   chargementTexte: {
     fontSize: 16,
-    color: '#8A8A8E',
+    color: '#60646C',
   },
 
   titre: {
@@ -1638,7 +1638,7 @@ const styles = StyleSheet.create({
 
   sousTitre: {
     fontSize: 15,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginBottom: 24,
   },
 
@@ -1661,7 +1661,7 @@ const styles = StyleSheet.create({
 
   muscle: {
     fontSize: 14,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 5,
   },
 
@@ -1681,7 +1681,7 @@ const styles = StyleSheet.create({
   },
 
   reordonnerTexte: {
-    color: '#75B83C',
+    color: '#3D6F1F',
     fontSize: 18,
     fontWeight: '800',
   },
@@ -1714,7 +1714,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 13,
     fontWeight: '600',
-    color: '#8A8A8E',
+    color: '#60646C',
   },
 
   headerPrevious: {
@@ -1722,7 +1722,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 13,
     fontWeight: '600',
-    color: '#8A8A8E',
+    color: '#60646C',
   },
 
   previous: {
@@ -1730,7 +1730,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 12,
     fontWeight: '600',
-    color: '#8A8A8E',
+    color: '#60646C',
   },
 
   serie: {
@@ -1809,7 +1809,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#1C1C1E',
+    backgroundColor: '#171A15',
     borderRadius: 9,
     paddingHorizontal: 4,
     marginTop: 2,
@@ -1824,7 +1824,7 @@ const styles = StyleSheet.create({
   },
 
   timerBoutonTexte: {
-    color: '#75B83C',
+    color: '#3D6F1F',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1877,7 +1877,7 @@ const styles = StyleSheet.create({
   boutonAjouterExerciceTexte: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#75B83C',
+    color: '#3D6F1F',
   },
 
   menu: {
@@ -1906,7 +1906,7 @@ const styles = StyleSheet.create({
   groupeTitre: {
     fontSize: 14,
     fontWeight: '800',
-    color: '#8A8A8E',
+    color: '#60646C',
     paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 6,
@@ -1936,17 +1936,17 @@ const styles = StyleSheet.create({
 
   optionMuscle: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 3,
   },
 
   plus: {
     fontSize: 24,
-    color: '#75B83C',
+    color: '#3D6F1F',
   },
 
   boutonTerminer: {
-    backgroundColor: '#75B83C',
+    backgroundColor: '#3D6F1F',
     borderRadius: 14,
     paddingVertical: 17,
     alignItems: 'center',

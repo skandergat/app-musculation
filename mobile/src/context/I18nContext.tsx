@@ -8,7 +8,7 @@ type Dictionary = Record<string, string>;
 
 const translations: Record<Language, Dictionary> = {
   fr: {
-    home: 'Accueil', chooseWorkout: 'Choisissez votre entraînement', gym: 'MUSCULATION',
+    home: 'Accueil', templates: 'Modèles', chooseWorkout: 'Choisissez votre entraînement', gym: 'MUSCULATION',
     gymDescription: 'Tous les exercices de musculation', calisthenics: 'CALISTHÉNIE',
     calisthenicsDescription: 'Exercices au poids du corps et skills', exercises: 'exercices',
     back: 'Retour', connectionImpossible: 'Connexion impossible',
@@ -87,7 +87,7 @@ const translations: Record<Language, Dictionary> = {
   },
 
   en: {
-    home: 'Home', chooseWorkout: 'Choose your workout', gym: 'GYM',
+    home: 'Home', templates: 'Templates', chooseWorkout: 'Choose your workout', gym: 'GYM',
     gymDescription: 'All weight training exercises', calisthenics: 'CALISTHENICS',
     calisthenicsDescription: 'Bodyweight exercises and skills', exercises: 'exercises',
     back: 'Back', connectionImpossible: 'Connection error',
@@ -162,7 +162,7 @@ const translations: Record<Language, Dictionary> = {
   },
 
   ar: {
-    home: 'الرئيسية', chooseWorkout: 'اختر تمرينك', gym: 'رفع الأثقال',
+    home: 'الرئيسية', templates: 'القوالب', chooseWorkout: 'اختر تمرينك', gym: 'رفع الأثقال',
     gymDescription: 'جميع تمارين كمال الأجسام', calisthenics: 'كاليستنكس',
     calisthenicsDescription: 'تمارين وزن الجسم والمهارات', exercises: 'تمارين',
     back: 'رجوع', connectionImpossible: 'تعذر الاتصال',
@@ -234,7 +234,7 @@ const translations: Record<Language, Dictionary> = {
   },
 
   de: {
-    home: 'Startseite', chooseWorkout: 'Wähle dein Training', gym: 'KRAFTTRAINING',
+    home: 'Startseite', templates: 'Vorlagen', chooseWorkout: 'Wähle dein Training', gym: 'KRAFTTRAINING',
     gymDescription: 'Alle Krafttrainingsübungen', calisthenics: 'CALISTHENICS',
     calisthenicsDescription: 'Körpergewichtsübungen und Skills', exercises: 'Übungen',
     back: 'Zurück', connectionImpossible: 'Verbindung nicht möglich',

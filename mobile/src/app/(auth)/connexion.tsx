@@ -14,6 +14,7 @@ import { router } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function ConnexionScreen() {
   const { login, resendVerificationEmail, authNotice, clearAuthNotice } = useAuth();
@@ -82,7 +83,7 @@ export default function ConnexionScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.contenu}>
-        <Text style={[styles.logo, dark && styles.textDark]}>LIFTELY</Text>
+        <BrandLogo variant={dark ? "dark" : "light"} size="large" style={styles.brandLogo} />
 
         <Text style={[styles.titre, dark && styles.textDark]}>{t("login")}</Text>
 
@@ -93,7 +94,7 @@ export default function ConnexionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("email")}
-          placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+          placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
           value={email}
           onChangeText={(value) => {
             setEmail(value);
@@ -196,22 +197,16 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  containerDark: { backgroundColor: '#0B0B0D' },
+  containerDark: { backgroundColor: '#000000' },
   textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
-  inputDark: { backgroundColor: '#1C1C1E', color: '#FFFFFF' },
+  mutedDark: { color: '#B0B4BA' },
+  inputDark: { backgroundColor: '#171A15', color: '#FFFFFF' },
   contenu: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
-  logo: {
-    fontSize: 32,
-    fontWeight: '800',
-    color: '#111111',
-    textAlign: 'center',
-    marginBottom: 32,
-  },
+  brandLogo: { marginBottom: 32 },
   titre: {
     fontSize: 28,
     fontWeight: '700',
@@ -220,7 +215,7 @@ const styles = StyleSheet.create({
   },
   sousTitre: {
     fontSize: 15,
-    color: '#8A8A8E',
+    color: '#60646C',
     lineHeight: 22,
     marginBottom: 24,
   },
@@ -244,7 +239,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   passwordContainerDark: {
-    backgroundColor: '#1C1C1E',
+    backgroundColor: '#171A15',
   },
   passwordInput: {
     flex: 1,

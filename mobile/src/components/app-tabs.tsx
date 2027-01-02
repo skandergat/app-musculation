@@ -12,7 +12,7 @@ export default function AppTabs() {
     <NativeTabs
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.accent } }}
+      labelStyle={{ selected: { color: colors.accentText } }}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('home')}</NativeTabs.Trigger.Label>
@@ -20,7 +20,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="templates">
-        <NativeTabs.Trigger.Label>Templates</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('templates')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="square.stack.3d.up.fill" md="view_module" />
       </NativeTabs.Trigger>
 
