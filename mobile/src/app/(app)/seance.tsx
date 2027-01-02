@@ -1208,6 +1208,22 @@ export default function SeanceScreen() {
           {t('todaysWorkout')}
         </Text>
 
+        <View style={[styles.sessionOverview, dark && styles.sessionOverviewDark]}>
+          <View style={styles.sessionOverviewTop}>
+            <View>
+              <Text style={styles.sessionEyebrow}>LIFTELY / SESSION</Text>
+              <Text style={[styles.sessionOverviewTitle, dark && styles.textDark]}>{exercices.length} {t('exercises')}</Text>
+            </View>
+            <View style={styles.sessionLiveBadge}><View style={styles.sessionLiveDot}/><Text style={styles.sessionLiveText}>LIVE</Text></View>
+          </View>
+          <View style={styles.sessionProgressTrack}>
+            <View style={[styles.sessionProgressFill, { width: (exercices.reduce((total, exercice) => total + exercice.series.filter((serie) => serie.terminee).length, 0) / Math.max(1, exercices.reduce((total, exercice) => total + exercice.series.length, 0))) * 100 + '%' }]} />
+          </View>
+          <Text style={[styles.sessionProgressLabel, dark && styles.mutedDark]}>
+            {exercices.reduce((total, exercice) => total + exercice.series.filter((serie) => serie.terminee).length, 0)} / {exercices.reduce((total, exercice) => total + exercice.series.length, 0)} {t('set')}
+          </Text>
+        </View>
+
         {exercices.map((exercice) => (
           <View
             key={exercice.id}
