@@ -17,7 +17,7 @@ Référence technique : inventaire `docs/store-privacy-inventory.md`, template p
 
 ## Mise à jour technique — 2 janvier 2027
 
-- Un export JSON authentifié est ajouté dans la PR #135 : `GET /auth/data-export` et action « Exporter mes données » dans Paramètres. Il inclut le compte, les séances, les exercices, les séries et les templates ; il exclut les hashes de mots de passe et les jetons. Les préférences et mesures de profil stockées localement ne sont pas transmises à l'API et ne sont pas incluses.
+- Un export JSON authentifié est intégré dans la PR #139, fusionnée dans la branche candidate : `GET /auth/data-export` et action « Exporter mes données » dans Paramètres. Il inclut le compte, les séances, les exercices, les séries et les templates ; il exclut les hashes de mots de passe et les jetons. Les préférences et mesures de profil stockées localement ne sont pas transmises à l'API et ne sont pas incluses.
 - La suppression de compte active est déjà implémentée côté app/API et le parcours de suppression des données est testé en CI.
 - Contrôle Supabase production en lecture seule : projet `ACTIVE_HEALTHY`, 11 tables avec RLS activé, zéro privilège de table accordé aux rôles `anon`, `authenticated`, `service_role`, aucun changement de policy/grant effectué. Comptages agrégés : 2 utilisateurs, 7 séances, 16 séries, 349 exercices.
 - Contrôle des noms de variables Render production : variables de responsable, adresse, contact, hébergeur, région et fournisseur e-mail présentes ; `LIFTELY_LOG_RETENTION` et `LIFTELY_BACKUP_RETENTION` absentes. Le template `/privacy` conserve son avertissement et son `noindex` tant que ces durées réelles ne sont pas documentées et renseignées.
