@@ -3,14 +3,15 @@ const { chromium } = require("playwright");
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const errors = [];
+  const pageErrors = [];
+  const consoleErrors = [];
   const warnings = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     page.setDefaultTimeout(8000);
-    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("pageerror", (error) => pageErrors.push(error.message));
     page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
+      if (message.type() === "error") consoleErrors.push(message.text());
     });
 
     await page.goto("http://127.0.0.1:8000/", { waitUntil: "domcontentloaded" });
@@ -38,6 +39,7 @@ const { chromium } = require("playwright");
       await page.waitForFunction(() => document.querySelector("#screen-lightbox")?.open === true);
       const expected = await galleryButtons.nth(i).getAttribute("data-lightbox-src");
       assert.equal(await page.locator("#screen-lightbox-image").getAttribute("src"), expected);
+      assert.ok((await galleryButtons.nth(i).getAttribute("aria-label") || "").length > 5);
       if (i === 0) {
         await page.locator("#screen-lightbox-close").click();
       } else if (i === 1) {
@@ -114,7 +116,8 @@ const { chromium } = require("playwright");
       mobileViewport: "390x844",
       roadmap: "all/current/upcoming and details passed",
       video: { ...videoConfig, ...playback },
-      warnings
+      warnings,
+      consoleErrors
     }, null, 2));
   } finally {
     await browser.close();
