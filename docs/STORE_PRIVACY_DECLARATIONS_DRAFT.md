@@ -15,12 +15,19 @@ Référence technique : inventaire `docs/store-privacy-inventory.md`, template p
 | Préférences locales | Langue et thème | Personnalisation et restauration de l'interface | Non transmises à l'API selon le code examiné | Probablement pas à déclarer comme données collectées par le serveur ; vérifier les exigences de plateforme |
 | Données de diagnostic / analytics / publicité | Aucun SDK analytics ou publicité repéré dans les dépendances mobile examinées | — | — | Ne pas déclarer « aucun » avant de vérifier le build, les services Render/Supabase/Brevo et les bibliothèques natives finales |
 
+### Prestataires supplémentaires à prendre en compte
+
+- **GitHub Actions (sauvegardes)** : le runner hébergé par GitHub traite temporairement le dump PostgreSQL en clair avant chiffrement AES-256/GPG ; seul l'artefact chiffré est conservé pendant 7 jours. Le dépôt étant public, les lecteurs peuvent télécharger l'artefact chiffré. GitHub doit figurer dans le registre des prestataires et ses garanties contractuelles être vérifiées.
+- **Render** : API en Oregon (États-Unis), journaux de service 7 jours sur le workspace Hobby.
+- **Supabase** : base primaire à Londres (Royaume-Uni), logs de projet 1 jour en standard sur Free (réduction possible à 1 heure en état dégradé). Aucune sauvegarde gérée téléchargeable incluse dans l'offre Free.
+- **Brevo** : e-mails transactionnels contenant adresse destinataire et lien temporaire d'action ; Brevo indique héberger ses bases dans l'UE, notamment Belgique, et utiliser des sous-traitants listés dans ses conditions/DPA.
+
 ## Mise à jour technique — 2 janvier 2027
 
 - Un export JSON authentifié est intégré dans la PR #139, fusionnée dans la branche candidate : `GET /auth/data-export` et action « Exporter mes données » dans Paramètres. Il inclut le compte, les séances, les exercices, les séries et les templates ; il exclut les hashes de mots de passe et les jetons. Les préférences et mesures de profil stockées localement ne sont pas transmises à l'API et ne sont pas incluses.
 - La suppression de compte active est déjà implémentée côté app/API et le parcours de suppression des données est testé en CI.
 - Contrôle Supabase production en lecture seule : projet `ACTIVE_HEALTHY`, 11 tables avec RLS activé, zéro privilège de table accordé aux rôles `anon`, `authenticated`, `service_role`, aucun changement de policy/grant effectué. Comptages agrégés : 2 utilisateurs, 7 séances, 16 séries, 349 exercices.
-- Contrôle des noms de variables Render production : variables de responsable, adresse, contact, hébergeur, région et fournisseur e-mail présentes ; `LIFTELY_LOG_RETENTION` et `LIFTELY_BACKUP_RETENTION` absentes. Le template `/privacy` conserve son avertissement et son `noindex` tant que ces durées réelles ne sont pas documentées et renseignées.
+- Contrôle Render production : les variables de responsable, adresse, contact, hébergeur, région et fournisseur e-mail sont présentes par nom. Les variables de rétention n'étant pas configurées, le code fournit désormais des valeurs par défaut factuelles : Render Hobby 7 jours ; Supabase Free logs 1 jour en standard (jusqu'à 1 heure en état dégradé) ; anti-abus 24 heures ; archives GitHub Actions 7 jours. Un verrou séparé `LIFTELY_PRIVACY_APPROVED` maintient la page `/privacy` en brouillon/noindex jusqu'à validation explicite du responsable.
 
 ## Réponses provisoires — questions de principe
 
@@ -33,9 +40,14 @@ Référence technique : inventaire `docs/store-privacy-inventory.md`, template p
 
 ## Vérifications requises avant de remplir les formulaires
 
-- [ ] Confirmer dans Render les journaux activés, leur contenu et leur durée de conservation ; inclure l'éventuel IP, user-agent, URL et erreurs.
-- [ ] Confirmer dans Supabase la région effective, backups/PITR, rétention, accès opérateurs, DPA et sous-traitants.
-- [ ] Confirmer dans Brevo le contenu des e-mails, la région de traitement, la rétention des logs et les conditions contractuelles.
+- [x] Confirmer la région Render et la rétention des logs de service : Oregon, workspace Hobby, 7 jours.
+- [x] Confirmer la région Supabase et la rétention des logs de projet : Londres, Free, 1 jour en standard (1 heure possible en état dégradé). Confirmer l'absence de sauvegardes gérées téléchargeables sur le plan Free.
+- [x] Confirmer la rétention et l'exécution réelle de l'archive GitHub Actions : chiffrement AES-256/GPG, 7 jours ; dernière exécution production réussie le 2 janvier 2027, artefact expirant le 9 janvier 2027.
+- [ ] Vérifier dans le compte Render l'entité cliente, l'applicabilité et la version du DPA, ainsi que l'abonnement aux notifications de sous-traitants.
+- [ ] Vérifier dans le compte Supabase l'entité contractante, les conditions acceptées et le DPA applicable.
+- [ ] Vérifier dans le compte Brevo les Conditions d'utilisation acceptées, le DPA, la liste des sous-traitants et les paramètres de l'envoi transactionnel.
+- [ ] Vérifier l'applicabilité du DPA GitHub au compte et à l'utilisation de GitHub Actions.
+- [ ] Réaliser une restauration complète sur une base isolée et documenter le résultat.
 - [ ] Rechercher dans le build final tout SDK analytics, crash reporting, publicité, attribution ou tracking ajouté.
 - [ ] Décrire précisément les catégories de données, leur finalité, leur association au compte et le caractère facultatif/obligatoire dans Apple App Privacy.
 - [ ] Renseigner toutes les catégories et finalités Google Play Data Safety, les transferts vers des tiers, le chiffrement en transit et la suppression de données.
