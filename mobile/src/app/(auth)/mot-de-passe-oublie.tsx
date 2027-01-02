@@ -64,7 +64,7 @@ export default function MotDePasseOublieScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t('email')}
-          placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+          placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
           value={email}
           onChangeText={(value) => { setEmail(value); setMessage(''); }}
           autoCapitalize="none"
@@ -109,10 +109,10 @@ const styles = StyleSheet.create({
   containerDark: { backgroundColor: '#050806' },
   content: { flex: 1, justifyContent: 'center', alignSelf: 'center', width: '100%', maxWidth: 480, paddingHorizontal: 28, paddingVertical: 28 },
   back: { marginBottom: 24 },
-  link: { color: '#75B83C', fontSize: 16, fontWeight: '600' },
+  link: { color: '#3D6F1F', fontSize: 16, fontWeight: '600' },
   title: { color: '#111111', fontSize: 30, fontWeight: '800', letterSpacing: -0.7, marginBottom: 8 },
-  subtitle: { color: '#8A8A8E', fontSize: 15, lineHeight: 22, marginBottom: 24 },
-  mutedDark: { color: '#A1A1A6' },
+  subtitle: { color: '#60646C', fontSize: 15, lineHeight: 22, marginBottom: 24 },
+  mutedDark: { color: '#B0B4BA' },
   textDark: { color: '#FFFFFF' },
   input: {
     height: 54,
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   button: {
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#75B83C',
+    backgroundColor: '#3D6F1F',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
