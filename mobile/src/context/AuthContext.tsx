@@ -95,6 +95,23 @@ export function AuthProvider({
   const [authNotice, setAuthNotice] = useState<string | null>(null);
   const { t } = useI18n();
 
+  // Render Free may cold-start after inactivity. Authentication requests must
+  // tolerate that startup window instead of failing after the generic 8s API timeout.
+  const fetchAuth = async (url: string, init: RequestInit) => {
+    try {
+      return await apiFetch(url, init, 90_000);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (
+        error instanceof TypeError ||
+        /fetch failed|network request failed|networkerror/i.test(message)
+      ) {
+        throw new Error(t('networkUnavailable'));
+      }
+      throw error;
+    }
+  };
+
   const chargerSession = useCallback(async () => {
     try {
       const tokenSauvegarde = await getStoredToken();
@@ -184,7 +201,7 @@ export function AuthProvider({
   };
 
   const login = async (email: string, password: string) => {
-    const response = await apiFetch(`${API_URL}/auth/login`, {
+    const response = await fetchAuth(`${API_URL}/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -219,7 +236,7 @@ export function AuthProvider({
     email: string,
     password: string
   ) => {
-    const response = await apiFetch(`${API_URL}/auth/register`, {
+    const response = await fetchAuth(`${API_URL}/auth/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -248,7 +265,7 @@ export function AuthProvider({
     endpoint: string,
     email: string,
   ): Promise<void> => {
-    const response = await apiFetch(`${API_URL}${endpoint}`, {
+    const response = await fetchAuth(`${API_URL}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: email.trim().toLowerCase() }),
@@ -264,7 +281,7 @@ export function AuthProvider({
 
   const deleteAccount = async (password: string) => {
     if (!token) throw new Error(t('connectionImpossible'));
-    const response = await apiFetch(`${API_URL}/auth/account`, {
+    const response = await fetchAuth(`${API_URL}/auth/account`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${token}`,
