@@ -3909,6 +3909,124 @@ def historique():
     return jsonify(resultat)
 
 
+@app.route("/seances/<int:seance_id>/historique", methods=["PUT"])
+def modifier_seance_terminee(seance_id):
+    """Update all set values for one completed workout, atomically."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    data = request.get_json(silent=True) or {}
+    series_data = data.get("series")
+    if not isinstance(series_data, list) or len(series_data) > 500:
+        return jsonify({"error": "Liste de séries invalide"}), 400
+
+    valeurs = []
+    ids = []
+    for item in series_data:
+        if not isinstance(item, dict):
+            return jsonify({"error": "Série invalide"}), 400
+        try:
+            serie_id = entier_strict(item.get("id"))
+            poids = float(item.get("poids", 0))
+            repetitions = entier_strict(item.get("repetitions"))
+        except (TypeError, ValueError, OverflowError):
+            return jsonify({"error": "Poids ou répétitions invalides"}), 400
+
+        if not math.isfinite(poids) or poids < 0 or poids > 1000:
+            return jsonify({"error": "Le poids doit être compris entre 0 et 1000"}), 400
+        if repetitions < 1 or repetitions > 1000:
+            return jsonify({"error": "Les répétitions doivent être comprises entre 1 et 1000"}), 400
+        ids.append(serie_id)
+        valeurs.append((poids, repetitions, serie_id))
+
+    if len(ids) != len(set(ids)):
+        return jsonify({"error": "Identifiants de séries dupliqués"}), 400
+
+    conn = get_db()
+    try:
+        conn.execute("BEGIN")
+        seance = conn.execute(
+            """
+            SELECT id FROM seances
+            WHERE id = ? AND user_id = ? AND date_fin IS NOT NULL
+            """,
+            (seance_id, user["id"]),
+        ).fetchone()
+        if not seance:
+            conn.rollback()
+            return jsonify({"error": "Séance terminée introuvable"}), 404
+
+        existing_ids = {
+            row["id"]
+            for row in conn.execute(
+                "SELECT id FROM series WHERE seance_id = ?",
+                (seance_id,),
+            ).fetchall()
+        }
+        if set(ids) != existing_ids:
+            conn.rollback()
+            return jsonify({"error": "Les séries ne correspondent pas à cette séance"}), 400
+
+        for poids, repetitions, serie_id in valeurs:
+            conn.execute(
+                """
+                UPDATE series
+                SET poids = ?, repetitions = ?
+                WHERE id = ? AND seance_id = ?
+                """,
+                (poids, repetitions, serie_id, seance_id),
+            )
+
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Completed workout update failed")
+        return jsonify({"error": "Impossible de modifier la séance"}), 500
+    finally:
+        conn.close()
+
+    return jsonify({"status": "ok", "updated_sets": len(valeurs)})
+
+
+@app.route("/seances/<int:seance_id>", methods=["DELETE"])
+def supprimer_seance_terminee(seance_id):
+    """Delete one completed workout and its dependent rows for its owner."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    conn = get_db()
+    try:
+        conn.execute("BEGIN")
+        seance = conn.execute(
+            """
+            SELECT id FROM seances
+            WHERE id = ? AND user_id = ? AND date_fin IS NOT NULL
+            """,
+            (seance_id, user["id"]),
+        ).fetchone()
+        if not seance:
+            conn.rollback()
+            return jsonify({"error": "Séance terminée introuvable"}), 404
+
+        conn.execute("DELETE FROM series WHERE seance_id = ?", (seance_id,))
+        conn.execute("DELETE FROM seance_exercices WHERE seance_id = ?", (seance_id,))
+        conn.execute(
+            "DELETE FROM seances WHERE id = ? AND user_id = ?",
+            (seance_id, user["id"]),
+        )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Completed workout deletion failed")
+        return jsonify({"error": "Impossible de supprimer la séance"}), 500
+    finally:
+        conn.close()
+
+    return jsonify({"status": "ok", "deleted": True})
+
+
 # ============================================================
 # PROGRESSION
 # ============================================================
