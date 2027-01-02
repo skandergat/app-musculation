@@ -2092,10 +2092,7 @@ def exporter_donnees_compte():
                 SELECT
                     template_exercices.exercice_id,
                     exercices.nom AS exercice_nom,
-                    template_exercices.position,
-                    template_exercices.nombre_series,
-                    template_exercices.poids_prevu,
-                    template_exercices.repetitions_prevues
+                    template_exercices.position
                 FROM template_exercices
                 JOIN exercices ON exercices.id = template_exercices.exercice_id
                 WHERE template_exercices.template_id = ?
