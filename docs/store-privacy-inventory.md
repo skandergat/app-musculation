@@ -7,7 +7,7 @@
 - Supabase production `liftely` : `ACTIVE_HEALTHY`, PostgreSQL 17.11, région `eu-west-2` (Londres), 11 tables.
 - RLS est activé sur les 11 tables. La requête sur `information_schema.role_table_grants` retourne zéro privilège de table pour `anon`, `authenticated` et `service_role`. Aucune policy RLS n'a été créée ou modifiée. Le backend continue d'accéder à PostgreSQL par sa connexion serveur privée ; ne pas exposer les tables via Data API sans concevoir et tester les policies.
 - Comptages agrégés SQL (aucune ligne personnelle consultée) : 349 exercices, 2 utilisateurs, 2 sessions, 1 jeton d'action, 2 limites e-mail, 3 limites login, 7 séances, 16 séries, 8 associations séance/exercice, 0 templates, 0 associations de templates.
-- Render production `liftely-api` : branche `main`, région Oregon (États-Unis), plan Free. Les noms des variables de responsable, adresse, contact confidentialité, hébergeur, région, fournisseur e-mail, URL publique et accès base de données sont présents. Les noms `LIFTELY_LOG_RETENTION` et `LIFTELY_BACKUP_RETENTION` sont absents au contrôle du 2 janvier ; le template `/privacy` doit donc rester en mode brouillon/noindex.
+- Render production `liftely-api` : branche `main`, région Oregon (États-Unis), instance Free et workspace Hobby. Les variables de responsable, adresse, contact confidentialité, hébergeur, région, fournisseur e-mail et URL publique sont configurées par nom. `LIFTELY_LOG_RETENTION` et `LIFTELY_BACKUP_RETENTION` ne sont pas définies dans Render ; le code fournit désormais des valeurs par défaut factuelles issues des offres fournisseurs. La page reste noindex tant que `LIFTELY_PRIVACY_APPROVED=true` n'a pas été explicitement validé par le responsable.
 - Render staging est déployé depuis un commit de novembre 2026 ; le service est actif, mais les logs de requêtes ciblées ne contiennent pas de demandes auth sur la période vérifiée. Le staging n'est pas une preuve de livraison d'e-mail ou de bon fonctionnement sur appareil.
 - Une fonction d'export JSON authentifiée `GET /auth/data-export` est ajoutée dans la branche PR #135. Elle exporte le compte, les séances, exercices, séries et templates sans inclure hash de mot de passe ni jetons. L'écran Paramètres propose « Exporter mes données » via la feuille de partage native. Les préférences et mesures locales de profil ne sont pas envoyées au serveur et ne figurent pas dans l'export.
 - Suppression du compte dans l'application et demande Web sont déjà implémentées ; le parcours de suppression des données actives est couvert par les tests backend existants.
@@ -34,8 +34,8 @@ Le projet `liftely-staging` est `ACTIVE_HEALTHY`, avec deux migrations et 11 tab
 - **API :** Render, service `liftely-api`, région Oregon (États-Unis).
 - **Base de données :** Supabase PostgreSQL 17.11, région `eu-west-2` (Londres).
 - **E-mails transactionnels :** Brevo API via HTTPS. La région de traitement et les conditions contractuelles doivent être vérifiées dans le compte Brevo.
-- **Logs :** Render conserve des journaux de service et de requêtes selon les paramètres du compte. La durée exacte n'est pas renseignée dans l'environnement LIFTELY consulté.
-- **Sauvegardes :** workflow d'archive chiffrée présent dans le dépôt ; la rétention de l'archive de sauvegarde est documentée à 7 jours dans le suivi opérationnel. La durée des sauvegardes gérées Supabase et une restauration de bout en bout restent à confirmer/tester.
+- **Logs :** Render Hobby conserve les journaux de service 7 jours, dans la région du service (Oregon). Supabase Free conserve les logs du projet 1 jour en standard ; la documentation prévoit une réduction à 1 heure en état dégradé après dépassement du quota de requêtes de logs. Les empreintes anti-abus applicatives e-mail/IP sont purgées après 24 heures.
+- **Sauvegardes :** Supabase Free ne fournit pas de sauvegardes gérées téléchargeables. Le workflow GitHub Actions réalise un dump PostgreSQL quotidien, le valide, le chiffre en AES-256/GPG et conserve l'artefact 7 jours. Exécution de production #53288417811 réussie le 2 janvier 2027 ; artefact observé avec expiration le 9 janvier à 11:05 UTC. Le dépôt GitHub est public : l'artefact est téléchargeable par les lecteurs du dépôt sous forme chiffrée. Le workflow ne remplace pas un test de restauration complet ; aucun exercice de restauration isolé n'est attesté.
 - Aucun SDK d'analytics ou de publicité n'a été identifié dans les dépendances mobiles examinées. Cela ne permet pas de conclure sur les logs techniques des fournisseurs ni sur d'éventuels services activés hors dépôt. Recontrôler le build natif et la configuration des fournisseurs avant soumission.
 
 Le service Render et la base Supabase sont dans des régions différentes. Cela peut augmenter la latence des requêtes, mais ne change pas la région de stockage de la base, qui est Londres.
@@ -48,15 +48,15 @@ Le service Render et la base Supabase sont dans des régions différentes. Cela 
 - Une réinitialisation de mot de passe révoque les sessions existantes.
 - La confirmation de suppression du compte supprime le compte et ses données d'entraînement actives (séances, séries, templates, sessions et jetons d'action).
 - Depuis Paramètres, la personne connectée peut exporter les données serveur sous forme JSON ; l'export exclut les secrets d'authentification.
-- La durée de conservation des logs Render et des sauvegardes Supabase doit être confirmée dans les paramètres fournisseurs avant publication.
+- Les durées des logs Render, des logs Supabase et des archives GitHub Actions sont maintenant documentées dans `docs/GDPR_PROCESSORS_RETENTION_AND_TRANSFERS.md`. La rétention des journaux internes des fournisseurs, des dossiers de support et des données de compte fournisseur reste soumise à leurs politiques propres.
 
 ## Points à compléter avant publication
 
 - Confirmer l'identité juridique exacte et l'adresse postale du responsable du traitement.
 - Confirmer l'adresse de contact dédiée à la confidentialité.
-- Confirmer les contrats de sous-traitance (DPA) et les sous-traitants de Render, Supabase et Brevo, leurs régions et les garanties de transfert hors EEE.
-- Définir et renseigner les durées exactes de rétention des journaux et sauvegardes dans Render.
-- Confirmer les paramètres de sauvegarde Supabase et réaliser une restauration isolée documentée.
+- Vérifier dans chaque compte l'entité contractante, l'applicabilité et la version des DPA Render, Supabase, Brevo et GitHub, ainsi que les listes de sous-traitants et garanties de transfert hors EEE. Les textes publics sont répertoriés dans `docs/GDPR_PROCESSORS_RETENTION_AND_TRANSFERS.md`.
+- Réaliser une restauration isolée documentée et vérifier la conservation d'une copie chiffrée hors site privée.
+- Confirmer dans le compte GitHub la rétention des logs d'exécution et la bonne protection des artefacts du dépôt public.
 - Vérifier la page publique de confidentialité et la page de suppression de compte.
 - Revoir le build natif final et remplir Apple App Privacy et Google Play Data safety avec le mapping réel.
 
