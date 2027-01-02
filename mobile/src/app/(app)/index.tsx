@@ -232,7 +232,7 @@ export default function HomeScreen() {
         <Text style={[styles.sousTitreHome, dark && styles.mutedDark]}>{t('chooseWorkout')}</Text>
 
         <Pressable style={({pressed}) => [styles.carte, dark && styles.carteDark, pressed && styles.presse]} onPress={() => ouvrirCategorie('gym')}>
-          <View style={styles.icone}>
+          <View style={[styles.icone, dark && styles.iconeDark]}>
             <View style={styles.halteres}>
               <View style={styles.plateGauche}/><View style={styles.barreHalteres}/><View style={styles.plateDroite}/>
             </View>
@@ -276,6 +276,7 @@ const styles = StyleSheet.create({
   carteCalisthenics:{backgroundColor:'#EAF4E2',borderColor:'#D1E4C5'},
   carteCalisthenicsDark:{backgroundColor:'#172019',borderColor:'#314535'},
   icone:{width:68,height:68,borderRadius:20,backgroundColor:'#75B83C',justifyContent:'center',alignItems:'center'},
+  iconeDark:{backgroundColor:'#C2F870'},
   halteres:{width:52,height:34,flexDirection:'row',alignItems:'center',justifyContent:'center'},
   plateGauche:{width:10,height:28,borderRadius:3,backgroundColor:'#FFF'},
   barreHalteres:{width:26,height:7,borderRadius:3,backgroundColor:'#FFF'},
