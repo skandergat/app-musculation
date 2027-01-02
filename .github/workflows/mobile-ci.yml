@@ -60,6 +60,9 @@ jobs:
       - name: Verify Android permission minimization
         run: npm run check:android-permissions
 
+      - name: Verify brand icon assets
+        run: npm run check:brand-assets
+
       - name: Lint
         run: npm run lint
 
