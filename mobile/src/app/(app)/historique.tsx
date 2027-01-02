@@ -305,7 +305,7 @@ export default function HistoriqueScreen() {
       <SafeAreaView style={[styles.centre, dark && styles.containerDark]}>
         <ActivityIndicator
           size="large"
-          color="#75B83C"
+          color="#3D6F1F"
         />
       </SafeAreaView>
     );
@@ -559,7 +559,7 @@ export default function HistoriqueScreen() {
           <RefreshControl
             refreshing={rafraichissement}
             onRefresh={onRefresh}
-            tintColor="#75B83C"
+            tintColor="#3D6F1F"
           />
         }
         ListEmptyComponent={
@@ -683,10 +683,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  containerDark: { backgroundColor: '#0B0B0D' },
-  cardDark: { backgroundColor: '#1C1C1E' },
+  containerDark: { backgroundColor: '#000000' },
+  cardDark: { backgroundColor: '#171A15' },
   textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
+  mutedDark: { color: '#B0B4BA' },
 
   centre: {
     flex: 1,
@@ -732,12 +732,12 @@ const styles = StyleSheet.create({
   duree: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#75B83C',
+    color: '#3D6F1F',
   },
 
   sousTitre: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 4,
     marginBottom: 14,
   },
@@ -754,13 +754,13 @@ const styles = StyleSheet.create({
 
   exerciceDetail: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 2,
   },
 
   plusExercices: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 2,
     marginBottom: 8,
   },
@@ -778,18 +778,18 @@ const styles = StyleSheet.create({
   ouvrirTexte: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#75B83C',
+    color: '#3D6F1F',
   },
 
   fleche: {
     fontSize: 24,
-    color: '#75B83C',
+    color: '#3D6F1F',
     lineHeight: 24,
   },
 
   videTexte: {
     fontSize: 14,
-    color: '#8A8A8E',
+    color: '#60646C',
     textAlign: 'center',
     marginTop: 40,
   },
@@ -809,7 +809,7 @@ const styles = StyleSheet.create({
 
   erreurAide: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     textAlign: 'center',
   },
 
@@ -828,7 +828,7 @@ const styles = StyleSheet.create({
 
   flecheRetour: {
     fontSize: 36,
-    color: '#75B83C',
+    color: '#3D6F1F',
     lineHeight: 36,
     marginRight: 4,
   },
@@ -836,7 +836,7 @@ const styles = StyleSheet.create({
   retourTexte: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#75B83C',
+    color: '#3D6F1F',
   },
 
   detailTitre: {
@@ -865,7 +865,7 @@ const styles = StyleSheet.create({
 
   infoDetail: {
     fontSize: 14,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 6,
   },
 
@@ -888,7 +888,7 @@ const styles = StyleSheet.create({
 
   statLabel: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginTop: 3,
   },
 
@@ -944,7 +944,7 @@ const styles = StyleSheet.create({
 
   multiplication: {
     fontSize: 16,
-    color: '#8A8A8E',
+    color: '#60646C',
     marginHorizontal: 8,
   },
 
@@ -961,7 +961,7 @@ const styles = StyleSheet.create({
 
   finDetailTexte: {
     fontSize: 13,
-    color: '#8A8A8E',
+    color: '#60646C',
   },
   actionsDetail: {
     flexDirection: 'row',
@@ -972,7 +972,7 @@ const styles = StyleSheet.create({
   boutonAction: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#75B83C',
+    borderColor: '#3D6F1F',
     paddingVertical: 10,
     paddingHorizontal: 14,
   },
@@ -981,12 +981,12 @@ const styles = StyleSheet.create({
   },
   boutonActionPrincipal: {
     borderRadius: 10,
-    backgroundColor: '#75B83C',
+    backgroundColor: '#3D6F1F',
     paddingVertical: 10,
     paddingHorizontal: 14,
   },
   texteAction: {
-    color: '#75B83C',
+    color: '#3D6F1F',
     fontWeight: '700',
   },
   texteActionPrincipal: {
@@ -1007,7 +1007,7 @@ const styles = StyleSheet.create({
   inputEdition: {
     minWidth: 64,
     borderWidth: 1,
-    borderColor: '#75B83C',
+    borderColor: '#3D6F1F',
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 6,
