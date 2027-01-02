@@ -1,7 +1,7 @@
 # Builds EAS et publication mobile
 
 ## État
-La branche candidate `chore/expo-sdk-58-upgrade` prépare Expo SDK 58 / React Native 0.88 / React 19.3 et Expo Router. La PR #121 vers `main` est ouverte, non fusionnée et ses cinq checks contrôlés sur le commit candidat sont verts. La PR #136 ajoute les correctifs de finalisation et doit obtenir une CI verte avant intégration. Un build Android Preview a été installé et testé sur appareil ; il ne remplace pas une recette iOS. Aucun test iPhone réel n'est attesté. La branche `main` reste sur SDK 57 tant que la migration n'est pas fusionnée. Schéma URL : `liftely://`. Les identifiants sont déjà configurés : iOS bundle ID et Android package `com.liftely.app`, version `1.0.0`, EAS owner `skanderbali2026`, project ID `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Assets présents dans `mobile/assets/images/` : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. L'icône actuelle est encore bleue et ne correspond pas à la palette blanche/verte et verte/noire validée ; elle doit être remplacée avant la release.
+La branche candidate `chore/expo-sdk-58-upgrade` prépare Expo SDK 58 / React Native 0.88 / React 19.3 et Expo Router. La PR #139 a été fusionnée dans cette branche au commit `7780899110c6e3779cbffed278dc1cc548b8b7e8` après succès des trois workflows CI (`mobile-validate`, `validate`, `postgres-adapter`). La PR #121 vers `main` reste ouverte et non fusionnée ; ses checks sont relancés sur le nouveau HEAD candidat. Un build Android Preview a été installé et testé sur appareil ; il ne remplace pas une recette iOS. Aucun test iPhone réel n'est attesté. La branche `main` reste sur SDK 57 tant que la migration n'est pas fusionnée. Schéma URL : `liftely://`. Les identifiants sont déjà configurés : iOS bundle ID et Android package `com.liftely.app`, version `1.0.0`, EAS owner `skanderbali2026`, project ID `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Assets présents dans `mobile/assets/images/` : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. L'icône actuelle est encore bleue et ne correspond pas à la palette blanche/verte et verte/noire validée ; elle doit être remplacée avant la release.
 
 ## EAS
 `mobile/eas.json` définit les profils development, preview et production, ainsi que submit.production. Le paquet expo-dev-client est installé pour le profil development. Le projet EAS est déjà lié dans `mobile/app.json` au compte `skanderbali2026` avec l'identifiant `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Vérifier que le propriétaire conserve l'accès au compte et aux credentials Apple/Google ; ne pas recopier de secret dans Git.
@@ -13,8 +13,13 @@ Avant un build de production :
 - effectuer une recette iOS sur iPhone réel et une recette Android complète ;
 - valider les captures stores, les déclarations App Privacy/Data Safety et les informations du responsable de traitement.
 
-## Identifiants
-Choisir un reverse-DNS stable, par exemple `com.organisation.liftely`, uniquement après vérification et confirmation de propriété. Ne pas utiliser une valeur exemple. Changer l'identifiant après publication peut empêcher la mise à jour d'une app existante.
+## Identifiants confirmés
+- iOS bundle ID : `com.liftely.app`.
+- Android package : `com.liftely.app`.
+- Version Expo : `1.0.0`.
+- EAS owner : `skanderbali2026`.
+- EAS project ID : `bc5dd394-30a7-4786-a37d-7716b072dfbb`.
+- `mobile/eas.json` utilise `appVersionSource: remote` et `autoIncrement: true` pour le profil production. Ne pas changer les identifiants après publication sans plan de migration.
 
 ## Commandes
 Depuis `mobile/` :
