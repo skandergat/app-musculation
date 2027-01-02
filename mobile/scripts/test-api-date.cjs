@@ -9,9 +9,13 @@ const source = fs.readFileSync(sourcePath, 'utf8');
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
 }).outputText;
-const module = { exports: {} };
-vm.runInNewContext(compiled, { module, exports: module.exports, Date });
-const { parseApiDate } = module.exports;
+const compiledModule = { exports: {} };
+vm.runInNewContext(compiled, {
+  module: compiledModule,
+  exports: compiledModule.exports,
+  Date,
+});
+const { parseApiDate } = compiledModule.exports;
 
 process.env.TZ = 'Europe/Paris';
 
