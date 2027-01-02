@@ -23,7 +23,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": [
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
@@ -43,7 +43,6 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio",
       "expo-asset",
       "expo-secure-store",
       "expo-web-browser",

@@ -57,6 +57,9 @@ jobs:
       - name: Store listing metadata character limits
         run: npm run check:store-metadata
 
+      - name: Verify Android permission minimization
+        run: npm run check:android-permissions
+
       - name: Lint
         run: npm run lint
 
