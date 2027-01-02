@@ -1,5 +1,6 @@
 import os
 import unittest
+from datetime import datetime
 from unittest.mock import patch
 
 from backend import app as backend_app
@@ -10,8 +11,8 @@ class PrivacyPolicyTests(unittest.TestCase):
         self.client = backend_app.app.test_client()
         self.cleanup_patch = patch.object(
             backend_app,
-            "purger_auth_temporaire_periodiquement",
-            return_value=None,
+            "_LAST_AUTH_CLEANUP",
+            datetime.now(),
         )
         self.cleanup_patch.start()
 
