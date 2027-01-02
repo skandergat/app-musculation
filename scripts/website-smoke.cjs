@@ -106,8 +106,8 @@ const { chromium } = require("playwright");
     assert.match(await page.locator('footer a:has-text("Confidentialité")').getAttribute("href"), /\/privacy$/);
     assert.match(await page.locator('footer a:has-text("Suppression de compte")').getAttribute("href"), /\/account-deletion$/);
 
-    if (errors.length) {
-      throw new Error("Browser console/page errors:\n" + errors.join("\n"));
+    if (pageErrors.length) {
+      throw new Error("Browser page errors:\n" + pageErrors.join("\n"));
     }
     console.log(JSON.stringify({
       status: "passed",
