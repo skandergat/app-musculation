@@ -1,0 +1,41 @@
+name: Website browser smoke
+
+on:
+  push:
+    paths:
+      - "website/**"
+      - "scripts/website-smoke.cjs"
+      - ".github/workflows/website-e2e.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - "scripts/website-smoke.cjs"
+      - ".github/workflows/website-e2e.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    name: Browser smoke (desktop + mobile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright in temporary directory
+        run: npm install --prefix /tmp/liftely-playwright playwright@1.57.0
+      - name: Install Chromium
+        run: /tmp/liftely-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start static website
+        run: |
+          python3 -m http.server 8000 --directory website >/tmp/liftely-website.log 2>&1 &
+          sleep 2
+      - name: Test screenshot gallery, mobile navigation, roadmap and video
+        env:
+          NODE_PATH: /tmp/liftely-playwright/node_modules
+        run: node scripts/website-smoke.cjs
