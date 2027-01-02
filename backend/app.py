@@ -2133,9 +2133,16 @@ def privacy_policy():
         "region": os.getenv("LIFTELY_HOSTING_REGION", "").strip(),
         "hebergeur": os.getenv("LIFTELY_HOSTING_PROVIDER", "Render").strip(),
         "email_provider": os.getenv("LIFTELY_EMAIL_PROVIDER", "").strip(),
-        "retention_sauvegarde": os.getenv("LIFTELY_BACKUP_RETENTION", "").strip(),
-        "retention_logs": os.getenv("LIFTELY_LOG_RETENTION", "").strip(),
+        "retention_sauvegarde": os.getenv(
+            "LIFTELY_BACKUP_RETENTION",
+            "Archives PostgreSQL chiffrées GitHub Actions : 7 jours après création ; Supabase Free ne fournit pas de sauvegardes gérées téléchargeables.",
+        ).strip(),
+        "retention_logs": os.getenv(
+            "LIFTELY_LOG_RETENTION",
+            "Render Hobby : 7 jours ; journaux Supabase Free : 1 jour (susceptible de tomber à 1 heure en état dégradé) ; empreintes anti-abus applicatives : 24 heures.",
+        ).strip(),
     }
+    privacy_approved = os.getenv("LIFTELY_PRIVACY_APPROVED", "").strip().lower() == "true"
     manquants = [
         libelle
         for cle, libelle in (
@@ -2149,6 +2156,8 @@ def privacy_policy():
         )
         if not champs[cle]
     ]
+    if not privacy_approved:
+        manquants.append("validation finale du responsable (LIFTELY_PRIVACY_APPROVED=true)")
     return render_template(
         "privacy.html",
         **champs,
