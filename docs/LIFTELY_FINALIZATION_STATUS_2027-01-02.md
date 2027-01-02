@@ -4,10 +4,10 @@
 
 ## Résumé
 
-- **18/66 tâches cochées** (27,3 %) ; **48 tâches restent ouvertes**.
+- **27/66 tâches cochées** (40,9 %) ; **39 tâches restent ouvertes**.
 - La tâche #27 (inscription/connexion) a été rouverte : l'inscription Android a récemment retourné `fetch failed`. Un timeout d'authentification de 90 secondes et un message réseau traduit sont intégrés dans la branche candidate ; il faut encore vérifier le parcours sur appareil.
 - Le site vitrine est en ligne sur Render. Les trois captures ont été vérifiées par comparaison Base64 avec les trois fichiers sources et sont intégrées dans le HTML publié. Les tâches site #54, #55 et #56 sont cochées ; l'hébergement gratuit et l'URL Render sont choisis (#58), sans domaine personnalisé.
-- La PR #138 porte les corrections de timezone, l'édition/suppression de séances terminées, l'export JSON RGPD, les listings store en quatre langues et cette checklist. Les trois workflows CI ont réussi sur le même contenu applicatif ; les vérifications sont relancées sur le HEAD documentaire final. La recette sur appareil reste nécessaire pour l'authentification Android et iOS.
+- La PR #139 a été fusionnée dans `chore/expo-sdk-58-upgrade` au commit `7780899110c6e3779cbffed278dc1cc548b8b7e8`. Les trois workflows CI sont verts : `mobile-validate`, `validate`, `postgres-adapter`. La PR #121 vers `main` est toujours ouverte et ses checks sont en cours sur le nouveau HEAD. La recette sur appareil reste nécessaire pour l'authentification Android et iOS.
 - La conformité juridique/store reste en brouillon. Les variables de rétention des logs et sauvegardes ne sont pas présentes sur le service Render production et les DPA/garanties fournisseurs doivent être confirmés.
 - Aucune migration Supabase, écriture de données de production, modification de secret, fusion dans `main` ou déploiement API production n'a été exécuté.
 
