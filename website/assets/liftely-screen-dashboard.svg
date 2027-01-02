@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+<title id="title">Tableau de bord LIFTELY</title><desc id="desc">Maquette du tableau de bord LIFTELY avec démarrage de séance et historique.</desc><defs>
+  <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142019"/><stop offset=".52" stop-color="#0D120F"/><stop offset="1" stop-color="#080B09"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D1FF8A"/><stop offset="1" stop-color="#75B83C"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B251E"/><stop offset="1" stop-color="#121814"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="#070A08"/>
+<circle cx="850" cy="260" r="330" fill="#75B83C" opacity=".10" filter="url(#shadow)"/>
+<rect x="132" y="38" width="816" height="1844" rx="118" fill="#030504" stroke="#39443B" stroke-width="8"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="url(#screenBg)"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="none" stroke="#202B23" stroke-width="3"/>
+<g font-family="Inter,Arial,sans-serif" fill="#F2F5F1">
+  <text x="220" y="142" font-size="29" font-weight="700">9:41</text>
+  <g transform="translate(770 112)" fill="#F2F5F1"><rect x="0" y="18" width="9" height="15" rx="3"/><rect x="16" y="11" width="9" height="22" rx="3"/><rect x="32" y="5" width="9" height="28" rx="3"/><path d="M66 12q22-22 44 0l-22 27z"/><rect x="124" y="8" width="44" height="25" rx="6" fill="none" stroke="#F2F5F1" stroke-width="3"/><rect x="168" y="15" width="5" height="11" rx="2"/><rect x="130" y="14" width="30" height="13" rx="3"/></g>
+</g>
+
+<g font-family="Inter,Arial,sans-serif">
+  <text x="220" y="250" font-size="42" font-weight="800" letter-spacing="-2">LIFT<tspan fill="#C2F870">E</tspan>LY<tspan fill="#C2F870">.</tspan></text>
+  <circle cx="824" cy="226" r="42" fill="#1B271E" stroke="#41513F" stroke-width="2"/>
+  <circle cx="824" cy="214" r="13" fill="#C2F870"/><path d="M798 251q26-32 52 0" fill="#C2F870"/>
+  <text x="220" y="380" font-size="28" fill="#AAB5AC">Bonjour,</text>
+  <text x="220" y="452" font-size="58" font-weight="800">Prêt à progresser ?</text>
+  <rect x="220" y="520" width="640" height="360" rx="32" fill="url(#card)" stroke="#344438" stroke-width="3"/>
+  <text x="260" y="590" font-size="22" font-weight="700" letter-spacing="2" fill="#C2F870">SÉANCE DU JOUR</text>
+  <text x="260" y="675" font-size="48" font-weight="800">Upper body</text>
+  <text x="260" y="725" font-size="25" fill="#AAB5AC">Musculation · Haut du corps</text>
+  <rect x="260" y="770" width="560" height="76" rx="19" fill="url(#green)"/>
+  <text x="540" y="819" text-anchor="middle" font-size="26" font-weight="800" fill="#10160D">Commencer une séance</text>
+  <text x="220" y="980" font-size="31" font-weight="800">Ton activité</text>
+  <rect x="220" y="1020" width="305" height="190" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
+  <rect x="555" y="1020" width="305" height="190" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
+  <text x="258" y="1080" font-size="22" fill="#9AA69C">Séances</text>
+  <text x="258" y="1160" font-size="60" font-weight="800">03</text>
+  <text x="592" y="1080" font-size="22" fill="#9AA69C">Exercices</text>
+  <text x="592" y="1160" font-size="60" font-weight="800">12</text>
+  <text x="220" y="1320" font-size="31" font-weight="800">Dernières séances</text>
+  <rect x="220" y="1360" width="640" height="128" rx="24" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
+  <circle cx="286" cy="1424" r="35" fill="#243728"/><path d="M270 1424h32m-16-16v32" stroke="#C2F870" stroke-width="5" stroke-linecap="round"/>
+  <text x="346" y="1412" font-size="27" font-weight="700">Dos & biceps</text>
+  <text x="346" y="1455" font-size="21" fill="#9AA69C">Historique · Voir les détails</text>
+  <path d="M810 1415l16 12-16 12" fill="none" stroke="#C2F870" stroke-width="4" stroke-linecap="round"/>
+  <text x="220" y="1580" font-size="22" fill="#89968D">Structure · Suivi · Progression</text>
+</g>
+<rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
+</svg>
