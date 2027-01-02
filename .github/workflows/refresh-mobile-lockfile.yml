@@ -1,20 +1,26 @@
 name: Refresh mobile lockfile for security overrides
 
 on:
-  push:
+  pull_request:
     branches:
-      - fix/mobile-security-overrides-20270102
+      - chore/expo-sdk-58-upgrade
+    paths:
+      - "mobile/package.json"
+      - "mobile/package-lock.json"
 
 permissions:
   contents: write
 
 jobs:
   refresh-lockfile:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/mobile-security-overrides-20270102'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
           persist-credentials: true
 
       - uses: actions/setup-node@v5
@@ -46,5 +52,5 @@ jobs:
             echo "Lockfile already current."
           else
             git commit -m "fix(mobile): refresh lockfile for security overrides"
-            git push
+            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
           fi
