@@ -1602,9 +1602,21 @@ const styles = StyleSheet.create({
   mutedDark: { color: '#A1A1A6' },
 
   contenu: {
-    padding: 20,
+    paddingHorizontal: 18,
+    paddingTop: 16,
     paddingBottom: 50,
   },
+  sessionOverview: { backgroundColor: '#142015', borderRadius: 22, padding: 18, marginBottom: 22 },
+  sessionOverviewDark: { backgroundColor: '#18251A' },
+  sessionOverviewTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
+  sessionEyebrow: { color: '#B8D7A7', fontSize: 9, fontWeight: '900', letterSpacing: 1.8, marginBottom: 6 },
+  sessionOverviewTitle: { color: '#FFFFFF', fontSize: 23, fontWeight: '900' },
+  sessionLiveBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF1C', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, gap: 6 },
+  sessionLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#C2F870' },
+  sessionLiveText: { color: '#E8F4E2', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  sessionProgressTrack: { height: 6, backgroundColor: '#FFFFFF2B', borderRadius: 6, overflow: 'hidden' },
+  sessionProgressFill: { height: 6, backgroundColor: '#C2F870', borderRadius: 6 },
+  sessionProgressLabel: { color: '#C6D4C0', fontSize: 11, fontWeight: '700', marginTop: 8 },
 
   chargement: {
     flex: 1,
