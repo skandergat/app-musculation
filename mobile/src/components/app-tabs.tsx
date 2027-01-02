@@ -1,4 +1,4 @@
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { NativeTabs } from 'expo-router/native-tabs';
 import { Colors } from '@/constants/theme';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
