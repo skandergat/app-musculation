@@ -6,7 +6,7 @@ from backend.db_compat import validate_postgres_dsn
 class SupabasePoolerDsnTests(unittest.TestCase):
     def test_rejects_plain_postgres_username_for_shared_pooler(self):
         dsn = "postgresql://postgres:dummy@aws-0-eu-west-2.pooler.supabase.com:5432/postgres"
-        with self.assertRaisesRegex(ValueError, r"postgres\\.<project-ref>"):
+        with self.assertRaisesRegex(ValueError, "pooler username"):
             validate_postgres_dsn(dsn)
 
     def test_accepts_project_qualified_username_for_shared_pooler(self):
