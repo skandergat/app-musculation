@@ -5,7 +5,7 @@
 ## Résumé
 
 - **18/66 tâches cochées** (27,3 %) ; **48 tâches restent ouvertes**.
-- La tâche #27 (inscription/connexion) a été rouverte : l'inscription Android a récemment retourné `fetch failed`. Un timeout d'authentification de 90 secondes et un message réseau traduit sont ajoutés dans la PR #136 ; il faut encore vérifier le parcours sur appareil.
+- La tâche #27 (inscription/connexion) a été rouverte : l'inscription Android a récemment retourné `fetch failed`. Un timeout d'authentification de 90 secondes et un message réseau traduit sont intégrés dans la branche candidate ; il faut encore vérifier le parcours sur appareil.
 - Le site vitrine est en ligne sur Render. Les trois captures ont été vérifiées par comparaison Base64 avec les trois fichiers sources et sont intégrées dans le HTML publié. Les tâches site #54, #55 et #56 sont cochées ; l'hébergement gratuit et l'URL Render sont choisis (#58), sans domaine personnalisé.
 - La PR #138 porte les corrections de timezone, l'édition/suppression de séances terminées, l'export JSON RGPD, les listings store en quatre langues et cette checklist. Les trois workflows CI ont réussi sur le même contenu applicatif ; les vérifications sont relancées sur le HEAD documentaire final. La recette sur appareil reste nécessaire pour l'authentification Android et iOS.
 - La conformité juridique/store reste en brouillon. Les variables de rétention des logs et sauvegardes ne sont pas présentes sur le service Render production et les DPA/garanties fournisseurs doivent être confirmés.
@@ -16,12 +16,10 @@
 | Élément | État | Lien |
 |---|---|---|
 | PR #132 — refonte visuelle et galerie | Fusionnée dans la branche candidate | https://github.com/skandergat/app-musculation/pull/132 |
-| PR #121 — migration Expo SDK 58 vers main | Ouverte ; 5 checks verts sur le HEAD contrôlé | https://github.com/skandergat/app-musculation/pull/121 |
-| PR #134 — dossier de reprise/audit précédent | Supersédée par le dossier de finalisation | https://github.com/skandergat/app-musculation/pull/134 |
-| PR #135 — premier correctif release blockers | Supersédée | https://github.com/skandergat/app-musculation/pull/135 |
-| PR #136 — finalisation, GDPR export et correctifs | Supersédée par #138 | https://github.com/skandergat/app-musculation/pull/136 |
-| PR #137 — relance CI intermédiaire | Supersédée par #138 | https://github.com/skandergat/app-musculation/pull/137 |
-| PR #138 — validation finale | Ouverte ; CI relancée sur le HEAD documentaire | https://github.com/skandergat/app-musculation/pull/138 |
+| PR #139 — finalisation, correctifs et checklist | Fusionnée dans `chore/expo-sdk-58-upgrade` au commit `7780899110c6e3779cbffed278dc1cc548b8b7e8` | https://github.com/skandergat/app-musculation/pull/139 |
+| PR #121 — migration Expo SDK 58 vers main | Ouverte ; CI relancée sur le nouveau HEAD, pas fusionnée | https://github.com/skandergat/app-musculation/pull/121 |
+
+Les PR #134, #135, #136, #137 et #138 ont été fermées comme versions intermédiaires supersédées par la PR #139.
 
 Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work/liftely-release-final-20270102`. La branche `main` n'est pas modifiée.
 
