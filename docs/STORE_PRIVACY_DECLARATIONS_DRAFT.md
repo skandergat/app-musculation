@@ -27,7 +27,7 @@ Référence technique : inventaire `docs/store-privacy-inventory.md`, template p
 - Un export JSON authentifié est intégré dans la PR #139, fusionnée dans la branche candidate : `GET /auth/data-export` et action « Exporter mes données » dans Paramètres. Il inclut le compte, les séances, les exercices, les séries et les templates ; il exclut les hashes de mots de passe et les jetons. Les préférences et mesures de profil stockées localement ne sont pas transmises à l'API et ne sont pas incluses.
 - La suppression de compte active est déjà implémentée côté app/API et le parcours de suppression des données est testé en CI.
 - Contrôle Supabase production en lecture seule : projet `ACTIVE_HEALTHY`, 11 tables avec RLS activé, zéro privilège de table accordé aux rôles `anon`, `authenticated`, `service_role`, aucun changement de policy/grant effectué. Comptages agrégés : 2 utilisateurs, 7 séances, 16 séries, 349 exercices.
-- Contrôle Render production : les variables de responsable, adresse, contact, hébergeur, région et fournisseur e-mail sont présentes par nom. Les variables de rétention n'étant pas configurées, le code fournit désormais des valeurs par défaut factuelles : Render Hobby 7 jours ; Supabase Free logs 1 jour en standard (jusqu'à 1 heure en état dégradé) ; anti-abus 24 heures ; archives GitHub Actions 7 jours. Un verrou séparé `LIFTELY_PRIVACY_APPROVED` maintient la page `/privacy` en brouillon/noindex jusqu'à validation explicite du responsable.
+- Contrôle Render production : les variables de responsable, adresse, contact, hébergeur, région et fournisseur e-mail sont présentes par nom. Les variables de rétention n'étant pas configurées, le code fournit désormais des valeurs par défaut factuelles : Render : rétention dépendant du plan workspace (Hobby 7 jours, Pro 14 jours, Scale/Enterprise 30 jours ; plan workspace à confirmer) ; Supabase Free logs 1 jour en standard (jusqu'à 1 heure en état dégradé) ; anti-abus 24 heures ; archives GitHub Actions 7 jours. Un verrou séparé `LIFTELY_PRIVACY_APPROVED` maintient la page `/privacy` en brouillon/noindex jusqu'à validation explicite du responsable.
 
 ## Réponses provisoires — questions de principe
 
@@ -40,7 +40,7 @@ Référence technique : inventaire `docs/store-privacy-inventory.md`, template p
 
 ## Vérifications requises avant de remplir les formulaires
 
-- [x] Confirmer la région Render et la rétention des logs de service : Oregon, workspace Hobby, 7 jours.
+- [x] Confirmer la région Render : Oregon. La durée des logs est identifiée comme dépendante du plan workspace (Hobby 7 j / Pro 14 j / Scale-Enterprise 30 j), mais le plan du workspace doit encore être confirmé dans le Dashboard.
 - [x] Confirmer la région Supabase et la rétention des logs de projet : Londres, Free, 1 jour en standard (1 heure possible en état dégradé). Confirmer l'absence de sauvegardes gérées téléchargeables sur le plan Free.
 - [x] Confirmer la rétention et l'exécution réelle de l'archive GitHub Actions : chiffrement AES-256/GPG, 7 jours ; dernière exécution production réussie le 2 janvier 2027, artefact expirant le 9 janvier 2027.
 - [ ] Vérifier dans le compte Render l'entité cliente, l'applicabilité et la version du DPA, ainsi que l'abonnement aux notifications de sous-traitants.
