@@ -100,6 +100,23 @@ created_set = client.post(
 assert created_set.status_code == 201, created_set.data
 series_id = created_set.get_json()["series_id"]
 
+# GDPR data export includes the owner's data only and excludes credentials.
+export_a = client.get("/auth/data-export", headers=headers_a)
+assert export_a.status_code == 200, export_a.data
+export_data_a = export_a.get_json()
+assert export_data_a["account"]["email"] == "isolation-a@example.test"
+assert len(export_data_a["workouts"]) == 1
+assert export_data_a["workouts"][0]["id"] == session_id
+assert export_data_a["workouts"][0]["series"][0]["poids"] == 42.5
+assert "password_hash" not in export_data_a["account"]
+assert "token" not in export_data_a
+assert "Cache-Control" in export_a.headers
+assert "no-store" in export_a.headers["Cache-Control"]
+
+export_b = client.get("/auth/data-export", headers=headers_b)
+assert export_b.status_code == 200, export_b.data
+assert export_b.get_json()["workouts"] == []
+
 # Cross-account read/write/delete/finish attempts must not disclose or mutate A's data.
 assert client.post(
     f"/seances/{session_id}/exercices",
