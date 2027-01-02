@@ -91,7 +91,7 @@ export default function InscriptionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("name")}
-          placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+          placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
           value={nom}
           onChangeText={(value) => { setNom(value); setMessage(''); }}
           autoCapitalize="words"
@@ -101,7 +101,7 @@ export default function InscriptionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("email")}
-          placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+          placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
           value={email}
           onChangeText={(value) => { setEmail(value); setMessage(''); }}
           autoCapitalize="none"
@@ -113,7 +113,7 @@ export default function InscriptionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("password")}
-          placeholderTextColor="#8A8A8E"
+          placeholderTextColor="#60646C"
           value={password}
           onChangeText={(value) => { setPassword(value); setMessage(''); }}
           secureTextEntry
@@ -126,7 +126,7 @@ export default function InscriptionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("confirmPassword")}
-          placeholderTextColor="#8A8A8E"
+          placeholderTextColor="#60646C"
           value={confirmation}
           onChangeText={(value) => { setConfirmation(value); setMessage(''); }}
           secureTextEntry
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   },
   containerDark: { backgroundColor: '#050806' },
   textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
+  mutedDark: { color: '#B0B4BA' },
   inputDark: { backgroundColor: '#111813', color: '#FFFFFF', borderColor: '#2B3A2D' },
   contenu: {
     flex: 1,
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   retourTexte: {
     fontSize: 16,
-    color: '#75B83C',
+    color: '#3D6F1F',
     fontWeight: '600',
   },
   titre: {
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
   },
   sousTitre: {
     fontSize: 15,
-    color: '#8A8A8E',
+    color: '#60646C',
     lineHeight: 22,
     marginBottom: 24,
   },
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   bouton: {
     height: 54,
     borderRadius: 14,
-    backgroundColor: '#75B83C',
+    backgroundColor: '#3D6F1F',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
@@ -275,12 +275,12 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   question: {
-    color: '#8A8A8E',
+    color: '#60646C',
     fontSize: 14,
     marginBottom: 6,
   },
   lien: {
-    color: '#75B83C',
+    color: '#3D6F1F',
     fontSize: 15,
     fontWeight: '700',
   },
