@@ -15,6 +15,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
 import { API_URL, apiFetch } from '@/config/api';
+import { parseApiDate } from '@/utils/date';
 
 type HistoriquePoint = {
   date_debut: string;
@@ -175,7 +176,7 @@ export default function ProgressionScreen() {
                   {item.historique.map((point, index) => (
                     <View key={point.date_debut + index} style={styles.historyRow}>
                       <Text style={[styles.historyDate, dark && styles.mutedDark]}>
-                        {new Date(point.date_debut).toLocaleDateString()}
+                        {parseApiDate(point.date_debut).toLocaleDateString()}
                       </Text>
                       <Text style={[styles.historyValue, dark && styles.textDark]}>
                         {formatNumber(point.poids_max)} kg × {formatNumber(point.repetitions_max)}
