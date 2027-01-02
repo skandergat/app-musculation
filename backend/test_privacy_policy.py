@@ -28,8 +28,6 @@ class PrivacyPolicyTests(unittest.TestCase):
                 "LIFTELY_HOSTING_REGION": "Oregon, USA",
                 "LIFTELY_HOSTING_PROVIDER": "Render",
                 "LIFTELY_EMAIL_PROVIDER": "Brevo",
-                "LIFTELY_LOG_RETENTION": "",
-                "LIFTELY_BACKUP_RETENTION": "",
                 "LIFTELY_PRIVACY_APPROVED": "",
             },
             clear=True,
