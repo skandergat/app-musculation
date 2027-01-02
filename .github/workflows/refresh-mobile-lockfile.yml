@@ -1,0 +1,50 @@
+name: Refresh mobile lockfile for security overrides
+
+on:
+  push:
+    branches:
+      - fix/mobile-security-overrides-20270102
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-lockfile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Pin npm version used for the validated lockfile
+        run: |
+          npm install --global npm@11.19.0
+          node --version
+          npm --version
+
+      - name: Regenerate lockfile without running package scripts
+        working-directory: mobile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Verify the security overrides
+        working-directory: mobile
+        run: |
+          npm audit --audit-level=moderate
+          node -e "const p=require('./package-lock.json'); for (const n of ['js-yaml','ua-parser-js','fbjs/node_modules/ua-parser-js','ws','expo/node_modules/ws']) console.log(n, p.packages['node_modules/'+n]?.version ?? 'not found')"
+
+      - name: Commit refreshed lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Lockfile already current."
+          else
+            git commit -m "fix(mobile): refresh lockfile for security overrides"
+            git push
+          fi
