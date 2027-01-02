@@ -94,7 +94,7 @@ export default function ConnexionScreen() {
         <TextInput
           style={[styles.input, dark && styles.inputDark]}
           placeholder={t("email")}
-          placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+          placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
           value={email}
           onChangeText={(value) => {
             setEmail(value);
@@ -197,10 +197,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  containerDark: { backgroundColor: '#0B0B0D' },
+  containerDark: { backgroundColor: '#000000' },
   textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
-  inputDark: { backgroundColor: '#1C1C1E', color: '#FFFFFF' },
+  mutedDark: { color: '#B0B4BA' },
+  inputDark: { backgroundColor: '#171A15', color: '#FFFFFF' },
   contenu: {
     flex: 1,
     justifyContent: 'center',
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   },
   sousTitre: {
     fontSize: 15,
-    color: '#8A8A8E',
+    color: '#60646C',
     lineHeight: 22,
     marginBottom: 24,
   },
@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   passwordContainerDark: {
-    backgroundColor: '#1C1C1E',
+    backgroundColor: '#171A15',
   },
   passwordInput: {
     flex: 1,
