@@ -263,7 +263,7 @@ export default function ProfilScreen() {
         onChangeText={(value) => updateField(field, value)}
         keyboardType="decimal-pad"
         placeholder={placeholder}
-        placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+        placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
         style={[styles.input, dark && styles.inputDark, text, rtl]}
         accessibilityLabel={label}
       />
@@ -340,7 +340,7 @@ export default function ProfilScreen() {
         </View>
 
         {loading ? (
-          <View style={styles.loading}><ActivityIndicator size="large" color="#75B83C" /></View>
+          <View style={styles.loading}><ActivityIndicator size="large" color="#3D6F1F" /></View>
         ) : progressError ? (
           <View style={card}>
             <Text style={[styles.note, muted, rtl]}>{progressError}</Text>
@@ -405,16 +405,16 @@ export default function ProfilScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FFFFFF' },
-  containerDark: { backgroundColor: '#0B0B0D' },
+  containerDark: { backgroundColor: '#000000' },
   content: { padding: 20, paddingBottom: 40, gap: 14 },
   title: { fontSize: 30, fontWeight: '800', marginTop: 8, color: '#111' },
-  subtitle: { fontSize: 14, color: '#8A8A8E', marginTop: -7 },
+  subtitle: { fontSize: 14, color: '#60646C', marginTop: -7 },
   card: { backgroundColor: '#FFF', borderRadius: 16, padding: 16, marginBottom: 2, gap: 14 },
-  cardDark: { backgroundColor: '#1C1C1E' },
+  cardDark: { backgroundColor: '#171A15' },
   text: { color: '#111' },
   textDark: { color: '#FFF' },
-  muted: { color: '#8A8A8E' },
-  mutedDark: { color: '#A1A1A6' },
+  muted: { color: '#60646C' },
+  mutedDark: { color: '#B0B4BA' },
   avatarSection: { alignItems: 'center', gap: 10, paddingBottom: 4 },
   avatar: { width: 108, height: 108, borderRadius: 54, overflow: 'hidden', backgroundColor: '#E5E5EA', alignItems: 'center', justifyContent: 'center' },
   avatarDark: { backgroundColor: '#38383A' },
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   inputDark: { borderColor: '#3A3A3C', backgroundColor: '#2C2C2E' },
   sectionTitle: { fontSize: 18, fontWeight: '700', color: '#111' },
   bigValue: { fontSize: 30, fontWeight: '800', color: '#111' },
-  note: { fontSize: 13, lineHeight: 19, color: '#8A8A8E' },
+  note: { fontSize: 13, lineHeight: 19, color: '#60646C' },
   progressHeader: { gap: 4 },
   track: { height: 12, borderRadius: 8, overflow: 'hidden', backgroundColor: '#E5E5EA' },
   trackDark: { backgroundColor: '#3A3A3C' },
@@ -446,12 +446,12 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: 8 },
   stat: { flex: 1 },
   statValue: { fontSize: 15, fontWeight: '800', color: '#111' },
-  statLabel: { fontSize: 11, marginTop: 3, color: '#8A8A8E' },
+  statLabel: { fontSize: 11, marginTop: 3, color: '#60646C' },
   history: { marginTop: 2, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#E5E5EA', gap: 8 },
   historyDark: { borderTopColor: '#3A3A3C' },
   historyRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  historyDate: { width: 82, fontSize: 11, color: '#8A8A8E' },
+  historyDate: { width: 82, fontSize: 11, color: '#60646C' },
   historyValue: { flex: 1, fontSize: 12, fontWeight: '700', color: '#111' },
-  historyVolume: { width: 60, textAlign: 'right', fontSize: 11, color: '#8A8A8E' },
+  historyVolume: { width: 60, textAlign: 'right', fontSize: 11, color: '#60646C' },
   rtl: { textAlign: 'right' },
 });
