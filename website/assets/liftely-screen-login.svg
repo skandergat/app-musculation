@@ -16,25 +16,25 @@
 </g>
 
 <g font-family="Inter,Arial,sans-serif">
-  <text x="220" y="250" font-size="43" font-weight="800" letter-spacing="-2">LIFT<tspan fill="#C2F870">E</tspan>LY<tspan fill="#C2F870">.</tspan></text>
+  <g transform="translate(220 207) scale(.28)" fill="#C2F870"><path d="M64 16h72l-15 24H82L43 106h78l-15 26H5z"/><rect x="4" y="52" width="14" height="54" rx="3" transform="rotate(18 11 79)"/><rect x="24" y="42" width="14" height="65" rx="3" transform="rotate(18 31 74)"/><rect x="44" y="31" width="14" height="74" rx="3" transform="rotate(18 51 68)"/><path d="M98 76h95v12H98z"/><rect x="185" y="60" width="10" height="44" rx="2"/><rect x="201" y="53" width="12" height="58" rx="2"/></g><text x="295" y="250" font-size="43" font-style="italic" font-weight="800" letter-spacing="-2">LIFTELY</text>
   <text x="220" y="480" font-size="66" font-weight="800" letter-spacing="-2">Entraîne-toi</text>
   <text x="220" y="558" font-size="66" font-weight="800" letter-spacing="-2" fill="#C2F870">avec intention.</text>
   <text x="220" y="635" font-size="29" fill="#AAB5AC">Connecte-toi pour retrouver tes séances</text>
   <text x="220" y="676" font-size="29" fill="#AAB5AC">et suivre ta progression.</text>
   <text x="220" y="800" font-size="25" font-weight="700" fill="#DCE5DD">Adresse e-mail</text>
   <rect x="220" y="828" width="640" height="92" rx="20" fill="#171F19" stroke="#3B493E" stroke-width="3"/>
-  <text x="254" y="887" font-size="27" fill="#829086">nom@exemple.com</text>
+  <text x="254" y="887" font-size="27" fill="#AAB5AC">nom@exemple.com</text>
   <text x="220" y="1005" font-size="25" font-weight="700" fill="#DCE5DD">Mot de passe</text>
   <rect x="220" y="1033" width="640" height="92" rx="20" fill="#171F19" stroke="#3B493E" stroke-width="3"/>
-  <text x="254" y="1092" font-size="30" fill="#829086">••••••••••••</text>
+  <text x="254" y="1092" font-size="30" fill="#AAB5AC">••••••••••••</text>
   <text x="860" y="1180" font-size="23" text-anchor="end" fill="#C2F870">Mot de passe oublié ?</text>
   <rect x="220" y="1245" width="640" height="104" rx="24" fill="url(#green)"/>
   <text x="540" y="1312" text-anchor="middle" font-size="31" font-weight="800" fill="#10160D">Se connecter</text>
   <path d="M220 1430H455 M625 1430H860" stroke="#344137" stroke-width="2"/>
-  <text x="540" y="1440" font-size="23" text-anchor="middle" fill="#9AA69C">ou</text>
+  <text x="540" y="1440" font-size="23" text-anchor="middle" fill="#B4BDB5">ou</text>
   <rect x="220" y="1500" width="640" height="88" rx="20" fill="#18211A" stroke="#344137" stroke-width="2"/>
   <text x="540" y="1557" text-anchor="middle" font-size="25" font-weight="700" fill="#E8EEE8">Créer un compte</text>
-  <text x="540" y="1660" text-anchor="middle" font-size="22" fill="#8D9A90">Musculation · Calisthenics · Progression</text>
+  <text x="540" y="1660" text-anchor="middle" font-size="22" fill="#AAB5AC">Musculation · Calisthenics · Progression</text>
 </g>
 <rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
 </svg>
