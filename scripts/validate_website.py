@@ -87,6 +87,12 @@ if len(parser.dialogs) != 1 or parser.dialogs[0] != "screen-lightbox":
     fail("The accessible screenshot dialog is missing")
 if "dialog.showModal()" not in source or "data-lightbox-src" not in source:
     fail("The screenshot lightbox interaction is missing")
+if 'id="mobile-nav-toggle"' not in source or 'id="mobile-nav"' not in source or 'aria-expanded="false"' not in source:
+    fail("The accessible mobile navigation is missing")
+if "closeMenu" not in source or "event.key === 'Escape'" not in source:
+    fail("The mobile navigation close handlers are missing")
+if "/* Mobile navigation */" not in source:
+    fail("The mobile navigation responsive styles are missing")
 if any(name in source for name in ("liftely-screen-login.webp", "liftely-screen-dashboard.webp", "liftely-screen-workout.webp")):
     fail("The gallery still references legacy WebP screenshots")
 if any(source_path != image_path for source_path, image_path in parser.gallery_pairs):
