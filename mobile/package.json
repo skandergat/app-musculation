@@ -51,7 +51,20 @@
     "http-cache-semantics": "^4.3.0",
     "@expo/code-signing-certificates": "^0.0.7",
     "decode-uri-component": "^0.5.1",
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.25",
+    "js-yaml": "4.3.3",
+    "ws@^7": "7.5.16",
+    "expo-device": {
+      "ua-parser-js": "0.7.42"
+    },
+    "fbjs": {
+      "ua-parser-js": "1.0.42"
+    },
+    "@isaacs/nonrecursive-glob-match": "^1.1.11",
+    "cross-spawn@^7": "^7.1.0",
+    "semver@^6": "^6.3.2",
+    "semver@^7": "^7.8.6",
+    "terser@^5": "^5.51.3"
   },
   "scripts": {
     "start": "expo start",
