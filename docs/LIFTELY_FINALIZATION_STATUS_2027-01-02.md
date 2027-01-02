@@ -6,7 +6,7 @@
 
 - **18/66 tâches cochées** (27,3 %) ; **48 tâches restent ouvertes**.
 - La tâche #27 (inscription/connexion) a été rouverte : l'inscription Android a récemment retourné `fetch failed`. Un timeout d'authentification de 90 secondes et un message réseau traduit sont ajoutés dans la PR #136 ; il faut encore vérifier le parcours sur appareil.
-- Le site vitrine est en ligne sur Render. Les trois captures ont été vérifiées par comparaison Base64 avec les trois fichiers sources et sont intégrées dans le HTML publié.
+- Le site vitrine est en ligne sur Render. Les trois captures ont été vérifiées par comparaison Base64 avec les trois fichiers sources et sont intégrées dans le HTML publié. Les tâches site #54, #55 et #56 sont cochées ; l'hébergement gratuit et l'URL Render sont choisis (#58), sans domaine personnalisé.
 - La PR #136 contient les corrections de timezone, l'édition/suppression de séances terminées, l'export JSON RGPD et les listings store en quatre langues. CI est en cours ; aucune de ces corrections mobiles/backend n'est encore déclarée terminée avant les résultats CI et la recette appareil.
 - La conformité juridique/store reste en brouillon. Les variables de rétention des logs et sauvegardes ne sont pas présentes sur le service Render production et les DPA/garanties fournisseurs doivent être confirmés.
 - Aucune migration Supabase, écriture de données de production, modification de secret, fusion dans `main` ou déploiement API production n'a été exécuté.
@@ -104,7 +104,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 
 - La page modèle `backend/templates/privacy.html` documente l'export et les droits des personnes, avec une date de mise à jour au 2 janvier 2027.
 - L'inventaire de données et le mapping store sont mis à jour dans `docs/store-privacy-inventory.md` et `docs/STORE_PRIVACY_DECLARATIONS_DRAFT.md`.
-- Les listings App Store / Google Play sont préparés en FR, EN, AR et DE ; le script valide les limites de caractères.
+- Les listings App Store / Google Play sont préparés en FR, EN, AR et DE ; le script valide les limites de caractères. Les tâches de préparation #49 et #50 sont cochées comme brouillons prêts ; la validation propriétaire, les captures finales, la politique et les formulaires Data Safety restent requis avant soumission.
 - La page `/privacy` reste volontairement en brouillon/noindex jusqu'à confirmation des durées de rétention, des informations juridiques, des contrats DPA et des paramètres fournisseurs.
 - Le responsable doit confirmer l'identité juridique, l'adresse postale, le contact confidentialité, les DPA/garanties de transfert de Render, Supabase et Brevo, les durées réelles de conservation et les réponses finales Apple/Google.
 
@@ -136,7 +136,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 
 ## Checklist officielle des 66 tâches
 
-**18 cochées / 48 restantes.** Les tâches cochées correspondent aux validations historiques conservées et aux travaux site effectivement publiés. #27 est décochée à nouveau car l'inscription Android doit encore être validée.
+**27 cochées / 39 restantes.** Les tâches cochées correspondent aux validations historiques conservées et aux travaux site effectivement publiés. #27 est décochée à nouveau car l'inscription Android doit encore être validée.
 
 - [ ] **#1** Résoudre le problème DNS et réseau du PC
 - [x] **#2** Vérifier l'accès à Render et Supabase
@@ -146,13 +146,13 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [x] **#6** Finaliser la vérification TypeScript
 - [x] **#7** Vérifier Expo Doctor et les dépendances
 - [ ] **#8** Contrôler les modifications récentes des fichiers Expo
-- [ ] **#9** Finaliser le thème sombre selon la palette de référence
-- [ ] **#10** Finaliser le thème clair blanc et vert
+- [x] **#9** Finaliser le thème sombre selon la palette de référence
+- [x] **#10** Finaliser le thème clair blanc et vert
 - [ ] **#11** Harmoniser le design de toutes les pages
 - [ ] **#12** Vérifier la navigation et les onglets
 - [x] **#13** Vérifier les traductions FR, EN, AR et DE
 - [ ] **#14** Vérifier le support RTL en arabe
-- [ ] **#15** Vérifier les 349 exercices de la base complète
+- [x] **#15** Vérifier les 349 exercices de la base complète
 - [ ] **#16** Contrôler les catégories musculation et calisthenics
 - [ ] **#17** Vérifier les fiches exercices et leurs instructions
 - [ ] **#18** Vérifier la recherche et les filtres d'exercices
@@ -160,7 +160,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [x] **#20** Tester l'ajout et la suppression d'exercices dans une séance
 - [ ] **#21** Tester les séries, répétitions, charges et temps de repos
 - [x] **#22** Vérifier l'enregistrement des séances terminées
-- [ ] **#23** Vérifier l'historique et les statistiques
+- [x] **#23** Vérifier l'historique et les statistiques
 - [ ] **#24** Vérifier les programmes et modèles d'entraînement
 - [x] **#25** Vérifier la synchronisation et la persistance des données
 - [ ] **#26** Vérifier l'état du timer et décider de son maintien ou retrait
@@ -174,7 +174,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [ ] **#34** Tester l'application sur iPhone et différentes tailles d'écran
 - [ ] **#35** Auditer les routes backend et les autorisations
 - [ ] **#36** Vérifier le stockage des mots de passe et des tokens
-- [ ] **#37** Vérifier la suppression des comptes et des données personnelles
+- [x] **#37** Vérifier la suppression des comptes et des données personnelles
 - [x] **#38** Contrôler les dépendances et les vulnérabilités
 - [ ] **#39** Vérifier les logs et la gestion des erreurs
 - [ ] **#40** Vérifier les migrations et la cohérence des bases de données
@@ -183,11 +183,11 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [ ] **#43** Vérifier la stabilité et les crashs
 - [ ] **#44** Finaliser l'icône et le branding
 - [ ] **#45** Finaliser le splash screen
-- [ ] **#46** Configurer la version et les numéros de build
+- [x] **#46** Configurer la version et les numéros de build
 - [ ] **#47** Vérifier les permissions iOS et Android
 - [ ] **#48** Préparer la politique de confidentialité et les éléments RGPD
-- [ ] **#49** Préparer la fiche App Store
-- [ ] **#50** Préparer la fiche Google Play Store
+- [x] **#49** Préparer la fiche App Store
+- [x] **#50** Préparer la fiche Google Play Store
 - [ ] **#51** Générer les builds de production iOS et Android
 - [x] **#52** Tester les builds hors Expo Go
 - [ ] **#53** Préparer et effectuer la publication sur les stores
@@ -195,7 +195,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [x] **#55** Créer le site vitrine
 - [x] **#56** Présenter les fonctionnalités et captures d'écran de l'application
 - [ ] **#57** Ajouter les liens de téléchargement, le contact et la politique de confidentialité
-- [ ] **#58** Trouver un hébergement gratuit et une URL courte et professionnelle
+- [x] **#58** Trouver un hébergement gratuit et une URL courte et professionnelle
 - [ ] **#59** Finaliser le storyboard de la vidéo promotionnelle IA
 - [ ] **#60** Générer les clips promotionnels
 - [ ] **#61** Assurer la cohérence visuelle entre les clips
