@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+<title id="title">Connexion LIFTELY</title><desc id="desc">Maquette de l'écran de connexion LIFTELY, en vert et noir.</desc><defs>
+  <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142019"/><stop offset=".52" stop-color="#0D120F"/><stop offset="1" stop-color="#080B09"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D1FF8A"/><stop offset="1" stop-color="#75B83C"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B251E"/><stop offset="1" stop-color="#121814"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="#070A08"/>
+<circle cx="850" cy="260" r="330" fill="#75B83C" opacity=".10" filter="url(#shadow)"/>
+<rect x="132" y="38" width="816" height="1844" rx="118" fill="#030504" stroke="#39443B" stroke-width="8"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="url(#screenBg)"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="none" stroke="#202B23" stroke-width="3"/>
+<g font-family="Inter,Arial,sans-serif" fill="#F2F5F1">
+  <text x="220" y="142" font-size="29" font-weight="700">9:41</text>
+  <g transform="translate(770 112)" fill="#F2F5F1"><rect x="0" y="18" width="9" height="15" rx="3"/><rect x="16" y="11" width="9" height="22" rx="3"/><rect x="32" y="5" width="9" height="28" rx="3"/><path d="M66 12q22-22 44 0l-22 27z"/><rect x="124" y="8" width="44" height="25" rx="6" fill="none" stroke="#F2F5F1" stroke-width="3"/><rect x="168" y="15" width="5" height="11" rx="2"/><rect x="130" y="14" width="30" height="13" rx="3"/></g>
+</g>
+
+<g font-family="Inter,Arial,sans-serif">
+  <text x="220" y="250" font-size="43" font-weight="800" letter-spacing="-2">LIFT<tspan fill="#C2F870">E</tspan>LY<tspan fill="#C2F870">.</tspan></text>
+  <text x="220" y="480" font-size="66" font-weight="800" letter-spacing="-2">Entraîne-toi</text>
+  <text x="220" y="558" font-size="66" font-weight="800" letter-spacing="-2" fill="#C2F870">avec intention.</text>
+  <text x="220" y="635" font-size="29" fill="#AAB5AC">Connecte-toi pour retrouver tes séances</text>
+  <text x="220" y="676" font-size="29" fill="#AAB5AC">et suivre ta progression.</text>
+  <text x="220" y="800" font-size="25" font-weight="700" fill="#DCE5DD">Adresse e-mail</text>
+  <rect x="220" y="828" width="640" height="92" rx="20" fill="#171F19" stroke="#3B493E" stroke-width="3"/>
+  <text x="254" y="887" font-size="27" fill="#829086">nom@exemple.com</text>
+  <text x="220" y="1005" font-size="25" font-weight="700" fill="#DCE5DD">Mot de passe</text>
+  <rect x="220" y="1033" width="640" height="92" rx="20" fill="#171F19" stroke="#3B493E" stroke-width="3"/>
+  <text x="254" y="1092" font-size="30" fill="#829086">••••••••••••</text>
+  <text x="860" y="1180" font-size="23" text-anchor="end" fill="#C2F870">Mot de passe oublié ?</text>
+  <rect x="220" y="1245" width="640" height="104" rx="24" fill="url(#green)"/>
+  <text x="540" y="1312" text-anchor="middle" font-size="31" font-weight="800" fill="#10160D">Se connecter</text>
+  <path d="M220 1430H455 M625 1430H860" stroke="#344137" stroke-width="2"/>
+  <text x="540" y="1440" font-size="23" text-anchor="middle" fill="#9AA69C">ou</text>
+  <rect x="220" y="1500" width="640" height="88" rx="20" fill="#18211A" stroke="#344137" stroke-width="2"/>
+  <text x="540" y="1557" text-anchor="middle" font-size="25" font-weight="700" fill="#E8EEE8">Créer un compte</text>
+  <text x="540" y="1660" text-anchor="middle" font-size="22" fill="#8D9A90">Musculation · Calisthenics · Progression</text>
+</g>
+<rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
+</svg>
