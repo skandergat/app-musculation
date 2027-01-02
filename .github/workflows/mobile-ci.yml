@@ -2,9 +2,17 @@ name: LIFTELY mobile validation
 
 on:
   pull_request:
+    branches:
+      - main
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile-ci.yml"
   push:
     branches:
       - main
+    paths:
+      - "mobile/**"
+      - ".github/workflows/mobile-ci.yml"
 
 permissions:
   contents: read
