@@ -9,15 +9,17 @@ export const Colors = {
   light: {
     text: '#000000',
     background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
+    backgroundElement: '#F3F8EF',
+    accent: '#75B83C',
+    backgroundSelected: '#E8F5DA',
     textSecondary: '#60646C',
   },
   dark: {
     text: '#ffffff',
     background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
+    backgroundElement: '#171A15',
+    accent: '#C2F870',
+    backgroundSelected: '#26351F',
     textSecondary: '#B0B4BA',
   },
 } as const;

@@ -20,6 +20,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
 import { API_URL, apiFetch } from '@/config/api';
+import { parseApiDate } from '@/utils/date';
 
 type ProfileData = {
   photoUri: string | null;
@@ -339,7 +340,7 @@ export default function ProfilScreen() {
         </View>
 
         {loading ? (
-          <View style={styles.loading}><ActivityIndicator size="large" color="#0A84FF" /></View>
+          <View style={styles.loading}><ActivityIndicator size="large" color="#75B83C" /></View>
         ) : progressError ? (
           <View style={card}>
             <Text style={[styles.note, muted, rtl]}>{progressError}</Text>
@@ -387,7 +388,7 @@ export default function ProfilScreen() {
                   <Text style={[styles.label, text]}>{t.recent}</Text>
                   {item.historique.map((point, index) => (
                     <View key={point.date_debut + index} style={styles.historyRow}>
-                      <Text style={[styles.historyDate, muted]}>{new Date(point.date_debut).toLocaleDateString()}</Text>
+                      <Text style={[styles.historyDate, muted]}>{parseApiDate(point.date_debut).toLocaleDateString()}</Text>
                       <Text style={[styles.historyValue, text]}>{numberValue(point.poids_max)} kg × {numberValue(point.repetitions_max)}</Text>
                       <Text style={[styles.historyVolume, muted]}>{numberValue(point.volume)} kg</Text>
                     </View>
@@ -403,7 +404,7 @@ export default function ProfilScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F5F5F7' },
+  screen: { flex: 1, backgroundColor: '#FFFFFF' },
   containerDark: { backgroundColor: '#0B0B0D' },
   content: { padding: 20, paddingBottom: 40, gap: 14 },
   title: { fontSize: 30, fontWeight: '800', marginTop: 8, color: '#111' },

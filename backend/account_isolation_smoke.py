@@ -100,6 +100,23 @@ created_set = client.post(
 assert created_set.status_code == 201, created_set.data
 series_id = created_set.get_json()["series_id"]
 
+# GDPR data export includes the owner's data only and excludes credentials.
+export_a = client.get("/auth/data-export", headers=headers_a)
+assert export_a.status_code == 200, export_a.data
+export_data_a = export_a.get_json()
+assert export_data_a["account"]["email"] == "isolation-a@example.test"
+assert len(export_data_a["workouts"]) == 1
+assert export_data_a["workouts"][0]["id"] == session_id
+assert export_data_a["workouts"][0]["series"][0]["poids"] == 42.5
+assert "password_hash" not in export_data_a["account"]
+assert "token" not in export_data_a
+assert "Cache-Control" in export_a.headers
+assert "no-store" in export_a.headers["Cache-Control"]
+
+export_b = client.get("/auth/data-export", headers=headers_b)
+assert export_b.status_code == 200, export_b.data
+assert export_b.get_json()["workouts"] == []
+
 # Cross-account read/write/delete/finish attempts must not disclose or mutate A's data.
 assert client.post(
     f"/seances/{session_id}/exercices",
@@ -143,4 +160,77 @@ assert client.get(
     f"/templates/{template_id}", headers=headers_a
 ).status_code == 200
 
-print("LIFTELY account isolation smoke test: OK")
+export_with_template = client.get("/auth/data-export", headers=headers_a)
+assert export_with_template.status_code == 200, export_with_template.data
+exported_templates = export_with_template.get_json()["templates"]
+assert len(exported_templates) == 1
+assert exported_templates[0]["id"] == template_id
+assert exported_templates[0]["exercices"][0]["exercice_id"] == exercise_id
+
+# Active workouts must not be modified through the completed-history endpoint.
+assert client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{"id": series_id, "poids": 50, "repetitions": 10}]},
+).status_code == 404
+assert client.delete(f"/seances/{session_id}", headers=headers_a).status_code == 404
+
+# Completed workout history can be edited and deleted only by its owner.
+finished = client.post(f"/seances/{session_id}/terminer", headers=headers_a)
+assert finished.status_code == 200, finished.data
+history_a = client.get("/historique", headers=headers_a)
+assert history_a.status_code == 200, history_a.data
+completed = next(item for item in history_a.get_json() if item["id"] == session_id)
+completed_series = completed["series"]
+assert len(completed_series) == 1, completed_series
+completed_series_id = completed_series[0]["id"]
+
+edited = client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{
+        "id": completed_series_id,
+        "poids": 50,
+        "repetitions": 10,
+    }]},
+)
+assert edited.status_code == 200, edited.data
+assert edited.get_json()["updated_sets"] == 1
+
+# Cross-account edits and deletes must be rejected.
+assert client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_b,
+    json={"series": [{
+        "id": completed_series_id,
+        "poids": 1,
+        "repetitions": 1,
+    }]},
+).status_code == 404
+assert client.delete(
+    f"/seances/{session_id}", headers=headers_b
+).status_code == 404
+
+# Invalid/mismatched series IDs are rejected without partial writes.
+invalid_edit = client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{
+        "id": completed_series_id + 99999,
+        "poids": 1,
+        "repetitions": 1,
+    }]},
+)
+assert invalid_edit.status_code == 400, invalid_edit.data
+
+updated_history = client.get("/historique", headers=headers_a)
+updated_row = next(item for item in updated_history.get_json() if item["id"] == session_id)
+assert updated_row["series"][0]["poids"] == 50
+assert updated_row["series"][0]["repetitions"] == 10
+
+deleted = client.delete(f"/seances/{session_id}", headers=headers_a)
+assert deleted.status_code == 200, deleted.data
+assert deleted.get_json()["deleted"] is True
+assert client.get("/historique", headers=headers_a).get_json() == []
+
+print("LIFTELY account isolation and completed workout smoke test: OK")

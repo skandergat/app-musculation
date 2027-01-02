@@ -4,6 +4,8 @@ LIFTELY est une application mobile de suivi de musculation et de calisthenics. C
 
 **Production :** API Render https://liftely-api.onrender.com → Supabase PostgreSQL 17.11, région Londres (eu-west-2). Ne jamais exécuter de tests destructifs sur cette API ou cette base.
 
+**Branche principale :** `main` reste la branche de production. La migration mobile Expo SDK 58 est préparée séparément sur `chore/expo-sdk-58-upgrade` et dans la PR brouillon #121 ; elle n'est pas fusionnée ni considérée comme prête à publier tant que CI et tests sur appareils ne sont pas validés.
+
 ## Dossier de reprise
 - [Dossier maître complet (produit, technique et exploitation)](docs/PROJECT_MASTER_DOSSIER.md)
 - [Guide de reprise développeur](docs/DEVELOPER_HANDOVER.md)
@@ -21,22 +23,24 @@ LIFTELY est une application mobile de suivi de musculation et de calisthenics. C
 - [Politique de sécurité](SECURITY.md)
 
 ## Technologies
-| Couche | Technologie |
-|---|---|
-| Mobile | Expo SDK 57, React Native 0.86, TypeScript, Expo Router |
-| API | Python 3.12, Flask 3, Gunicorn |
-| Base | Supabase PostgreSQL 17 |
-| Local | SQLite |
-| E-mails | Brevo Transactional API HTTPS, SMTP TLS en fallback |
-| CI | GitHub Actions |
-| Hébergement API | Render |
+
+| Couche | Branche `main` | Branche release SDK 58 |
+|---|---|---|
+| Mobile | Expo SDK 57 / React Native 0.86.3 | Expo SDK 58 / React Native 0.88.1, React 19.3 |
+| Navigation | Expo Router | Expo Router compatible SDK 58 |
+| API | Python 3.14, Flask 3, Gunicorn | Même backend ; migration mobile indépendante |
+| Base | Supabase PostgreSQL 17 | Supabase PostgreSQL 17 |
+| Local | SQLite | SQLite |
+| E-mails | Brevo Transactional API HTTPS, SMTP TLS en fallback | Même backend |
+| CI | GitHub Actions | GitHub Actions, validations mobile à confirmer sur la PR |
+| Hébergement API | Render | Render |
 
 ## Contrôles automatisés
-- CI backend/mobile et intégration PostgreSQL sur GitHub Actions.
+- CI backend/mobile et intégration PostgreSQL isolée sur GitHub Actions.
 - Smoke check quotidien de l'API de production : PostgreSQL, Brevo sandbox sans livraison, page confidentialité, catalogue et autorisation.
 - CodeQL hebdomadaire sur Python et JavaScript/TypeScript.
-- Dependabot mensuel pour npm, pip et GitHub Actions ; versions Expo/React Native protégées contre les upgrades hors SDK.
-- Maintenance mensuelle des dépendances mobiles via branche candidate et revue humaine.
+- Dependabot pour npm, pip et GitHub Actions ; versions Expo/React Native protégées contre les upgrades hors SDK.
+- Maintenance des dépendances mobiles via branche candidate et revue humaine.
 
 ## Règles impératives
 1. Aucun secret, URI PostgreSQL, clé Brevo ou clé Supabase dans Git.
@@ -45,5 +49,7 @@ LIFTELY est une application mobile de suivi de musculation et de calisthenics. C
 4. Toute évolution SQL doit être versionnée, relue et vérifiée.
 5. Toute opération destructive exige sauvegarde vérifiée, rollback et approbation.
 6. Un rollback Render ne restaure pas Supabase.
+7. Ne pas fusionner la PR #121 avant que tous les checks requis soient verts et que les builds preview aient été testés sur appareils réels.
+8. Ne pas créer de projet EAS, choisir des bundle IDs, utiliser les credentials Apple/Google, publier une build ou effectuer une migration de production sans validation explicite du propriétaire.
 
-Documentation actualisée le 13 novembre 2026. Les valeurs de rétention, l'identité juridique, les identifiants stores et les accès du propriétaire restent à confirmer.
+Documentation de reprise : 28 décembre 2026. Les valeurs de rétention, l'identité juridique, les identifiants stores et les accès du propriétaire restent à confirmer.

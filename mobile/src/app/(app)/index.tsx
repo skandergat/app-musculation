@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ActivityIndicator, FlatList, Pressable, RefreshControl, SafeAreaView,
-  StatusBar, StyleSheet, Text, View, TextInput,
+  ScrollView, StatusBar, StyleSheet, Text, View, TextInput,
 } from 'react-native';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
@@ -118,7 +118,7 @@ export default function HomeScreen() {
 
     if (loading) return (
       <SafeAreaView style={[styles.centered, dark && styles.containerDark]}>
-        <ActivityIndicator size="large" color="#0A84FF" />
+        <ActivityIndicator size="large" color="#75B83C" />
       </SafeAreaView>
     );
 
@@ -227,48 +227,149 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={[styles.container, dark && styles.containerDark]}>
       <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
-      <View style={styles.contenu}>
-        <Text style={[styles.titreHome, dark && styles.textDark]}>LIFTELY</Text>
-        <Text style={[styles.sousTitreHome, dark && styles.mutedDark]}>{t('chooseWorkout')}</Text>
+      <ScrollView
+        style={styles.dashboard}
+        contentContainerStyle={styles.dashboardContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.dashboardHeader}>
+          <View>
+            <Text style={[styles.brandKicker, dark && styles.mutedDark]}>TRAIN WITH INTENTION</Text>
+            <Text style={[styles.titreHome, dark && styles.textDark]}>LIFTELY<Text style={styles.brandDot}>.</Text></Text>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('settings')}
+            style={[styles.headerAction, dark && styles.headerActionDark]}
+            onPress={() => router.push('/parametres')}
+          >
+            <Text style={[styles.headerActionText, dark && styles.textDark]}>⚙</Text>
+          </Pressable>
+        </View>
 
-        <Pressable style={({pressed}) => [styles.carte, pressed && styles.presse]} onPress={() => ouvrirCategorie('gym')}>
-          <View style={styles.icone}>
+        <View style={[styles.heroCard, dark && styles.heroCardDark]}>
+          <View style={styles.heroGlow} />
+          <Text style={styles.heroEyebrow}>LIFTELY / YOUR TRAINING SPACE</Text>
+          <Text style={styles.heroTitle}>{t('chooseWorkout')}</Text>
+          <Text style={styles.heroDescription}>{t('gymDescription')}</Text>
+          <View style={styles.heroAccent}><View style={styles.heroAccentLine} /></View>
+          <Text style={styles.heroFootnote}>BUILD YOUR ROUTINE · TRACK YOUR EFFORT</Text>
+        </View>
+
+        <View style={styles.sectionHeading}>
+          <View>
+            <Text style={[styles.sectionEyebrow, dark && styles.mutedDark]}>01 / TRAIN</Text>
+            <Text style={[styles.sectionTitle, dark && styles.textDark]}>{t('chooseWorkout')}</Text>
+          </View>
+        </View>
+
+        <Pressable
+          style={({pressed}) => [styles.workoutCard, styles.gymCard, pressed && styles.presse]}
+          onPress={() => ouvrirCategorie('gym')}
+          accessibilityRole="button"
+        >
+          <View style={styles.workoutCardTop}>
+            <Text style={styles.workoutNumber}>01</Text>
+            <Text style={styles.workoutArrow}>↗</Text>
+          </View>
+          <View style={styles.workoutVisual}>
             <View style={styles.halteres}>
               <View style={styles.plateGauche}/><View style={styles.barreHalteres}/><View style={styles.plateDroite}/>
             </View>
           </View>
-          <View style={styles.texteCarte}>
-            <Text style={styles.titreCarte}>{t('gym')}</Text>
-            <Text style={styles.descriptionCarte}>{t('gymDescription')}</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
+          <Text style={styles.workoutTitle}>{t('gym')}</Text>
+          <Text style={styles.workoutDescription}>{t('gymDescription')}</Text>
+          <Text style={styles.workoutAction}>{t('startExercise')}  →</Text>
         </Pressable>
 
-        <Pressable style={({pressed}) => [styles.carte, styles.carteCalisthenics, pressed && styles.presse]} onPress={() => ouvrirCategorie('calisthenics')}>
-          <View style={styles.icone}>
+        <Pressable
+          style={({pressed}) => [styles.workoutCard, styles.calisthenicsCard, pressed && styles.presse]}
+          onPress={() => ouvrirCategorie('calisthenics')}
+          accessibilityRole="button"
+        >
+          <View style={styles.workoutCardTop}>
+            <Text style={styles.workoutNumber}>02</Text>
+            <Text style={styles.workoutArrow}>↗</Text>
+          </View>
+          <View style={styles.workoutVisual}>
             <View style={styles.barreCalisthenics}/>
             <View style={styles.corpsCalisthenics}/>
             <View style={styles.brasCalisthenics}/>
           </View>
-          <View style={styles.texteCarte}>
-            <Text style={styles.titreCarte}>{t('calisthenics')}</Text>
-            <Text style={styles.descriptionCarte}>{t('calisthenicsDescription')}</Text>
-          </View>
-          <Text style={styles.chevron}>›</Text>
+          <Text style={styles.workoutTitle}>{t('calisthenics')}</Text>
+          <Text style={styles.workoutDescription}>{t('calisthenicsDescription')}</Text>
+          <Text style={styles.workoutAction}>{t('startExercise')}  →</Text>
         </Pressable>
-      </View>
+
+        <View style={styles.sectionHeading}>
+          <View>
+            <Text style={[styles.sectionEyebrow, dark && styles.mutedDark]}>02 / YOUR JOURNEY</Text>
+            <Text style={[styles.sectionTitle, dark && styles.textDark]}>{t('progression')}</Text>
+          </View>
+        </View>
+        <View style={styles.quickLinks}>
+          <Pressable style={[styles.quickLink, dark && styles.quickLinkDark]} onPress={() => router.push('/historique')}>
+            <Text style={styles.quickLinkIcon}>◷</Text>
+            <Text style={[styles.quickLinkTitle, dark && styles.textDark]}>{t('history')}</Text>
+            <Text style={[styles.quickLinkArrow, dark && styles.mutedDark]}>↗</Text>
+          </Pressable>
+          <Pressable style={[styles.quickLink, dark && styles.quickLinkDark]} onPress={() => router.push('/progression')}>
+            <Text style={styles.quickLinkIcon}>↗</Text>
+            <Text style={[styles.quickLinkTitle, dark && styles.textDark]}>{t('progression')}</Text>
+            <Text style={[styles.quickLinkArrow, dark && styles.mutedDark]}>↗</Text>
+          </Pressable>
+        </View>
+        <Text style={[styles.dashboardFooter, dark && styles.mutedDark]}>LIFTELY · TRAIN WITH INTENTION</Text>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container:{flex:1,backgroundColor:'#F5F5F7'},
+  container:{flex:1,backgroundColor:'#FFFFFF'},
   containerDark:{backgroundColor:'#0B0B0D'},
   cardDark:{backgroundColor:'#1C1C1E'},
   textDark:{color:'#FFFFFF'},
   mutedDark:{color:'#A1A1A6'},
-  centered:{flex:1,backgroundColor:'#F5F5F7',justifyContent:'center',alignItems:'center',padding:24},
+  centered:{flex:1,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center',padding:24},
   contenu:{flex:1,padding:20},
+  dashboard:{flex:1},
+  dashboardContent:{paddingHorizontal:20,paddingTop:14,paddingBottom:34},
+  dashboardHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20},
+  brandKicker:{fontSize:10,fontWeight:'800',letterSpacing:2.2,color:'#7A8A78'},
+  brandDot:{color:'#75B83C'},
+  headerAction:{width:44,height:44,borderRadius:22,backgroundColor:'#F2F5EF',alignItems:'center',justifyContent:'center'},
+  headerActionDark:{backgroundColor:'#1C251D'},
+  headerActionText:{fontSize:22,color:'#263326'},
+  heroCard:{minHeight:190,borderRadius:26,backgroundColor:'#142015',padding:22,justifyContent:'center',overflow:'hidden',marginBottom:28},
+  heroCardDark:{backgroundColor:'#142015'},
+  heroGlow:{position:'absolute',width:190,height:190,borderRadius:95,backgroundColor:'#294A28',right:-55,top:-55,opacity:0.8},
+  heroEyebrow:{color:'#B8D7A7',fontSize:9,fontWeight:'800',letterSpacing:1.8,marginBottom:16},
+  heroTitle:{color:'#FFFFFF',fontSize:29,fontWeight:'900',letterSpacing:-0.8,maxWidth:260},
+  heroDescription:{color:'#C4D0C2',fontSize:13,lineHeight:19,marginTop:8,maxWidth:270},
+  heroAccent:{height:4,width:58,backgroundColor:'#344A31',borderRadius:4,marginTop:18,overflow:'hidden'},
+  heroAccentLine:{height:4,width:36,backgroundColor:'#C2F870',borderRadius:4},
+  heroFootnote:{color:'#93A58F',fontSize:8,fontWeight:'800',letterSpacing:1.4,marginTop:13},
+  sectionHeading:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:14},
+  sectionEyebrow:{fontSize:9,fontWeight:'800',letterSpacing:1.8,color:'#8A8A8E',marginBottom:5},
+  sectionTitle:{fontSize:21,fontWeight:'800',letterSpacing:-0.4,color:'#111'},
+  workoutCard:{minHeight:205,borderRadius:22,padding:20,marginBottom:14,overflow:'hidden'},
+  gymCard:{backgroundColor:'#75B83C'},
+  calisthenicsCard:{backgroundColor:'#18251A'},
+  workoutCardTop:{flexDirection:'row',justifyContent:'space-between',alignItems:'center'},
+  workoutNumber:{fontSize:11,fontWeight:'800',letterSpacing:1.5,color:'#FFFFFFB8'},
+  workoutArrow:{fontSize:22,color:'#FFFFFF'},
+  workoutVisual:{position:'absolute',right:24,top:66,width:90,height:66,borderRadius:20,backgroundColor:'#FFFFFF24',alignItems:'center',justifyContent:'center'},
+  workoutTitle:{fontSize:27,fontWeight:'900',color:'#FFFFFF',marginTop:44},
+  workoutDescription:{fontSize:13,color:'#FFFFFFE0',marginTop:3,maxWidth:'72%'},
+  workoutAction:{fontSize:12,fontWeight:'800',color:'#FFFFFF',marginTop:15,letterSpacing:0.4},
+  quickLinks:{flexDirection:'row',gap:12},
+  quickLink:{flex:1,minHeight:100,borderRadius:18,backgroundColor:'#F3F6F0',padding:15,justifyContent:'space-between'},
+  quickLinkDark:{backgroundColor:'#18221A'},
+  quickLinkIcon:{fontSize:22,color:'#75B83C',fontWeight:'800'},
+  quickLinkTitle:{fontSize:13,fontWeight:'800',color:'#172017'},
+  quickLinkArrow:{position:'absolute',right:14,top:14,fontSize:16,color:'#73806F'},
+  dashboardFooter:{textAlign:'center',fontSize:9,fontWeight:'700',letterSpacing:2,color:'#929B90',marginTop:30},
   titreHome:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8},
   sousTitreHome:{fontSize:16,color:'#8A8A8E',marginTop:4,marginBottom:24},
   carte:{minHeight:170,backgroundColor:'#111',borderRadius:22,padding:22,flexDirection:'row',alignItems:'flex-end',marginBottom:14},

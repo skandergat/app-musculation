@@ -1,0 +1,71 @@
+name: LIFTELY SDK 58 dependency refresh
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install current locked dependencies
+        run: npm ci
+
+      - name: Apply safe npm security updates within declared ranges
+        run: npm audit fix
+
+      - name: Align dependencies with Expo SDK 58
+        run: npx expo install --fix
+
+      - name: Validate Expo SDK 58 dependencies
+        run: npx expo-doctor
+
+      - name: Check translations
+        run: npm run check:translations
+
+      - name: Lint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npx tsc --noEmit
+
+      - name: Commit refreshed manifest and lockfile to the release branch
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No dependency changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(mobile): align SDK 58 dependencies and fix npm audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload refreshed package manifest and lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk58-dependency-refresh
+          path: |
+            mobile/package.json
+            mobile/package-lock.json
+          if-no-files-found: error
+          retention-days: 3

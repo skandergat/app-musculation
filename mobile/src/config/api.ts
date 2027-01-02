@@ -8,30 +8,67 @@ const appEnvironment =
 
 const expoHostUri = Constants.expoConfig?.hostUri?.trim() || '';
 const expoHost = expoHostUri
-  ? expoHostUri.replace(/^\[|\]$/g, '').replace(/:\d+$/, '')
+  ? expoHostUri.startsWith('[')
+    ? expoHostUri.slice(1, expoHostUri.indexOf(']'))
+    : expoHostUri.replace(/:\d+$/, '')
   : '';
+const localApiHost = expoHost.includes(':') ? `[${expoHost}]` : expoHost;
 
-const localApiUrl = expoHost
-  ? `http://${expoHost}:5001`
+const localApiUrl = localApiHost
+  ? `http://${localApiHost}:5001`
   : 'http://127.0.0.1:5001';
 
-const isProductionBuild = process.env.NODE_ENV === 'production';
+const isProductionBuild = appEnvironment === 'production';
 const isPreviewBuild = appEnvironment === 'preview';
 const productionApiHost = 'liftely-api.onrender.com';
 
-if (isProductionBuild && !configuredApiUrl) {
-  throw new Error(
-    'EXPO_PUBLIC_API_URL must be configured for production and preview builds.',
+function parseSecureApiUrl(value: string, environmentName: string): URL {
+  let parsedUrl: URL;
+
+  try {
+    parsedUrl = new URL(value);
+  } catch {
+    throw new Error(
+      `${environmentName} EXPO_PUBLIC_API_URL must be a valid absolute HTTPS URL.`,
+    );
+  }
+
+  if (
+    parsedUrl.protocol !== 'https:' ||
+    !parsedUrl.hostname ||
+    parsedUrl.username ||
+    parsedUrl.password
+  ) {
+    throw new Error(
+      `${environmentName} EXPO_PUBLIC_API_URL must be a valid absolute HTTPS URL.`,
+    );
+  }
+
+  return parsedUrl;
+}
+
+// EAS sets NODE_ENV=production while bundling development, preview and
+// production builds. Use the explicit app environment instead.
+if (isProductionBuild) {
+  if (!configuredApiUrl) {
+    throw new Error(
+      'EXPO_PUBLIC_API_URL must be configured for production.',
+    );
+  }
+
+  const productionUrl = parseSecureApiUrl(
+    configuredApiUrl,
+    'Production',
   );
+
+  if (productionUrl.hostname.toLowerCase() !== productionApiHost) {
+    throw new Error(
+      'Production builds must use the official LIFTELY production API.',
+    );
+  }
 }
 
-if (
-  isProductionBuild &&
-  !configuredApiUrl.startsWith('https://')
-) {
-  throw new Error('Production and preview API URLs must use HTTPS.');
-}
-
+// Preview builds must use a dedicated HTTPS staging backend and fail closed.
 if (isPreviewBuild) {
   if (!configuredApiUrl) {
     throw new Error(
@@ -39,14 +76,9 @@ if (isPreviewBuild) {
     );
   }
 
-  let previewHost = '';
-  try {
-    previewHost = new URL(configuredApiUrl).hostname.toLowerCase();
-  } catch {
-    throw new Error('Preview EXPO_PUBLIC_API_URL must be a valid HTTPS URL.');
-  }
+  const previewUrl = parseSecureApiUrl(configuredApiUrl, 'Preview');
 
-  if (previewHost === productionApiHost) {
+  if (previewUrl.hostname.toLowerCase() === productionApiHost) {
     throw new Error(
       'Preview builds cannot use the production LIFTELY API. Configure a dedicated staging backend.',
     );

@@ -1,22 +1,28 @@
 # Builds EAS et publication mobile
 
 ## État
-Expo SDK 57, Expo Router, schéma URL liftely://. Assets présents dans mobile/assets/images/ : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. Les bundle IDs iOS/Android et l'identifiant projet EAS ne sont pas configurés. Ils sont permanents et doivent être choisis par le propriétaire.
+La branche candidate `chore/expo-sdk-58-upgrade` prépare Expo SDK 58 / React Native 0.88 / React 19.3 et Expo Router. La PR #139 a été fusionnée dans cette branche au commit `7780899110c6e3779cbffed278dc1cc548b8b7e8` après succès des trois workflows CI (`mobile-validate`, `validate`, `postgres-adapter`). La PR #121 vers `main` reste ouverte et non fusionnée. Les validations applicatives de la branche candidate sont vertes dans la PR #139 ; les derniers commits documentaires ne changent pas le code. Un build Android Preview a été installé et testé sur appareil ; il ne remplace pas une recette iOS. Aucun test iPhone réel n'est attesté. La branche `main` reste sur SDK 57 tant que la migration n'est pas fusionnée. Schéma URL : `liftely://`. Les identifiants sont déjà configurés : iOS bundle ID et Android package `com.liftely.app`, version `1.0.0`, EAS owner `skanderbali2026`, project ID `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Assets présents dans `mobile/assets/images/` : icon.png, android-icon-foreground.png, android-icon-background.png, android-icon-monochrome.png, favicon.png et splash-icon.png. L'icône actuelle est encore bleue et ne correspond pas à la palette blanche/verte et verte/noire validée ; elle doit être remplacée avant la release.
 
 ## EAS
-mobile/eas.json définit les profils development, preview et production, ainsi que submit.production. Le paquet expo-dev-client est installé pour le profil development. Le projet EAS doit encore être créé dans le compte qui appartiendra au propriétaire, puis lié via expo.extra.eas.projectId dans mobile/app.json.
+`mobile/eas.json` définit les profils development, preview et production, ainsi que submit.production. Le paquet expo-dev-client est installé pour le profil development. Le projet EAS est déjà lié dans `mobile/app.json` au compte `skanderbali2026` avec l'identifiant `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Vérifier que le propriétaire conserve l'accès au compte et aux credentials Apple/Google ; ne pas recopier de secret dans Git.
 
-Ne pas lancer de build avant :
-- vérification de disponibilité et choix de ios.bundleIdentifier et android.package ;
-- création/lien du projet EAS ;
-- comptes Apple/Google et credentials confirmés ;
-- privacy et pages publiques finalisées.
+Avant un build de production :
+- confirmer les comptes développeur Apple/Google et les credentials de signature ;
+- finaliser la politique de confidentialité et les pages publiques (la page actuelle reste préliminaire/noindex) ;
+- obtenir une CI verte sur le HEAD retenu et une revue de vulnérabilités ;
+- effectuer une recette iOS sur iPhone réel et une recette Android complète ;
+- valider les captures stores, les déclarations App Privacy/Data Safety et les informations du responsable de traitement.
 
-## Identifiants
-Choisir un reverse-DNS stable, par exemple com.organisation.liftely, uniquement après vérification et confirmation de propriété. Ne pas utiliser une valeur exemple. Changer l'identifiant après publication peut empêcher la mise à jour d'une app existante.
+## Identifiants confirmés
+- iOS bundle ID : `com.liftely.app`.
+- Android package : `com.liftely.app`.
+- Version Expo : `1.0.0`.
+- EAS owner : `skanderbali2026`.
+- EAS project ID : `bc5dd394-30a7-4786-a37d-7716b072dfbb`.
+- `mobile/eas.json` utilise `appVersionSource: remote` et `autoIncrement: true` pour le profil production. Ne pas changer les identifiants après publication sans plan de migration.
 
 ## Commandes
-Depuis mobile/ :
+Depuis `mobile/` :
 ~~~powershell
 npm ci
 npx.cmd eas-cli@latest login
@@ -108,7 +114,7 @@ npx.cmd expo start --lan
 
 Le téléphone et le PC doivent être sur le même réseau Wi-Fi. Vérifier que le journal du backend indique SQLite, et non PostgreSQL. Ne jamais définir de DSN Supabase de production dans ces terminaux.
 - Les tests CI PostgreSQL utilisent une base éphémère dédiée ; ils ne doivent jamais recevoir le DSN de production.
-- Un backend staging accessible aux builds EAS preview reste à héberger. Une option gratuite Render peut être envisagée avec stockage éphémère et données synthétiques uniquement ; aucun service n'a été créé car le workspace Render doit être explicitement sélectionné et il faut confirmer les limites gratuites avant activation.
+- Un service Render staging existe : `liftely-api-staging`, plan Free, branche `chore/staging-supabase-bootstrap`, région Frankfurt. Son dernier déploiement observé est le commit `9b34ea2b8e526f86df6e841dd403cd76aede80eb` (15 novembre 2026) et il peut s'endormir après inactivité. Le projet Supabase staging `liftely-staging` est `ACTIVE_HEALTHY`. Avant d'utiliser la build Preview, mettre à jour le backend staging vers un commit vérifié, confirmer la connexion à la base staging et refaire les parcours d'authentification ; ne jamais pointer Preview vers la production.
 
 Le profil preview ne devient utilisable sur appareil qu'après déploiement du backend de staging, définition de l'URL EAS preview et test de non-régression.
 

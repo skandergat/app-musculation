@@ -1,0 +1,70 @@
+{
+  "status": "draft_for_owner_review",
+  "releaseName": "LIFTELY",
+  "locales": {
+    "fr": {
+      "apple": {
+        "appName": "LIFTELY",
+        "subtitle": "Suivez vos entraînements",
+        "keywords": "musculation,calisthenics,fitness,exercice,progression,charges,séries,répétitions",
+        "promotionalText": "Suivez vos séances, gardez un historique et retrouvez vos données de progression dans LIFTELY.",
+        "description": "LIFTELY vous aide à suivre vos entraînements de musculation et de calisthenics.\n\nOrganisez vos séances et consignez vos exercices, vos séries, vos répétitions et les charges utilisées. Retrouvez votre historique d'entraînement et consultez vos données de progression au fil du temps.\n\nCréez des modèles de séances pour préparer vos routines et les réutiliser plus facilement.\n\nLIFTELY propose une interface en français, anglais, arabe et allemand, ainsi qu'un choix de thème clair ou sombre.\n\nFonctionnalités :\n• Suivi des séances de musculation et de calisthenics\n• Catalogue d'exercices\n• Enregistrement des séries, répétitions et charges\n• Historique des entraînements\n• Données de progression\n• Modèles de séances réutilisables\n• Interface multilingue\n• Thème clair ou sombre\n\nLIFTELY est un outil de suivi d'entraînement. Il ne remplace pas l'avis d'un professionnel de santé ou du sport."
+      },
+      "google": {
+        "appName": "LIFTELY : Suivi sportif",
+        "shortDescription": "Suivez musculation, calisthenics, séances et progression.",
+        "fullDescription": "LIFTELY vous aide à suivre vos entraînements de musculation et de calisthenics.\n\nOrganisez vos séances et consignez vos exercices, vos séries, vos répétitions et les charges utilisées. Retrouvez votre historique d'entraînement et consultez vos données de progression au fil du temps.\n\nCréez des modèles de séances pour préparer vos routines et les réutiliser plus facilement.\n\nFonctionnalités :\n• Suivi des séances de musculation et de calisthenics\n• Catalogue d'exercices\n• Enregistrement des séries, répétitions et charges\n• Historique des entraînements\n• Données de progression\n• Modèles de séances réutilisables\n• Interface en français, anglais, arabe et allemand\n• Thème clair ou sombre\n\nLIFTELY est un outil de suivi d'entraînement. Il ne remplace pas l'avis d'un professionnel de santé ou du sport."
+      }
+    },
+    "en": {
+      "apple": {
+        "appName": "LIFTELY",
+        "subtitle": "Workout & progress tracker",
+        "keywords": "workout,fitness,gym,calisthenics,training,sets,reps,strength,exercise,progress",
+        "promotionalText": "Log your workouts, review your training history, and follow your progress with LIFTELY.",
+        "description": "LIFTELY helps you track your strength training and calisthenics workouts.\n\nOrganize your sessions and record exercises, sets, reps, and weights. Review your workout history and follow your training data over time.\n\nCreate workout templates to plan routines and reuse them more easily.\n\nLIFTELY includes an interface in French, English, Arabic, and German, plus a light or dark appearance.\n\nFeatures:\n• Strength training and calisthenics workout tracking\n• Exercise catalog\n• Set, rep, and weight logging\n• Workout history\n• Training progress data\n• Reusable workout templates\n• Multiple languages\n• Light and dark themes\n\nLIFTELY is a workout tracking tool. It does not replace advice from a healthcare or fitness professional."
+      },
+      "google": {
+        "appName": "LIFTELY Workout Tracker",
+        "shortDescription": "Track strength and calisthenics workouts, sets, reps, weights, and progress.",
+        "fullDescription": "LIFTELY helps you track your strength training and calisthenics workouts.\n\nOrganize your sessions and record exercises, sets, reps, and weights. Review your workout history and follow your training data over time.\n\nCreate workout templates to plan routines and reuse them more easily.\n\nFeatures:\n• Strength training and calisthenics workout tracking\n• Exercise catalog\n• Set, rep, and weight logging\n• Workout history\n• Training progress data\n• Reusable workout templates\n• French, English, Arabic, and German interface\n• Light and dark themes\n\nLIFTELY is a workout tracking tool. It does not replace advice from a healthcare or fitness professional."
+      }
+    },
+    "ar": {
+      "apple": {
+        "appName": "LIFTELY",
+        "subtitle": "تتبع التمارين والتقدم",
+        "keywords": "تمارين,لياقة,قوة,أوزان,تكرارات,تقدم,جيم,كاليستنكس",
+        "promotionalText": "سجّل تمارينك وراجع سجل التدريب وتابع تقدمك مع LIFTELY.",
+        "description": "يساعدك LIFTELY على متابعة تمارين القوة والكاليستنكس.\n\nنظّم جلساتك وسجّل التمارين والمجموعات والتكرارات والأوزان. راجع سجل التدريب وتابع بيانات تقدمك مع مرور الوقت.\n\nأنشئ قوالب للتمارين لتخطيط روتينك وإعادة استخدامه بسهولة.\n\nيوفر LIFTELY واجهة بالفرنسية والإنجليزية والعربية والألمانية، مع مظهر فاتح أو داكن.\n\nالميزات:\n• متابعة تمارين القوة والكاليستنكس\n• مكتبة تمارين\n• تسجيل المجموعات والتكرارات والأوزان\n• سجل التدريبات\n• بيانات التقدم\n• قوالب قابلة لإعادة الاستخدام\n• واجهة متعددة اللغات\n• مظهر فاتح أو داكن\n\nLIFTELY أداة لمتابعة التدريب، ولا تغني عن نصيحة مختص صحي أو رياضي."
+      },
+      "google": {
+        "appName": "LIFTELY: تتبع التمارين",
+        "shortDescription": "تابع تمارين القوة والكاليستنكس والمجموعات والأوزان والتقدم.",
+        "fullDescription": "يساعدك LIFTELY على متابعة تمارين القوة والكاليستنكس.\n\nنظّم جلساتك وسجّل التمارين والمجموعات والتكرارات والأوزان. راجع سجل التدريب وتابع بيانات تقدمك مع مرور الوقت.\n\nأنشئ قوالب للتمارين لتخطيط روتينك وإعادة استخدامه بسهولة.\n\nالميزات:\n• متابعة تمارين القوة والكاليستنكس\n• مكتبة تمارين\n• تسجيل المجموعات والتكرارات والأوزان\n• سجل التدريبات\n• بيانات التقدم\n• قوالب قابلة لإعادة الاستخدام\n• واجهة بالفرنسية والإنجليزية والعربية والألمانية\n• مظهر فاتح أو داكن\n\nLIFTELY أداة لمتابعة التدريب، ولا تغني عن نصيحة مختص صحي أو رياضي."
+      }
+    },
+    "de": {
+      "apple": {
+        "appName": "LIFTELY",
+        "subtitle": "Training & Fortschritt",
+        "keywords": "Training,Fitness,Kraft,Gym,Calisthenics,Übungen,Fortschritt,Sätze,Wiederholungen",
+        "promotionalText": "Protokolliere dein Training, sieh deinen Verlauf an und verfolge deine Fortschritte mit LIFTELY.",
+        "description": "LIFTELY hilft dir, dein Krafttraining und Calisthenics zu dokumentieren.\n\nOrganisiere deine Trainingseinheiten und erfasse Übungen, Sätze, Wiederholungen und Gewichte. Sieh dir deinen Trainingsverlauf an und verfolge deine Leistungsdaten im Laufe der Zeit.\n\nErstelle Trainingsvorlagen, um Routinen zu planen und einfacher wiederzuverwenden.\n\nLIFTELY bietet eine Benutzeroberfläche auf Französisch, Englisch, Arabisch und Deutsch sowie ein helles oder dunkles Design.\n\nFunktionen:\n• Training für Kraftsport und Calisthenics erfassen\n• Übungskatalog\n• Sätze, Wiederholungen und Gewichte protokollieren\n• Trainingsverlauf\n• Leistungsdaten und Fortschritt\n• Wiederverwendbare Trainingsvorlagen\n• Mehrere Sprachen\n• Helles und dunkles Design\n\nLIFTELY ist ein Trainings-Tracker und ersetzt keine Beratung durch medizinisches Fachpersonal oder qualifizierte Sporttrainer."
+      },
+      "google": {
+        "appName": "LIFTELY Trainings-Tracker",
+        "shortDescription": "Erfasse Krafttraining, Calisthenics, Sätze, Wiederholungen und Fortschritte.",
+        "fullDescription": "LIFTELY hilft dir, dein Krafttraining und Calisthenics zu dokumentieren.\n\nOrganisiere deine Trainingseinheiten und erfasse Übungen, Sätze, Wiederholungen und Gewichte. Sieh dir deinen Trainingsverlauf an und verfolge deine Leistungsdaten im Laufe der Zeit.\n\nErstelle Trainingsvorlagen, um Routinen zu planen und einfacher wiederzuverwenden.\n\nFunktionen:\n• Training für Kraftsport und Calisthenics erfassen\n• Übungskatalog\n• Sätze, Wiederholungen und Gewichte protokollieren\n• Trainingsverlauf\n• Leistungsdaten und Fortschritt\n• Wiederverwendbare Trainingsvorlagen\n• Oberfläche auf Französisch, Englisch, Arabisch und Deutsch\n• Helles und dunkles Design\n\nLIFTELY ist ein Trainings-Tracker und ersetzt keine Beratung durch medizinisches Fachpersonal oder qualifizierte Sporttrainer."
+      }
+    }
+  },
+  "owner_inputs_before_submission": [
+    "Confirm final brand/app title",
+    "Choose store category and age rating",
+    "Provide support contact and public support URL",
+    "Confirm public privacy policy and account deletion URLs",
+    "Review Apple App Privacy and Google Play Data Safety declarations against provider settings",
+    "Approve claims, screenshots, release notes, and localized copy"
+  ]
+}
