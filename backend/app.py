@@ -2045,10 +2045,7 @@ def exporter_donnees_compte():
                 SELECT
                     seance_exercices.exercice_id,
                     exercices.nom AS exercice_nom,
-                    seance_exercices.position,
-                    seance_exercices.nombre_series_prevu,
-                    seance_exercices.poids_prevu,
-                    seance_exercices.repetitions_prevues
+                    seance_exercices.position
                 FROM seance_exercices
                 JOIN exercices ON exercices.id = seance_exercices.exercice_id
                 WHERE seance_exercices.seance_id = ?
