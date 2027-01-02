@@ -78,7 +78,8 @@
     "check:preview-isolation": "node scripts/check-preview-api-isolation.cjs",
     "check:store-metadata": "node scripts/check-store-metadata.cjs",
     "test:api-config": "node scripts/test-api-config.cjs",
-    "test:dates": "node scripts/test-api-date.cjs"
+    "test:dates": "node scripts/test-api-date.cjs",
+    "check:android-permissions": "node scripts/check-android-permissions.cjs"
   },
   "private": true
 }
