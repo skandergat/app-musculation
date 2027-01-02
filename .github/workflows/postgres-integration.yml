@@ -2,11 +2,25 @@ name: LIFTELY PostgreSQL integration
 
 on:
   pull_request:
+    branches:
+      - main
+      - fix/postgres-consolidation
+      - fix/postgres-migration-hardening
+    paths:
+      - "backend/**"
+      - "supabase/**"
+      - "scripts/**"
+      - ".github/workflows/postgres-integration.yml"
   push:
     branches:
       - main
       - fix/postgres-consolidation
       - fix/postgres-migration-hardening
+    paths:
+      - "backend/**"
+      - "supabase/**"
+      - "scripts/**"
+      - ".github/workflows/postgres-integration.yml"
 
 permissions:
   contents: read
