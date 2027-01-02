@@ -64,7 +64,8 @@
     "check:translations": "node scripts/check-translations.cjs",
     "check:preview-isolation": "node scripts/check-preview-api-isolation.cjs",
     "check:store-metadata": "node scripts/check-store-metadata.cjs",
-    "test:api-config": "node scripts/test-api-config.cjs"
+    "test:api-config": "node scripts/test-api-config.cjs",
+    "test:dates": "node scripts/test-api-date.cjs"
   },
   "private": true
 }

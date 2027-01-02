@@ -8,6 +8,8 @@ const metadata = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
 assert.equal(metadata.status, 'draft_for_owner_review');
 assert.ok(metadata.locales.fr, 'French listing must exist');
 assert.ok(metadata.locales.en, 'English listing must exist');
+assert.ok(metadata.locales.ar, 'Arabic listing must exist');
+assert.ok(metadata.locales.de, 'German listing must exist');
 
 const limits = {
   apple: {
@@ -26,7 +28,7 @@ const limits = {
 
 let failed = false;
 
-for (const locale of ['fr', 'en']) {
+for (const locale of Object.keys(metadata.locales)) {
   for (const store of ['apple', 'google']) {
     const listing = metadata.locales[locale][store];
     assert.ok(listing, locale + ' ' + store + ' listing must exist');

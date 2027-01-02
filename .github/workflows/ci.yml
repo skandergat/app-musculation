@@ -385,6 +385,10 @@ jobs:
         working-directory: mobile
         run: npm run test:api-config
 
+      - name: API timestamp timezone tests
+        working-directory: mobile
+        run: npm run test:dates
+
       - name: Store listing metadata character limits
         working-directory: mobile
         run: npm run check:store-metadata

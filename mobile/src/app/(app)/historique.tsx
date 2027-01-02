@@ -5,16 +5,19 @@ import { useI18n } from '@/context/I18nContext';
 import { API_URL, apiFetch } from '@/config/api';
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
   RefreshControl,
   SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
+import { parseApiDate } from '@/utils/date';
 
 
 type Serie = {
@@ -52,7 +55,7 @@ const getLocale = (language: string) => {
 };
 
 const formaterDate = (iso: string, language: string) => {
-  const date = new Date(iso);
+  const date = parseApiDate(iso);
 
   const texte = date.toLocaleDateString(getLocale(language), {
     weekday: 'long',
@@ -65,15 +68,15 @@ const formaterDate = (iso: string, language: string) => {
 };
 
 const formaterHeure = (iso: string, language: string) =>
-  new Date(iso).toLocaleTimeString(getLocale(language), {
+  parseApiDate(iso).toLocaleTimeString(getLocale(language), {
     hour: '2-digit',
     minute: '2-digit',
   });
 
 const calculerDuree = (debut: string, fin: string, minuteLabel: string) => {
   const ms =
-    new Date(fin).getTime() -
-    new Date(debut).getTime();
+    parseApiDate(fin).getTime() -
+    parseApiDate(debut).getTime();
 
   const minutes = Math.max(
     0,
@@ -126,6 +129,11 @@ export default function HistoriqueScreen() {
 
   const [seanceSelectionnee, setSeanceSelectionnee] =
     useState<Seance | null>(null);
+  const [editionActive, setEditionActive] = useState(false);
+  const [seriesEditees, setSeriesEditees] = useState<
+    Array<{ id: number; exercice_id: number; poids: string; repetitions: string }>
+  >([]);
+  const [sauvegardeEdition, setSauvegardeEdition] = useState(false);
 
   const chargerHistorique = useCallback(async () => {
     try {
@@ -166,6 +174,130 @@ export default function HistoriqueScreen() {
   const onRefresh = () => {
     setRafraichissement(true);
     chargerHistorique();
+  };
+
+  const commencerEdition = () => {
+    if (!seanceSelectionnee) return;
+    setSeriesEditees(
+      seanceSelectionnee.series.map((serie) => ({
+        id: serie.id,
+        exercice_id: serie.exercice_id,
+        poids: String(serie.poids),
+        repetitions: String(serie.repetitions),
+      }))
+    );
+    setEditionActive(true);
+  };
+
+  const sauvegarderEditionSeance = async () => {
+    if (!seanceSelectionnee || sauvegardeEdition) return;
+
+    const valeurs = seriesEditees.map((serie) => ({
+      ...serie,
+      poidsNumerique: Number(serie.poids.replace(',', '.')),
+      repetitionsNumeriques: Number(serie.repetitions),
+    }));
+
+    if (valeurs.some((serie) =>
+      !Number.isFinite(serie.poidsNumerique) ||
+      serie.poidsNumerique < 0 ||
+      serie.poidsNumerique > 1000 ||
+      !Number.isInteger(serie.repetitionsNumeriques) ||
+      serie.repetitionsNumeriques < 1 ||
+      serie.repetitionsNumeriques > 1000
+    )) {
+      Alert.alert(t('error'), t('invalidWeight') + ' ' + t('invalidReps'));
+      return;
+    }
+
+    setSauvegardeEdition(true);
+    try {
+      const response = await apiFetch(
+        `${API_URL}/seances/${seanceSelectionnee.id}/historique`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            series: valeurs.map((serie) => ({
+              id: serie.id,
+              poids: serie.poidsNumerique,
+              repetitions: serie.repetitionsNumeriques,
+            })),
+          }),
+        }
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || t('connectionImpossible'));
+      }
+
+      const seriesMisesAJour = seanceSelectionnee.series.map((serie) => {
+        const valeur = valeurs.find((item) => item.id === serie.id);
+        return valeur
+          ? {
+              ...serie,
+              poids: valeur.poidsNumerique,
+              repetitions: valeur.repetitionsNumeriques,
+            }
+          : serie;
+      });
+      const seanceMiseAJour = {
+        ...seanceSelectionnee,
+        series: seriesMisesAJour,
+      };
+      setSeanceSelectionnee(seanceMiseAJour);
+      setSeances((anciennes) =>
+        anciennes.map((item) =>
+          item.id === seanceMiseAJour.id ? seanceMiseAJour : item
+        )
+      );
+      setEditionActive(false);
+    } catch (error: any) {
+      Alert.alert(t('error'), error?.message || t('connectionImpossible'));
+    } finally {
+      setSauvegardeEdition(false);
+    }
+  };
+
+  const supprimerSeanceSelectionnee = async () => {
+    if (!seanceSelectionnee || sauvegardeEdition) return;
+    setSauvegardeEdition(true);
+    try {
+      const response = await apiFetch(
+        `${API_URL}/seances/${seanceSelectionnee.id}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || t('connectionImpossible'));
+      }
+      setSeances((anciennes) =>
+        anciennes.filter((item) => item.id !== seanceSelectionnee.id)
+      );
+      setSeanceSelectionnee(null);
+      setEditionActive(false);
+    } catch (error: any) {
+      Alert.alert(t('error'), error?.message || t('connectionImpossible'));
+    } finally {
+      setSauvegardeEdition(false);
+    }
+  };
+
+  const confirmerSuppressionSeance = () => {
+    Alert.alert(t('deleteWorkout'), t('deleteWorkoutConfirm'), [
+      { text: t('cancel'), style: 'cancel' },
+      {
+        text: t('delete'),
+        style: 'destructive',
+        onPress: () => { void supprimerSeanceSelectionnee(); },
+      },
+    ]);
   };
 
   if (chargement) {
@@ -278,6 +410,42 @@ export default function HistoriqueScreen() {
                   </Text>
                 </View>
               </View>
+              <View style={styles.actionsDetail}>
+                {editionActive ? (
+                  <>
+                    <TouchableOpacity
+                      style={[styles.boutonAction, dark && styles.boutonActionDark]}
+                      disabled={sauvegardeEdition}
+                      onPress={() => setEditionActive(false)}
+                    >
+                      <Text style={styles.texteAction}>{t('cancel')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.boutonActionPrincipal}
+                      disabled={sauvegardeEdition}
+                      onPress={() => void sauvegarderEditionSeance()}
+                    >
+                      <Text style={styles.texteActionPrincipal}>
+                        {sauvegardeEdition ? t('saving') : t('saveChanges')}
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                ) : (
+                  <TouchableOpacity
+                    style={styles.boutonActionPrincipal}
+                    onPress={commencerEdition}
+                  >
+                    <Text style={styles.texteActionPrincipal}>{t('editWorkout')}</Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  style={styles.boutonSuppression}
+                  disabled={sauvegardeEdition}
+                  onPress={confirmerSuppressionSeance}
+                >
+                  <Text style={styles.texteSuppression}>{t('deleteWorkout')}</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           }
           renderItem={({ item }) => (
@@ -306,11 +474,25 @@ export default function HistoriqueScreen() {
                       </Text>
                     </View>
 
-                    <Text
-                      style={[styles.seriePoids, dark && styles.textDark]}
-                    >
-                      {serie.poids} kg
-                    </Text>
+                    {editionActive ? (
+                      <TextInput
+                        style={[styles.inputEdition, dark && styles.inputEditionDark]}
+                        value={seriesEditees.find((item) => item.id === serie.id)?.poids ?? String(serie.poids)}
+                        onChangeText={(value) =>
+                          setSeriesEditees((items) =>
+                            items.map((item) =>
+                              item.id === serie.id ? { ...item, poids: value } : item
+                            )
+                          )
+                        }
+                        keyboardType="decimal-pad"
+                        accessibilityLabel={t('weight')}
+                      />
+                    ) : (
+                      <Text style={[styles.seriePoids, dark && styles.textDark]}>
+                        {serie.poids} kg
+                      </Text>
+                    )}
 
                     <Text
                       style={
@@ -320,11 +502,25 @@ export default function HistoriqueScreen() {
                       ×
                     </Text>
 
-                    <Text
-                      style={[styles.serieReps, dark && styles.textDark]}
-                    >
-                      {serie.repetitions} {t('reps')}
-                    </Text>
+                    {editionActive ? (
+                      <TextInput
+                        style={[styles.inputEdition, dark && styles.inputEditionDark]}
+                        value={seriesEditees.find((item) => item.id === serie.id)?.repetitions ?? String(serie.repetitions)}
+                        onChangeText={(value) =>
+                          setSeriesEditees((items) =>
+                            items.map((item) =>
+                              item.id === serie.id ? { ...item, repetitions: value } : item
+                            )
+                          )
+                        }
+                        keyboardType="number-pad"
+                        accessibilityLabel={t('reps')}
+                      />
+                    ) : (
+                      <Text style={[styles.serieReps, dark && styles.textDark]}>
+                        {serie.repetitions} {t('reps')}
+                      </Text>
+                    )}
                   </View>
                 )
               )}
@@ -766,5 +962,61 @@ const styles = StyleSheet.create({
   finDetailTexte: {
     fontSize: 13,
     color: '#8A8A8E',
+  },
+  actionsDetail: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 18,
+  },
+  boutonAction: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#75B83C',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
+  boutonActionDark: {
+    backgroundColor: '#242426',
+  },
+  boutonActionPrincipal: {
+    borderRadius: 10,
+    backgroundColor: '#75B83C',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
+  texteAction: {
+    color: '#75B83C',
+    fontWeight: '700',
+  },
+  texteActionPrincipal: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
+  boutonSuppression: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#D92D20',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+  },
+  texteSuppression: {
+    color: '#D92D20',
+    fontWeight: '700',
+  },
+  inputEdition: {
+    minWidth: 64,
+    borderWidth: 1,
+    borderColor: '#75B83C',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    fontSize: 15,
+    color: '#111111',
+    textAlign: 'center',
+  },
+  inputEditionDark: {
+    color: '#FFFFFF',
+    backgroundColor: '#242426',
   },
 });

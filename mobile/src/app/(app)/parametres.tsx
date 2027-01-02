@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import {
-  ActivityIndicator, Linking, Modal, Pressable, SafeAreaView,
+  ActivityIndicator, Linking, Modal, Pressable, SafeAreaView, Share,
   ScrollView, StatusBar, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
 import { useAuth } from '@/context/AuthContext';
 import { Language, useI18n } from '@/context/I18nContext';
-import { API_URL } from '@/config/api';
+import { API_URL, apiFetch } from '@/config/api';
 import { useColorSchemePreference } from '@/context/ColorSchemeContext';
 
 const LANGUAGES: { code: Language; label: string; native: string }[] = [
@@ -16,7 +16,7 @@ const LANGUAGES: { code: Language; label: string; native: string }[] = [
 ];
 
 export default function ParametresScreen() {
-  const { user, logout, deleteAccount } = useAuth();
+  const { user, token, logout, deleteAccount } = useAuth();
   const { language, setLanguage, t } = useI18n();
   const { colorScheme, darkMode, setDarkMode } = useColorSchemePreference();
   const dark = colorScheme === 'dark';
@@ -28,6 +28,7 @@ export default function ParametresScreen() {
   const [suppressionEnCours, setSuppressionEnCours] = useState(false);
   const [erreurSuppression, setErreurSuppression] = useState('');
   const [erreurLien, setErreurLien] = useState('');
+  const [exportEnCours, setExportEnCours] = useState(false);
 
   const basculerModeSombre = async (enabled: boolean) => {
     await setDarkMode(enabled);
@@ -72,6 +73,33 @@ export default function ParametresScreen() {
     void Linking.openURL(API_URL + path).catch(() => {
       setErreurLien(t('connectionImpossible'));
     });
+  };
+
+  const exporterMesDonnees = async () => {
+    if (!token || exportEnCours) return;
+    setErreurLien('');
+    setExportEnCours(true);
+    try {
+      const response = await apiFetch(
+        API_URL + '/auth/data-export',
+        { headers: { Authorization: `Bearer ${token}` } },
+        90_000,
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || t('exportDataFailed'));
+      }
+      await Share.share({
+        title: t('exportData'),
+        message: JSON.stringify(data, null, 2),
+      });
+    } catch (error) {
+      setErreurLien(
+        error instanceof Error ? error.message : t('exportDataFailed'),
+      );
+    } finally {
+      setExportEnCours(false);
+    }
   };
 
   const langueActuelle =
@@ -147,6 +175,18 @@ export default function ParametresScreen() {
         </View>
 
         <View style={[styles.liensConfidentialite, dark && styles.cardDark]}>
+          <Pressable
+            onPress={() => void exporterMesDonnees()}
+            style={styles.lienLegal}
+            disabled={exportEnCours}
+          >
+            <Text style={styles.lienLegalTexte}>
+              {exportEnCours ? t('saving') : t('exportData')}
+            </Text>
+            <Text style={[styles.ligneSousTitre, dark && styles.mutedDark]}>
+              {t('exportDataDescription')}
+            </Text>
+          </Pressable>
           <Pressable onPress={() => ouvrirLien('/privacy')} style={styles.lienLegal}>
             <Text style={styles.lienLegalTexte}>{t('privacyPolicy')}</Text>
           </Pressable>

@@ -2009,6 +2009,121 @@ def page_publique(chemin_template):
     return render_template(chemin_template)
 
 
+@app.get("/auth/data-export")
+def exporter_donnees_compte():
+    """Return a portable JSON copy of the authenticated user's app data."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    conn = get_db()
+    try:
+        compte = conn.execute(
+            """
+            SELECT id, nom, email, date_creation, email_verified_at
+            FROM users WHERE id = ?
+            """,
+            (user["id"],),
+        ).fetchone()
+        if not compte:
+            return jsonify({"error": "Compte introuvable"}), 404
+
+        seances = conn.execute(
+            """
+            SELECT id, date_debut, date_fin
+            FROM seances
+            WHERE user_id = ?
+            ORDER BY date_debut ASC, id ASC
+            """,
+            (user["id"],),
+        ).fetchall()
+
+        export_seances = []
+        for seance in seances:
+            exercices = conn.execute(
+                """
+                SELECT
+                    seance_exercices.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    seance_exercices.position
+                FROM seance_exercices
+                JOIN exercices ON exercices.id = seance_exercices.exercice_id
+                WHERE seance_exercices.seance_id = ?
+                ORDER BY seance_exercices.position ASC, seance_exercices.id ASC
+                """,
+                (seance["id"],),
+            ).fetchall()
+            series = conn.execute(
+                """
+                SELECT
+                    series.id,
+                    series.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    series.poids,
+                    series.repetitions
+                FROM series
+                JOIN exercices ON exercices.id = series.exercice_id
+                WHERE series.seance_id = ?
+                ORDER BY series.id ASC
+                """,
+                (seance["id"],),
+            ).fetchall()
+            export_seances.append({
+                "id": seance["id"],
+                "date_debut": seance["date_debut"],
+                "date_fin": seance["date_fin"],
+                "exercices": [dict(item) for item in exercices],
+                "series": [dict(item) for item in series],
+            })
+
+        templates = conn.execute(
+            """
+            SELECT id, nom, date_creation, date_modification
+            FROM templates
+            WHERE user_id = ?
+            ORDER BY id ASC
+            """,
+            (user["id"],),
+        ).fetchall()
+        export_templates = []
+        for template in templates:
+            exercices = conn.execute(
+                """
+                SELECT
+                    template_exercices.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    template_exercices.position
+                FROM template_exercices
+                JOIN exercices ON exercices.id = template_exercices.exercice_id
+                WHERE template_exercices.template_id = ?
+                ORDER BY template_exercices.position ASC, template_exercices.id ASC
+                """,
+                (template["id"],),
+            ).fetchall()
+            export_templates.append({
+                "id": template["id"],
+                "nom": template["nom"],
+                "date_creation": template["date_creation"],
+                "date_modification": template["date_modification"],
+                "exercices": [dict(item) for item in exercices],
+            })
+
+        response = jsonify({
+            "format": "LIFTELY data export",
+            "version": 1,
+            "exported_at": datetime.now().isoformat() + "Z",
+            "account": dict(compte),
+            "workouts": export_seances,
+            "templates": export_templates,
+        })
+        response.headers["Cache-Control"] = "no-store, private"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Content-Disposition"] = 'attachment; filename="liftely-data-export.json"'
+        return response
+    finally:
+        conn.close()
+
+
 @app.get("/privacy")
 def privacy_policy():
     champs = {
@@ -3907,6 +4022,124 @@ def historique():
     conn.close()
 
     return jsonify(resultat)
+
+
+@app.route("/seances/<int:seance_id>/historique", methods=["PUT"])
+def modifier_seance_terminee(seance_id):
+    """Update all set values for one completed workout, atomically."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    data = request.get_json(silent=True) or {}
+    series_data = data.get("series")
+    if not isinstance(series_data, list) or len(series_data) > 500:
+        return jsonify({"error": "Liste de séries invalide"}), 400
+
+    valeurs = []
+    ids = []
+    for item in series_data:
+        if not isinstance(item, dict):
+            return jsonify({"error": "Série invalide"}), 400
+        try:
+            serie_id = entier_strict(item.get("id"))
+            poids = float(item.get("poids", 0))
+            repetitions = entier_strict(item.get("repetitions"))
+        except (TypeError, ValueError, OverflowError):
+            return jsonify({"error": "Poids ou répétitions invalides"}), 400
+
+        if not math.isfinite(poids) or poids < 0 or poids > 1000:
+            return jsonify({"error": "Le poids doit être compris entre 0 et 1000"}), 400
+        if repetitions < 1 or repetitions > 1000:
+            return jsonify({"error": "Les répétitions doivent être comprises entre 1 et 1000"}), 400
+        ids.append(serie_id)
+        valeurs.append((poids, repetitions, serie_id))
+
+    if len(ids) != len(set(ids)):
+        return jsonify({"error": "Identifiants de séries dupliqués"}), 400
+
+    conn = get_db()
+    try:
+        conn.execute("BEGIN")
+        seance = conn.execute(
+            """
+            SELECT id FROM seances
+            WHERE id = ? AND user_id = ? AND date_fin IS NOT NULL
+            """,
+            (seance_id, user["id"]),
+        ).fetchone()
+        if not seance:
+            conn.rollback()
+            return jsonify({"error": "Séance terminée introuvable"}), 404
+
+        existing_ids = {
+            row["id"]
+            for row in conn.execute(
+                "SELECT id FROM series WHERE seance_id = ?",
+                (seance_id,),
+            ).fetchall()
+        }
+        if set(ids) != existing_ids:
+            conn.rollback()
+            return jsonify({"error": "Les séries ne correspondent pas à cette séance"}), 400
+
+        for poids, repetitions, serie_id in valeurs:
+            conn.execute(
+                """
+                UPDATE series
+                SET poids = ?, repetitions = ?
+                WHERE id = ? AND seance_id = ?
+                """,
+                (poids, repetitions, serie_id, seance_id),
+            )
+
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Completed workout update failed")
+        return jsonify({"error": "Impossible de modifier la séance"}), 500
+    finally:
+        conn.close()
+
+    return jsonify({"status": "ok", "updated_sets": len(valeurs)})
+
+
+@app.route("/seances/<int:seance_id>", methods=["DELETE"])
+def supprimer_seance_terminee(seance_id):
+    """Delete one completed workout and its dependent rows for its owner."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    conn = get_db()
+    try:
+        conn.execute("BEGIN")
+        seance = conn.execute(
+            """
+            SELECT id FROM seances
+            WHERE id = ? AND user_id = ? AND date_fin IS NOT NULL
+            """,
+            (seance_id, user["id"]),
+        ).fetchone()
+        if not seance:
+            conn.rollback()
+            return jsonify({"error": "Séance terminée introuvable"}), 404
+
+        conn.execute("DELETE FROM series WHERE seance_id = ?", (seance_id,))
+        conn.execute("DELETE FROM seance_exercices WHERE seance_id = ?", (seance_id,))
+        conn.execute(
+            "DELETE FROM seances WHERE id = ? AND user_id = ?",
+            (seance_id, user["id"]),
+        )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Completed workout deletion failed")
+        return jsonify({"error": "Impossible de supprimer la séance"}), 500
+    finally:
+        conn.close()
+
+    return jsonify({"status": "ok", "deleted": True})
 
 
 # ============================================================
