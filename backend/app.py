@@ -2009,6 +2009,127 @@ def page_publique(chemin_template):
     return render_template(chemin_template)
 
 
+@app.get("/auth/data-export")
+def exporter_donnees_compte():
+    """Return a portable JSON copy of the authenticated user's app data."""
+    user = get_user_from_request()
+    if not user:
+        return utilisateur_non_connecte()
+
+    conn = get_db()
+    try:
+        compte = conn.execute(
+            """
+            SELECT id, nom, email, date_creation, email_verified_at
+            FROM users WHERE id = ?
+            """,
+            (user["id"],),
+        ).fetchone()
+        if not compte:
+            return jsonify({"error": "Compte introuvable"}), 404
+
+        seances = conn.execute(
+            """
+            SELECT id, date_debut, date_fin
+            FROM seances
+            WHERE user_id = ?
+            ORDER BY date_debut ASC, id ASC
+            """,
+            (user["id"],),
+        ).fetchall()
+
+        export_seances = []
+        for seance in seances:
+            exercices = conn.execute(
+                """
+                SELECT
+                    seance_exercices.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    seance_exercices.position,
+                    seance_exercices.nombre_series_prevu,
+                    seance_exercices.poids_prevu,
+                    seance_exercices.repetitions_prevues
+                FROM seance_exercices
+                JOIN exercices ON exercices.id = seance_exercices.exercice_id
+                WHERE seance_exercices.seance_id = ?
+                ORDER BY seance_exercices.position ASC, seance_exercices.id ASC
+                """,
+                (seance["id"],),
+            ).fetchall()
+            series = conn.execute(
+                """
+                SELECT
+                    series.id,
+                    series.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    series.poids,
+                    series.repetitions
+                FROM series
+                JOIN exercices ON exercices.id = series.exercice_id
+                WHERE series.seance_id = ?
+                ORDER BY series.id ASC
+                """,
+                (seance["id"],),
+            ).fetchall()
+            export_seances.append({
+                "id": seance["id"],
+                "date_debut": seance["date_debut"],
+                "date_fin": seance["date_fin"],
+                "exercices": [dict(item) for item in exercices],
+                "series": [dict(item) for item in series],
+            })
+
+        templates = conn.execute(
+            """
+            SELECT id, nom, date_creation, date_modification
+            FROM templates
+            WHERE user_id = ?
+            ORDER BY id ASC
+            """,
+            (user["id"],),
+        ).fetchall()
+        export_templates = []
+        for template in templates:
+            exercices = conn.execute(
+                """
+                SELECT
+                    template_exercices.exercice_id,
+                    exercices.nom AS exercice_nom,
+                    template_exercices.position,
+                    template_exercices.nombre_series,
+                    template_exercices.poids_prevu,
+                    template_exercices.repetitions_prevues
+                FROM template_exercices
+                JOIN exercices ON exercices.id = template_exercices.exercice_id
+                WHERE template_exercices.template_id = ?
+                ORDER BY template_exercices.position ASC, template_exercices.id ASC
+                """,
+                (template["id"],),
+            ).fetchall()
+            export_templates.append({
+                "id": template["id"],
+                "nom": template["nom"],
+                "date_creation": template["date_creation"],
+                "date_modification": template["date_modification"],
+                "exercices": [dict(item) for item in exercices],
+            })
+
+        response = jsonify({
+            "format": "LIFTELY data export",
+            "version": 1,
+            "exported_at": datetime.now().isoformat() + "Z",
+            "account": dict(compte),
+            "workouts": export_seances,
+            "templates": export_templates,
+        })
+        response.headers["Cache-Control"] = "no-store, private"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Content-Disposition"] = 'attachment; filename="liftely-data-export.json"'
+        return response
+    finally:
+        conn.close()
+
+
 @app.get("/privacy")
 def privacy_policy():
     champs = {
