@@ -20,7 +20,7 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="templates">
-        <NativeTabs.Trigger.Label>Templates</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('templates')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="square.stack.3d.up.fill" md="view_module" />
       </NativeTabs.Trigger>
 
