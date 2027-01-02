@@ -104,7 +104,7 @@ Expo `~58.1.5`, Expo Router `~58.1.2`, React Native `0.88.2`, React `19.3.0`, Ty
 
 ## 5. Configuration API / EAS
 
-Dans `mobile/eas.json` au moment de l'audit :
+Le projet EAS est déjà lié dans `mobile/app.json` : owner `skanderbali2026`, project ID `bc5dd394-30a7-4786-a37d-7716b072dfbb`. Les identifiants natifs configurés dans `mobile/app.json` sont iOS bundle ID et Android package `com.liftely.app`. Ces identifiants sont déjà écrits dans le candidat SDK 58 ; conserver la maîtrise du compte EAS et des credentials Apple/Google au niveau du propriétaire.\n\nDans `mobile/eas.json` au moment de l'audit :
 
 - development → `https://liftely-api-staging.onrender.com`
 - preview → `https://liftely-api-staging.onrender.com`
@@ -134,7 +134,7 @@ Ouvrir le site sur desktop et mobile, cliquer sur les liens de navigation `#scre
 
 - PR #132 : fusionnée dans `chore/expo-sdk-58-upgrade`, commit de merge `ff2e2a95017401b6c0ac72d020f8524a45ac5ce2`.
 - PR #121 : branche `chore/expo-sdk-58-upgrade` vers `main`, toujours ouverte au moment de la vérification.
-- Les cinq checks renvoyés pour le commit #132 étaient terminés avec succès, notamment `mobile-validate`, `postgres-adapter` et CodeQL.
+- Les cinq checks renvoyés pour le commit #132 étaient terminés avec succès, notamment `mobile-validate`, `postgres-adapter` et CodeQL. Les cinq checks du HEAD PR #121 (`ff2e2a9`) sont également terminés avec succès : `validate`, `mobile-validate`, `postgres-adapter`, `CodeQL` et `Analyze source code`.
 - Validations rapportées le 2 janvier : `npx.cmd tsc --noEmit` sans erreur ; `expo install --check` à jour ; Expo Doctor 20/20 ; `npm audit` 0 vulnérabilité ; `expo export --platform all` réussi avec 22 routes statiques Web, bundles Hermes iOS/Android.
 - Ces validations ne démontrent pas à elles seules la stabilité sur appareils physiques, ni l'acceptation Apple/Google.
 
@@ -152,7 +152,7 @@ LIFTELY vise le suivi de musculation et calisthenics : catalogue, séances, sér
 1. Inscription / connexion Android : erreur réseau `fetch failed` à reproduire et diagnostiquer avec logs non sensibles, URL effectivement embarquée, DNS/TLS, disponibilité API et gestion de timeout.
 2. Modification/suppression de séances terminées : le test Android indique que ces actions ne sont pas disponibles ou ne fonctionnent pas. Décider si elles sont hors MVP ou corriger les parcours API/UI.
 3. Dates historiques : décalage potentiel d'un jour lié au fuseau horaire et à l'interprétation UTC/local. Définir un contrat date/heure et tester changement de fuseau, minuit et DST.
-4. iOS : aucune validation manuelle iPhone équivalente confirmée.
+4. iOS : aucune validation manuelle iPhone équivalente confirmée. Un build preview Android a été téléchargé et installé pour les essais manuels du 2 janvier ; cela ne constitue pas encore une validation iOS ni une recette complète.
 5. Langues : faire une revue complète FR/EN/AR/DE, en particulier RTL arabe, textes longs, libellés natifs et écrans auth.
 6. Accessibilité : revue contrastes, VoiceOver/TalkBack, tailles de police, labels, focus, zones tactiles et clavier.
 7. Réseau : tester offline, reprise après veille, API Render en cold start, timeouts, retries et erreurs 4xx/5xx.
@@ -189,7 +189,7 @@ La page de confidentialité et les déclarations store restent des brouillons ta
 
 ### J. Release / exploitation
 
-Avant lancement : IDs bundle/package permanents confirmés, projet EAS sous compte propriétaire, comptes Apple/Google, builds release, tests physiques iOS/Android, version/build number, notes de version, secrets production, smoke test post-déploiement, monitoring, procédure rollback, comptes de démo review si requis et plan de réponse aux incidents.
+Avant lancement : confirmer la propriété et l'accès au projet EAS déjà lié, vérifier les credentials et comptes Apple/Google, produire les builds release, compléter les tests physiques iOS/Android, vérifier version/build number et notes de version, contrôler les secrets production, smoke test post-déploiement, monitoring, procédure rollback, comptes de démo review si requis et plan de réponse aux incidents.
 
 ## 9. Problèmes connus prioritaires
 
