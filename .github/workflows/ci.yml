@@ -1,4 +1,5 @@
 name: LIFTELY CI
+# Mobile validation is handled separately by mobile-ci.yml.
 # Auth compatibility: exercise Argon2id read support before enabling Argon2id writes.
 
 on:
@@ -39,6 +40,8 @@ jobs:
 
       - name: Health endpoint tests
         run: python -m unittest backend.test_health
+      - name: Privacy policy retention and approval tests
+        run: python -m unittest backend.test_privacy_policy
       - name: Password hash compatibility tests
         run: python -m unittest backend.test_password_hashing
       - name: Session cleanup performance tests
@@ -365,42 +368,3 @@ jobs:
 
           print("LIFTELY backend smoke test: OK")
           PY
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
-
-      - name: Install mobile dependencies
-        working-directory: mobile
-        run: npm ci
-
-      - name: Translation key parity
-        working-directory: mobile
-        run: npm run check:translations
-
-      - name: Dependency audit summary
-        working-directory: mobile
-        run: |
-          npm audit --json > audit-report.json || true
-          node scripts/audit-summary.cjs
-
-      - name: ESLint
-        working-directory: mobile
-        run: npm run lint
-
-      - name: TypeScript typecheck
-        working-directory: mobile
-        run: npx tsc --noEmit
-
-      - name: Export web production bundle
-        working-directory: mobile
-        env:
-          EXPO_PUBLIC_API_URL: https://api.example.invalid
-        run: npx expo export --platform web
-
-      - name: Expo doctor
-        working-directory: mobile
-        run: npx expo-doctor

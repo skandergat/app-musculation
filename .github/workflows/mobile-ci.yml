@@ -2,9 +2,13 @@ name: LIFTELY mobile validation
 
 on:
   pull_request:
+    paths:
+      - "mobile/**"
   push:
     branches:
       - main
+    paths:
+      - "mobile/**"
 
 permissions:
   contents: read
@@ -35,11 +39,23 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Audit mobile dependencies
+        run: npm audit --audit-level=moderate
+
       - name: Check translation parity
         run: npm run check:translations
 
       - name: Check preview API isolation
         run: npm run check:preview-isolation
+
+      - name: API URL configuration runtime tests
+        run: npm run test:api-config
+
+      - name: API timestamp timezone tests
+        run: npm run test:dates
+
+      - name: Store listing metadata character limits
+        run: npm run check:store-metadata
 
       - name: Lint
         run: npm run lint

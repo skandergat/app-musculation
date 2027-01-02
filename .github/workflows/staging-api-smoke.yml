@@ -1,0 +1,60 @@
+name: LIFTELY staging API smoke
+
+on:
+  push:
+    branches:
+      - chore/staging-supabase-bootstrap
+    paths:
+      - "docs/STAGING_API_SMOKE_TRIGGER.md"
+
+permissions:
+  contents: read
+
+jobs:
+  staging-api-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check staging API health and PostgreSQL connection
+        env:
+          BASE_URL: https://liftely-api-staging.onrender.com
+        run: |
+          set -euo pipefail
+          health=$(curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors "$BASE_URL/health")
+          echo "$health" | jq .
+          echo "$health" | jq -e '.status == "ok" and .database_backend == "postgresql" and (.transactional_email_configured | type == "boolean")' >/dev/null
+
+      - name: Check exercise catalogue
+        env:
+          BASE_URL: https://liftely-api-staging.onrender.com
+        run: |
+          set -euo pipefail
+          exercises=$(curl --fail --silent --show-error --retry 5 --retry-delay 4 --retry-all-errors "$BASE_URL/exercices")
+          count=$(echo "$exercises" | jq 'if type == "array" then length else 0 end')
+          echo "Active exercises returned: $count"
+          test "$count" -ge 300
+
+      - name: Check new endpoints are deployed and remain private
+        env:
+          BASE_URL: https://liftely-api-staging.onrender.com
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --output /tmp/export-response.json --write-out "%{http_code}" "$BASE_URL/auth/data-export")
+          echo "Anonymous GET /auth/data-export status: $status"
+          test "$status" = "401"
+          status=$(curl --silent --output /tmp/history-response.json --write-out "%{http_code}" --request PUT --header "Content-Type: application/json" --data '{"series":[]}' "$BASE_URL/seances/1/historique")
+          echo "Anonymous PUT /seances/1/historique status: $status"
+          test "$status" = "401"
+          status=$(curl --silent --output /tmp/delete-response.json --write-out "%{http_code}" --request DELETE "$BASE_URL/seances/1")
+          echo "Anonymous DELETE /seances/1 status: $status"
+          test "$status" = "401"
+
+      - name: Check public privacy and account-deletion pages
+        env:
+          BASE_URL: https://liftely-api-staging.onrender.com
+        run: |
+          set -euo pipefail
+          privacy=$(curl --fail --silent --show-error "$BASE_URL/privacy")
+          echo "$privacy" | grep -Fq 'noindex,nofollow'
+          deletion_status=$(curl --silent --output /dev/null --write-out "%{http_code}" "$BASE_URL/account-deletion")
+          test "$deletion_status" = "200"

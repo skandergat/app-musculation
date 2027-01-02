@@ -62,7 +62,21 @@ jobs:
           exercises=$(curl --fail --silent --show-error --retry 5 --retry-delay 4 "$BASE_URL/exercices")
           count=$(echo "$exercises" | jq 'if type == "array" then length else 0 end')
           echo "Active exercises returned: $count"
-          test "$count" -gt 0
+          test "$count" -ge 300
+      - name: Verify completed-history and data-export endpoints are present and protected
+        env:
+          BASE_URL: https://liftely-api.onrender.com
+        run: |
+          set -euo pipefail
+          status=$(curl --silent --output /tmp/export-response.json --write-out "%{http_code}" "$BASE_URL/auth/data-export")
+          echo "Anonymous GET /auth/data-export status: $status"
+          test "$status" = "401"
+          status=$(curl --silent --output /tmp/history-response.json --write-out "%{http_code}" --request PUT --header "Content-Type: application/json" --data '{"series":[]}' "$BASE_URL/seances/1/historique")
+          echo "Anonymous PUT /seances/1/historique status: $status"
+          test "$status" = "401"
+          status=$(curl --silent --output /tmp/delete-response.json --write-out "%{http_code}" --request DELETE "$BASE_URL/seances/1")
+          echo "Anonymous DELETE /seances/1 status: $status"
+          test "$status" = "401"
       - name: Verify private API rejects anonymous access
         env:
           BASE_URL: https://liftely-api.onrender.com
