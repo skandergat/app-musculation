@@ -160,6 +160,21 @@ assert client.get(
     f"/templates/{template_id}", headers=headers_a
 ).status_code == 200
 
+export_with_template = client.get("/auth/data-export", headers=headers_a)
+assert export_with_template.status_code == 200, export_with_template.data
+exported_templates = export_with_template.get_json()["templates"]
+assert len(exported_templates) == 1
+assert exported_templates[0]["id"] == template_id
+assert exported_templates[0]["exercices"][0]["exercice_id"] == exercise_id
+
+# Active workouts must not be modified through the completed-history endpoint.
+assert client.put(
+    f"/seances/{session_id}/historique",
+    headers=headers_a,
+    json={"series": [{"id": series_id, "poids": 50, "repetitions": 10}]},
+).status_code == 404
+assert client.delete(f"/seances/{session_id}", headers=headers_a).status_code == 404
+
 # Completed workout history can be edited and deleted only by its owner.
 finished = client.post(f"/seances/{session_id}/terminer", headers=headers_a)
 assert finished.status_code == 200, finished.data
