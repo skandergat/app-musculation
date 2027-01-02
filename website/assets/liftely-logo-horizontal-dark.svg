@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-labelledby="title desc">
+<title id="title">LIFTELY</title><desc id="desc">Logo LIFTELY : un L géométrique vert associé à un haltère et au nom LIFTELY en lettres blanches inclinées.</desc>
+<g fill="#75B83C">
+<path d="M64 16h72l-15 24H82L43 106h78l-15 26H5z"/>
+<rect x="4" y="52" width="14" height="54" rx="3" transform="rotate(18 11 79)"/>
+<rect x="24" y="42" width="14" height="65" rx="3" transform="rotate(18 31 74)"/>
+<rect x="44" y="31" width="14" height="74" rx="3" transform="rotate(18 51 68)"/>
+<path d="M98 76h95v12H98z"/><rect x="185" y="60" width="10" height="44" rx="2"/><rect x="201" y="53" width="12" height="58" rx="2"/>
+</g>
+<text x="245" y="111" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="92" font-style="italic" font-weight="800" letter-spacing="-5">LIFTELY</text>
+</svg>
