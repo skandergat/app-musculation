@@ -4,7 +4,7 @@
 
 ## Résumé
 
-- **27/66 tâches cochées** (40,9 %) ; **39 tâches restent ouvertes**.
+- **28/66 tâches cochées** (42,4 %) ; **38 tâches restent ouvertes**.
 - La tâche #27 (inscription/connexion) a été rouverte : l'inscription Android a récemment retourné `fetch failed`. Un timeout d'authentification de 90 secondes et un message réseau traduit sont intégrés dans la branche candidate ; il faut encore vérifier le parcours sur appareil.
 - Le site vitrine est en ligne sur Render. Les trois captures ont été vérifiées par comparaison Base64 avec les trois fichiers sources et sont intégrées dans le HTML publié. Les tâches site #54, #55 et #56 sont cochées ; l'hébergement gratuit et l'URL Render sont choisis (#58), sans domaine personnalisé. Le storyboard promotionnel vertical de 20 secondes et les textes FR/EN sont documentés (#59) ; les clips restent à produire.
 - La PR #139 a été fusionnée dans `chore/expo-sdk-58-upgrade` au commit `7780899110c6e3779cbffed278dc1cc548b8b7e8`. Les trois workflows CI sont verts : `mobile-validate`, `validate`, `postgres-adapter`. La PR #121 vers `main` reste ouverte et non fusionnée ; les derniers commits du HEAD candidat sont documentaires, et les validations applicatives ont réussi dans la PR #139. La recette sur appareil reste nécessaire pour l'authentification Android et iOS.
