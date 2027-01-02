@@ -150,8 +150,8 @@ LIFTELY vise le suivi de musculation et calisthenics : catalogue, séances, sér
 
 **Bloquants / à corriger :**
 1. Inscription / connexion Android : erreur réseau `fetch failed` à reproduire et diagnostiquer avec logs non sensibles, URL effectivement embarquée, DNS/TLS, disponibilité API et gestion de timeout.
-2. Modification/suppression de séances terminées : le test Android indique que ces actions ne sont pas disponibles ou ne fonctionnent pas. Décider si elles sont hors MVP ou corriger les parcours API/UI.
-3. Dates historiques : décalage potentiel d'un jour lié au fuseau horaire et à l'interprétation UTC/local. Définir un contrat date/heure et tester changement de fuseau, minuit et DST.
+2. Modification/suppression de séances terminées : l'absence est confirmée dans le code actuel, pas seulement sur l'appareil. Les routes PUT/DELETE des séries exigent `seances.date_fin IS NULL`; annuler une séance supprime uniquement une séance active ; aucune route dédiée ne permet de modifier ou supprimer une séance déjà terminée et l'écran historique n'expose pas ces actions. Il s'agit donc d'une fonctionnalité non implémentée / d'une règle backend explicite, pas d'un bug de réseau. Décider si elle entre dans le MVP.
+3. Dates historiques : le backend écrit des timestamps sans fuseau via `datetime.now().isoformat()` et l'écran historique les parse avec `new Date(iso)` avant formatage local. Ce contrat timezone-naïve est ambigu et peut expliquer un décalage de jour autour de minuit. Standardiser le stockage en UTC timezone-aware (ou distinguer les dates civiles des instants) puis tester fuseaux, minuit et DST.
 4. iOS : aucune validation manuelle iPhone équivalente confirmée. Un build preview Android a été téléchargé et installé pour les essais manuels du 2 janvier ; cela ne constitue pas encore une validation iOS ni une recette complète.
 5. Langues : faire une revue complète FR/EN/AR/DE, en particulier RTL arabe, textes longs, libellés natifs et écrans auth.
 6. Accessibilité : revue contrastes, VoiceOver/TalkBack, tailles de police, labels, focus, zones tactiles et clavier.
@@ -197,7 +197,7 @@ Avant lancement : confirmer la propriété et l'accès au projet EAS déjà lié
 |---|---|---|
 | P0 | Erreur `fetch failed` inscription/connexion Android | À diagnostiquer |
 | P1 | Fuseau horaire / date historique décalée | À diagnostiquer et tester |
-| P1 | Modifier/supprimer une séance terminée | Non disponible ou anomalie ; décision produit requise |
+| P1 | Modifier/supprimer une séance terminée | Non implémenté / bloqué par les garde-fous backend ; décision produit requise |
 | P1 | Validation iOS sur appareil réel | Non attestée |
 | P1 | Validation complète FR/EN/AR/DE et RTL | Non attestée |
 | P1 | Confidentialité / données stores / identité juridique | Brouillons, validation propriétaire requise |
