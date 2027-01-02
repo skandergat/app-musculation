@@ -14,6 +14,7 @@ import { router } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function ConnexionScreen() {
   const { login, resendVerificationEmail, authNotice, clearAuthNotice } = useAuth();
@@ -82,7 +83,7 @@ export default function ConnexionScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.contenu}>
-        <Text style={[styles.logo, dark && styles.textDark]}>LIFTELY</Text>
+        <BrandLogo variant={dark ? "dark" : "light"} size="large" style={styles.brandLogo} />
 
         <Text style={[styles.titre, dark && styles.textDark]}>{t("login")}</Text>
 
@@ -205,13 +206,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
-  logo: {
-    fontSize: 32,
-    fontWeight: '800',
-    color: '#111111',
-    textAlign: 'center',
-    marginBottom: 32,
-  },
+  brandLogo: { marginBottom: 32 },
   titre: {
     fontSize: 28,
     fontWeight: '700',
