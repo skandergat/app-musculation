@@ -2139,7 +2139,7 @@ def privacy_policy():
         ).strip(),
         "retention_logs": os.getenv(
             "LIFTELY_LOG_RETENTION",
-            "Render : durée liée au plan du workspace (Hobby 7 jours, Pro 14 jours, Scale/Enterprise 30 jours ; plan du workspace à confirmer) ; journaux Supabase Free : 1 jour (susceptible de tomber à 1 heure en état dégradé) ; empreintes anti-abus applicatives : 24 heures.",
+            "Plan workspace : Hobby 7 jours, Pro 14 jours, Scale/Enterprise 30 jours ; le plan workspace LIFTELY doit être confirmé.",
         ).strip(),
     }
     privacy_approved = os.getenv("LIFTELY_PRIVACY_APPROVED", "").strip().lower() == "true"
