@@ -20,6 +20,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
 import { API_URL, apiFetch } from '@/config/api';
+import { parseApiDate } from '@/utils/date';
 
 type ProfileData = {
   photoUri: string | null;
@@ -387,7 +388,7 @@ export default function ProfilScreen() {
                   <Text style={[styles.label, text]}>{t.recent}</Text>
                   {item.historique.map((point, index) => (
                     <View key={point.date_debut + index} style={styles.historyRow}>
-                      <Text style={[styles.historyDate, muted]}>{new Date(point.date_debut).toLocaleDateString()}</Text>
+                      <Text style={[styles.historyDate, muted]}>{parseApiDate(point.date_debut).toLocaleDateString()}</Text>
                       <Text style={[styles.historyValue, text]}>{numberValue(point.poids_max)} kg × {numberValue(point.repetitions_max)}</Text>
                       <Text style={[styles.historyVolume, muted]}>{numberValue(point.volume)} kg</Text>
                     </View>
