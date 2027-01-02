@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import re
 import sqlite3
+from urllib.parse import unquote, urlsplit
 from collections.abc import Mapping
 
 import psycopg
@@ -28,6 +29,30 @@ _ID_TABLES = {
     "users", "exercices", "templates", "template_exercices",
     "seances", "series", "seance_exercices",
 }
+
+
+def validate_postgres_dsn(dsn: str) -> None:
+    """Fail clearly when a Supabase shared-pooler URI uses the wrong username.
+
+    Supabase pooler URIs require the project-qualified username
+    (for example, postgres.<project-ref>). Direct database host URIs continue
+    to accept the plain postgres username.
+    """
+    if not dsn:
+        return
+    try:
+        parsed = urlsplit(dsn)
+        host = (parsed.hostname or "").lower()
+        username = unquote(parsed.username or "")
+    except ValueError as exc:
+        raise ValueError("Invalid PostgreSQL connection URI.") from exc
+
+    if host.endswith(".pooler.supabase.com") and username == "postgres":
+        raise ValueError(
+            "Invalid Supabase pooler username: use the exact Session Pooler URI "
+            "from Supabase Dashboard > Connect. The username must be "
+            "postgres.<project-ref>, not plain postgres."
+        )
 
 
 class HybridRow(dict):
@@ -221,6 +246,7 @@ class ConnectionAdapter:
 
 def connect_database(sqlite_path, timeout=10):
     if POSTGRES_ENABLED:
+        validate_postgres_dsn(POSTGRES_DSN)
         return ConnectionAdapter(
             psycopg.connect(
                 POSTGRES_DSN, connect_timeout=timeout, row_factory=dict_row
