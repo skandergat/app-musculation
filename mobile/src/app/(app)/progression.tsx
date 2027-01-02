@@ -77,7 +77,7 @@ export default function ProgressionScreen() {
   if (loading) {
     return (
       <SafeAreaView style={[styles.center, dark && styles.containerDark]}>
-        <ActivityIndicator size="large" color="#75B83C" />
+        <ActivityIndicator size="large" color="#3D6F1F" />
       </SafeAreaView>
     );
   }
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#FFFFFF' },
   list: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 40 },
   headerTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
-  headerMark: { width: 30, height: 30, borderRadius: 10, backgroundColor: '#75B83C', alignItems: 'center', justifyContent: 'center', marginRight: 9 },
+  headerMark: { width: 30, height: 30, borderRadius: 10, backgroundColor: '#3D6F1F', alignItems: 'center', justifyContent: 'center', marginRight: 9 },
   headerMarkText: { color: '#10200C', fontWeight: '900', fontSize: 17 },
   headerEyebrow: { fontSize: 9, fontWeight: '900', letterSpacing: 1.8, color: '#778274' },
   title: { fontSize: 32, fontWeight: '900', letterSpacing: -1, color: '#101510', marginBottom: 4 },
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   overviewGrid: { flexDirection: 'row', gap: 9, marginBottom: 25 },
   overviewCard: { flex: 1, minHeight: 86, borderRadius: 17, backgroundColor: '#FFFFFF', padding: 13, justifyContent: 'center' },
   overviewCardDark: { backgroundColor: '#171D17' },
-  overviewValue: { color: '#75B83C', fontSize: 23, fontWeight: '900', letterSpacing: -0.5 },
+  overviewValue: { color: '#3D6F1F', fontSize: 23, fontWeight: '900', letterSpacing: -0.5 },
   overviewLabel: { color: '#7C8579', fontSize: 10, fontWeight: '700', marginTop: 4 },
   sectionEyebrow: { fontSize: 9, letterSpacing: 1.8, fontWeight: '900', color: '#899286', marginBottom: 12 },
   card: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 17, marginBottom: 12, borderWidth: 1, borderColor: '#EDF0E9' },
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   exercise: { fontSize: 17, fontWeight: '800', color: '#111811' },
   group: { fontSize: 12, color: '#8A9387', marginTop: 4 },
-  chevron: { fontSize: 20, color: '#75B83C', marginLeft: 10 },
+  chevron: { fontSize: 20, color: '#3D6F1F', marginLeft: 10 },
   stats: { flexDirection: 'row', marginTop: 17, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#EFF1EC' },
   stat: { flex: 1 },
   value: { fontSize: 16, fontWeight: '900', color: '#111811' },
