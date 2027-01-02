@@ -250,7 +250,7 @@ export default function ParametresScreen() {
             <TextInput
               style={[styles.inputSuppression, dark && styles.inputDark]}
               placeholder={t('password')}
-              placeholderTextColor={dark ? '#8E8E93' : '#8A8A8E'}
+              placeholderTextColor={dark ? '#B0B4BA' : '#60646C'}
               value={motDePasseSuppression}
               onChangeText={(value) => {
                 setMotDePasseSuppression(value);
@@ -334,28 +334,28 @@ export default function ParametresScreen() {
 
 const styles = StyleSheet.create({
   container:{flex:1,backgroundColor:'#FFFFFF'},
-  containerDark:{backgroundColor:'#0B0B0D'},
+  containerDark:{backgroundColor:'#000000'},
   contenu:{flexGrow:1,padding:20,paddingBottom:36},
   titre:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8,marginBottom:24},
-  section:{fontSize:13,fontWeight:'700',color:'#8A8A8E',textTransform:'uppercase',marginBottom:8,marginTop:6},
+  section:{fontSize:13,fontWeight:'700',color:'#60646C',textTransform:'uppercase',marginBottom:8,marginTop:6},
   carte:{backgroundColor:'#FFF',borderRadius:16,padding:18,flexDirection:'row',alignItems:'center',marginBottom:22},
-  avatar:{width:58,height:58,borderRadius:29,backgroundColor:'#75B83C',justifyContent:'center',alignItems:'center',marginRight:14},
+  avatar:{width:58,height:58,borderRadius:29,backgroundColor:'#3D6F1F',justifyContent:'center',alignItems:'center',marginRight:14},
   avatarTexte:{color:'#FFF',fontSize:24,fontWeight:'700'},
   profilTexte:{flex:1},
   nom:{fontSize:19,fontWeight:'700',color:'#111'},
-  email:{fontSize:14,color:'#8A8A8E',marginTop:4},
+  email:{fontSize:14,color:'#60646C',marginTop:4},
   carteLangue:{backgroundColor:'#FFF',borderRadius:16,marginBottom:24,overflow:'hidden'},
   ligne:{minHeight:64,paddingHorizontal:18,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   ligneTitre:{fontSize:16,fontWeight:'600',color:'#111'},
-  ligneSousTitre:{fontSize:13,color:'#8A8A8E',marginTop:3},
-  chevron:{fontSize:26,color:'#8A8A8E'},
+  ligneSousTitre:{fontSize:13,color:'#60646C',marginTop:3},
+  chevron:{fontSize:26,color:'#60646C'},
   choix:{borderTopWidth:1,borderTopColor:'#E5E5EA'},
   langueOption:{height:52,paddingHorizontal:18,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   langueNom:{fontSize:15,color:'#111'},
-  check:{fontSize:18,color:'#75B83C',fontWeight:'700'},
+  check:{fontSize:18,color:'#3D6F1F',fontWeight:'700'},
   liensConfidentialite:{backgroundColor:'#FFF',borderRadius:12,paddingHorizontal:16,marginTop:8,marginBottom:14},
   lienLegal:{paddingVertical:14,borderBottomWidth:1,borderBottomColor:'#E5E5EA'},
-  lienLegalTexte:{color:'#75B83C',fontSize:15,fontWeight:'600'},
+  lienLegalTexte:{color:'#3D6F1F',fontSize:15,fontWeight:'600'},
   boutonSuppression:{borderRadius:12,paddingVertical:14,alignItems:'center',borderWidth:1,borderColor:'#FF3B30',marginBottom:12},
   texteSuppression:{color:'#FF3B30',fontSize:15,fontWeight:'600'},
   boutonDeconnexion:{backgroundColor:'#FFF',borderRadius:12,paddingVertical:16,alignItems:'center',borderWidth:1,borderColor:'#FF3B30'},
@@ -368,14 +368,14 @@ const styles = StyleSheet.create({
   inputSuppression:{height:50,backgroundColor:'#FFFFFF',borderRadius:12,paddingHorizontal:14,fontSize:16,color:'#111',marginTop:6},
   inputDark:{backgroundColor:'#2C2C2E',color:'#FFF'},
   modalActions:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:18},
-  modalCancel:{color:'#75B83C',fontSize:16,fontWeight:'600',padding:10},
+  modalCancel:{color:'#3D6F1F',fontSize:16,fontWeight:'600',padding:10},
   modalDelete:{backgroundColor:'#FF3B30',borderRadius:10,paddingVertical:12,paddingHorizontal:14,minWidth:132,alignItems:'center'},
   modalDeleteText:{color:'#FFF',fontSize:14,fontWeight:'700'},
   erreur:{color:'#C62828',fontSize:14,lineHeight:20,marginTop:8},
   erreurDark:{color:'#FF8A80'},
-  cardDark:{backgroundColor:'#1C1C1E'},
+  cardDark:{backgroundColor:'#171A15'},
   textDark:{color:'#FFFFFF'},
-  mutedDark:{color:'#A1A1A6'},
+  mutedDark:{color:'#B0B4BA'},
   borderDark:{borderTopColor:'#38383A'},
   darkModeText:{flex:1},
 });
