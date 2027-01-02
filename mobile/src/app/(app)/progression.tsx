@@ -103,8 +103,27 @@ export default function ProgressionScreen() {
         contentContainerStyle={styles.list}
         ListHeaderComponent={
           <View>
+            <View style={styles.headerTop}>
+              <View style={styles.headerMark}><Text style={styles.headerMarkText}>L</Text></View>
+              <Text style={[styles.headerEyebrow, dark && styles.mutedDark]}>LIFTELY / YOUR JOURNEY</Text>
+            </View>
             <Text style={[styles.title, dark && styles.textDark]}>{t('progression')}</Text>
             <Text style={[styles.subtitle, dark && styles.mutedDark]}>{t('progressionSubtitle')}</Text>
+            <View style={styles.overviewGrid}>
+              <View style={[styles.overviewCard, dark && styles.overviewCardDark]}>
+                <Text style={styles.overviewValue}>{items.length}</Text>
+                <Text style={[styles.overviewLabel, dark && styles.mutedDark]}>{t('exercises')}</Text>
+              </View>
+              <View style={[styles.overviewCard, dark && styles.overviewCardDark]}>
+                <Text style={styles.overviewValue}>{items.reduce((sum, item) => sum + item.total_seances, 0)}</Text>
+                <Text style={[styles.overviewLabel, dark && styles.mutedDark]}>{t('workoutsLabel')}</Text>
+              </View>
+              <View style={[styles.overviewCard, dark && styles.overviewCardDark]}>
+                <Text style={styles.overviewValue}>{formatNumber(items.reduce((sum, item) => sum + item.volume_total, 0))}</Text>
+                <Text style={[styles.overviewLabel, dark && styles.mutedDark]}>{t('totalVolume')}</Text>
+              </View>
+            </View>
+            <Text style={[styles.sectionEyebrow, dark && styles.mutedDark]}>YOUR EXERCISES</Text>
           </View>
         }
         ListEmptyComponent={
@@ -177,37 +196,47 @@ export default function ProgressionScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  containerDark: { backgroundColor: '#0B0B0D' },
-  cardDark: { backgroundColor: '#1C1C1E' },
-  textDark: { color: '#FFFFFF' },
-  mutedDark: { color: '#A1A1A6' },
+  container: { flex: 1, backgroundColor: '#F7F9F5' },
+  containerDark: { backgroundColor: '#0B0D0B' },
+  cardDark: { backgroundColor: '#171D17' },
+  textDark: { color: '#F5F7F3' },
+  mutedDark: { color: '#A1AAA0' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#FFFFFF' },
-  list: { padding: 20, paddingBottom: 40 },
-  title: { fontSize: 30, fontWeight: '800', color: '#111', marginBottom: 4 },
-  subtitle: { fontSize: 15, color: '#8A8A8E', marginBottom: 20 },
-  card: { backgroundColor: '#FFF', borderRadius: 16, padding: 16, marginBottom: 12 },
+  list: { paddingHorizontal: 18, paddingTop: 14, paddingBottom: 40 },
+  headerTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
+  headerMark: { width: 30, height: 30, borderRadius: 10, backgroundColor: '#75B83C', alignItems: 'center', justifyContent: 'center', marginRight: 9 },
+  headerMarkText: { color: '#10200C', fontWeight: '900', fontSize: 17 },
+  headerEyebrow: { fontSize: 9, fontWeight: '900', letterSpacing: 1.8, color: '#778274' },
+  title: { fontSize: 32, fontWeight: '900', letterSpacing: -1, color: '#101510', marginBottom: 4 },
+  subtitle: { fontSize: 14, color: '#7C8579', marginBottom: 20 },
+  overviewGrid: { flexDirection: 'row', gap: 9, marginBottom: 25 },
+  overviewCard: { flex: 1, minHeight: 86, borderRadius: 17, backgroundColor: '#FFFFFF', padding: 13, justifyContent: 'center' },
+  overviewCardDark: { backgroundColor: '#171D17' },
+  overviewValue: { color: '#75B83C', fontSize: 23, fontWeight: '900', letterSpacing: -0.5 },
+  overviewLabel: { color: '#7C8579', fontSize: 10, fontWeight: '700', marginTop: 4 },
+  sectionEyebrow: { fontSize: 9, letterSpacing: 1.8, fontWeight: '900', color: '#899286', marginBottom: 12 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 17, marginBottom: 12, borderWidth: 1, borderColor: '#EDF0E9' },
   cardHeader: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
-  exercise: { fontSize: 18, fontWeight: '700', color: '#111' },
-  group: { fontSize: 13, color: '#8A8A8E', marginTop: 3 },
-  chevron: { fontSize: 20, color: '#8A8A8E', marginLeft: 10 },
-  stats: { flexDirection: 'row', marginTop: 16 },
+  exercise: { fontSize: 17, fontWeight: '800', color: '#111811' },
+  group: { fontSize: 12, color: '#8A9387', marginTop: 4 },
+  chevron: { fontSize: 20, color: '#75B83C', marginLeft: 10 },
+  stats: { flexDirection: 'row', marginTop: 17, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#EFF1EC' },
   stat: { flex: 1 },
-  value: { fontSize: 16, fontWeight: '800', color: '#111' },
-  label: { fontSize: 11, color: '#8A8A8E', marginTop: 3 },
-  volume: { fontSize: 12, color: '#8A8A8E', marginTop: 12 },
-  history: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#E5E5EA' },
-  historyTitle: { fontSize: 14, fontWeight: '700', color: '#111', marginBottom: 8 },
-  historyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7 },
-  historyDate: { width: 82, fontSize: 11, color: '#8A8A8E' },
-  historyValue: { flex: 1, fontSize: 12, fontWeight: '700', color: '#111' },
-  historyVolume: { width: 65, textAlign: 'right', fontSize: 11, color: '#8A8A8E' },
-  empty: { alignItems: 'center', padding: 40 },
-  emptyTitle: { fontSize: 18, fontWeight: '700', color: '#111', textAlign: 'center' },
-  emptyText: { fontSize: 14, color: '#8A8A8E', textAlign: 'center', marginTop: 8 },
+  value: { fontSize: 16, fontWeight: '900', color: '#111811' },
+  label: { fontSize: 10, color: '#899286', marginTop: 4, fontWeight: '600' },
+  volume: { fontSize: 11, color: '#7D8879', marginTop: 12, fontWeight: '600' },
+  history: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#E5E9E1' },
+  historyTitle: { fontSize: 13, fontWeight: '800', color: '#111811', marginBottom: 8 },
+  historyRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8 },
+  historyDate: { width: 82, fontSize: 10, color: '#899286' },
+  historyValue: { flex: 1, fontSize: 11, fontWeight: '800', color: '#111811' },
+  historyVolume: { width: 65, textAlign: 'right', fontSize: 10, color: '#899286' },
+  empty: { alignItems: 'center', padding: 40, backgroundColor: '#FFFFFF', borderRadius: 20 },
+  emptyTitle: { fontSize: 18, fontWeight: '800', color: '#111811', textAlign: 'center' },
+  emptyText: { fontSize: 13, color: '#8A9387', textAlign: 'center', marginTop: 8, lineHeight: 19 },
   errorTitle: { fontSize: 18, fontWeight: '700', marginBottom: 8 },
   errorText: { color: '#FF3B30', textAlign: 'center', marginBottom: 18 },
-  retry: { backgroundColor: '#111', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 12 },
+  retry: { backgroundColor: '#172317', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 12 },
   retryText: { color: '#FFF', fontWeight: '700' },
 });

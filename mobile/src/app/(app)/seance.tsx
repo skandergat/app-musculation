@@ -1208,6 +1208,22 @@ export default function SeanceScreen() {
           {t('todaysWorkout')}
         </Text>
 
+        <View style={[styles.sessionOverview, dark && styles.sessionOverviewDark]}>
+          <View style={styles.sessionOverviewTop}>
+            <View>
+              <Text style={styles.sessionEyebrow}>LIFTELY / SESSION</Text>
+              <Text style={[styles.sessionOverviewTitle, dark && styles.textDark]}>{exercices.length} {t('exercises')}</Text>
+            </View>
+            <View style={styles.sessionLiveBadge}><View style={styles.sessionLiveDot}/><Text style={styles.sessionLiveText}>LIVE</Text></View>
+          </View>
+          <View style={styles.sessionProgressTrack}>
+            <View style={[styles.sessionProgressFill, { width: (exercices.reduce((total, exercice) => total + exercice.series.filter((serie) => serie.terminee).length, 0) / Math.max(1, exercices.reduce((total, exercice) => total + exercice.series.length, 0))) * 100 + '%' }]} />
+          </View>
+          <Text style={[styles.sessionProgressLabel, dark && styles.mutedDark]}>
+            {exercices.reduce((total, exercice) => total + exercice.series.filter((serie) => serie.terminee).length, 0)} / {exercices.reduce((total, exercice) => total + exercice.series.length, 0)} {t('set')}
+          </Text>
+        </View>
+
         {exercices.map((exercice) => (
           <View
             key={exercice.id}
@@ -1586,9 +1602,21 @@ const styles = StyleSheet.create({
   mutedDark: { color: '#A1A1A6' },
 
   contenu: {
-    padding: 20,
+    paddingHorizontal: 18,
+    paddingTop: 16,
     paddingBottom: 50,
   },
+  sessionOverview: { backgroundColor: '#142015', borderRadius: 22, padding: 18, marginBottom: 22 },
+  sessionOverviewDark: { backgroundColor: '#18251A' },
+  sessionOverviewTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
+  sessionEyebrow: { color: '#B8D7A7', fontSize: 9, fontWeight: '900', letterSpacing: 1.8, marginBottom: 6 },
+  sessionOverviewTitle: { color: '#FFFFFF', fontSize: 23, fontWeight: '900' },
+  sessionLiveBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF1C', paddingHorizontal: 10, paddingVertical: 7, borderRadius: 20, gap: 6 },
+  sessionLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#C2F870' },
+  sessionLiveText: { color: '#E8F4E2', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  sessionProgressTrack: { height: 6, backgroundColor: '#FFFFFF2B', borderRadius: 6, overflow: 'hidden' },
+  sessionProgressFill: { height: 6, backgroundColor: '#C2F870', borderRadius: 6 },
+  sessionProgressLabel: { color: '#C6D4C0', fontSize: 11, fontWeight: '700', marginTop: 8 },
 
   chargement: {
     flex: 1,
