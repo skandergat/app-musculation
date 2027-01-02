@@ -40,6 +40,8 @@ jobs:
 
       - name: Health endpoint tests
         run: python -m unittest backend.test_health
+      - name: Supabase pooler DSN validation tests
+        run: python -m unittest backend.test_db_compat
       - name: Privacy policy retention and approval tests
         run: python -m unittest backend.test_privacy_policy
       - name: Password hash compatibility tests
