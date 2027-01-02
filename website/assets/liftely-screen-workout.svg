@@ -26,13 +26,13 @@
   <text x="220" y="600" font-size="31" font-weight="800">Exercices</text>
   <rect x="220" y="645" width="640" height="310" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
   <text x="260" y="710" font-size="29" font-weight="800">Développé couché</text>
-  <text x="260" y="755" font-size="21" fill="#9AA69C">4 séries · Pectoraux</text>
+  <text x="260" y="755" font-size="21" fill="#B4BDB5">4 séries · Pectoraux</text>
   <rect x="260" y="795" width="560" height="64" rx="15" fill="#202B22"/>
   <text x="292" y="837" font-size="21" fill="#AAB5AC">Série</text><text x="450" y="837" font-size="21" fill="#AAB5AC">Charge</text><text x="690" y="837" font-size="21" fill="#AAB5AC">Rép.</text>
   <text x="292" y="918" font-size="25" font-weight="700">01</text><text x="450" y="918" font-size="25">60 kg</text><text x="690" y="918" font-size="25">8</text>
   <rect x="220" y="990" width="640" height="285" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
   <text x="260" y="1055" font-size="29" font-weight="800">Rowing barre</text>
-  <text x="260" y="1100" font-size="21" fill="#9AA69C">3 séries · Dos</text>
+  <text x="260" y="1100" font-size="21" fill="#B4BDB5">3 séries · Dos</text>
   <rect x="260" y="1140" width="560" height="64" rx="15" fill="#202B22"/>
   <text x="292" y="1182" font-size="21" fill="#AAB5AC">Série</text><text x="450" y="1182" font-size="21" fill="#AAB5AC">Charge</text><text x="690" y="1182" font-size="21" fill="#AAB5AC">Rép.</text>
   <text x="292" y="1250" font-size="25" font-weight="700">01</text><text x="450" y="1250" font-size="25">40 kg</text><text x="690" y="1250" font-size="25">10</text>
@@ -40,7 +40,7 @@
   <text x="540" y="1367" text-anchor="middle" font-size="25" font-weight="700" fill="#C2F870">+ Ajouter un exercice</text>
   <rect x="220" y="1450" width="640" height="104" rx="24" fill="url(#green)"/>
   <text x="540" y="1517" text-anchor="middle" font-size="29" font-weight="800" fill="#10160D">Terminer la séance</text>
-  <text x="540" y="1635" text-anchor="middle" font-size="22" fill="#89968D">Chaque série compte.</text>
+  <text x="540" y="1635" text-anchor="middle" font-size="22" fill="#AAB5AC">Chaque série compte.</text>
 </g>
 <rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
 </svg>
