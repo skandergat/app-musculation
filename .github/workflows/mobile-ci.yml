@@ -50,64 +50,64 @@ jobs:
         if: steps.changes.outputs.mobile_changed != 'true'
         run: echo "No mobile/** files changed; required mobile-validate check succeeds without reinstalling dependencies."
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Setup Node.js
+        if: steps.changes.outputs.mobile_changed == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: mobile/package-lock.json
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Install locked dependencies
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm ci
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Audit mobile dependencies
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm audit --audit-level=moderate
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Check translation parity
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:translations
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Check preview API isolation
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:preview-isolation
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: API URL configuration runtime tests
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run test:api-config
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: API timestamp timezone tests
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run test:dates
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Store listing metadata character limits
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:store-metadata
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Verify Android permission minimization
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:android-permissions
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Verify brand icon assets
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:brand-assets
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Lint
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run lint
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: TypeScript
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npx tsc --noEmit
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Expo Doctor
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npx expo-doctor
 
-        if: steps.changes.outputs.mobile_changed == 'true'
       - name: Web production export
+        if: steps.changes.outputs.mobile_changed == 'true'
         env:
           EXPO_PUBLIC_API_URL: https://api.example.invalid
         run: npx expo export --platform web
