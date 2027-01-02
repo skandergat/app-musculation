@@ -210,25 +210,90 @@ login = client.post(
 assert login.status_code == 200, login.data
 headers = {"Authorization": "Bearer " + login.get_json()["token"]}
 
-# Put real user data in each collection before in-app deletion.
-session = client.post("/seances", headers=headers)
-assert session.status_code == 201, session.data
-session_id = session.get_json()["seance_id"]
+# Verify completed workout editing and deletion against the active database adapter.
+completed_session = client.post("/seances", headers=headers)
+assert completed_session.status_code == 201, completed_session.data
+completed_session_id = completed_session.get_json()["seance_id"]
 conn = backend.get_db()
 exercise_id = conn.execute(
     "SELECT id FROM exercices WHERE actif = 1 ORDER BY id LIMIT 1"
 ).fetchone()["id"]
 conn.close()
 assert client.post(
-    f"/seances/{session_id}/exercices",
+    f"/seances/{completed_session_id}/exercices",
+    headers=headers,
+    json={"exercice_id": exercise_id},
+).status_code == 201
+created_set = client.post(
+    f"/seances/{completed_session_id}/series",
+    headers=headers,
+    json={"exercice_id": exercise_id, "poids": 20, "repetitions": 10},
+)
+assert created_set.status_code == 201, created_set.data
+completed_set_id = created_set.get_json()["series_id"]
+
+finished = client.post(
+    f"/seances/{completed_session_id}/terminer",
+    headers=headers,
+)
+assert finished.status_code == 200, finished.data
+completed_history = client.get("/historique", headers=headers)
+assert completed_history.status_code == 200, completed_history.data
+completed_row = next(
+    item for item in completed_history.get_json()
+    if item["id"] == completed_session_id
+)
+assert completed_row["series"][0]["poids"] == 20
+assert completed_row["series"][0]["repetitions"] == 10
+
+edited = client.put(
+    f"/seances/{completed_session_id}/historique",
+    headers=headers,
+    json={"series": [{
+        "id": completed_set_id,
+        "poids": 27.5,
+        "repetitions": 12,
+    }]},
+)
+assert edited.status_code == 200, edited.data
+assert edited.get_json()["updated_sets"] == 1
+updated_history = client.get("/historique", headers=headers)
+updated_row = next(
+    item for item in updated_history.get_json()
+    if item["id"] == completed_session_id
+)
+assert updated_row["series"][0]["poids"] == 27.5
+assert updated_row["series"][0]["repetitions"] == 12
+
+deleted_completed = client.delete(
+    f"/seances/{completed_session_id}", headers=headers
+)
+assert deleted_completed.status_code == 200, deleted_completed.data
+assert deleted_completed.get_json()["deleted"] is True
+assert client.get("/historique", headers=headers).get_json() == []
+conn = backend.get_db()
+for table in ("seances", "seance_exercices", "series"):
+    assert conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0, table
+conn.close()
+
+# Keep a second active workout and a template to verify account-deletion cascades.
+active_session = client.post("/seances", headers=headers)
+assert active_session.status_code == 201, active_session.data
+active_session_id = active_session.get_json()["seance_id"]
+assert client.post(
+    f"/seances/{active_session_id}/exercices",
     headers=headers,
     json={"exercice_id": exercise_id},
 ).status_code == 201
 assert client.post(
-    f"/seances/{session_id}/series",
+    f"/seances/{active_session_id}/series",
     headers=headers,
     json={"exercice_id": exercise_id, "poids": 20, "repetitions": 10},
 ).status_code == 201
+assert client.delete(
+    f"/seances/{active_session_id}", headers=headers
+).status_code == 404
+
 template = client.post(
     "/templates", headers=headers, json={"nom": "À supprimer"}
 )
