@@ -37,7 +37,7 @@ class PrivacyPolicyTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         page = response.get_data(as_text=True)
         self.assertIn('content="noindex,nofollow"', page)
-        self.assertIn("Render : durée liée au plan du workspace", page)
+        self.assertIn("Plan workspace : Hobby 7 jours", page)
         self.assertIn("Supabase Free : 1 jour", page)
         self.assertIn("Archives PostgreSQL chiffrées GitHub Actions : 7 jours", page)
         self.assertIn("validation finale du responsable", page)
