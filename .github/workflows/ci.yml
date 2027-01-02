@@ -39,6 +39,8 @@ jobs:
 
       - name: Health endpoint tests
         run: python -m unittest backend.test_health
+      - name: Privacy policy retention and approval tests
+        run: python -m unittest backend.test_privacy_policy
       - name: Password hash compatibility tests
         run: python -m unittest backend.test_password_hashing
       - name: Session cleanup performance tests
