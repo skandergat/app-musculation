@@ -18,7 +18,8 @@ Ce registre décrit les prestataires effectivement identifiés dans le code, la 
 ## 2. Transferts hors EEE et garanties
 
 ### Render — États-Unis
-- Le service API de production tourne dans la région Oregon.
+- Le service API de production tourne dans la région Oregon et son compute est Free.
+- La rétention des journaux dépend du plan du workspace Render, distinct du compute Free du service : Hobby 7 jours, Pro 14 jours, Scale/Enterprise 30 jours. L'accès disponible n'expose pas le plan workspace ; il doit être confirmé dans le Dashboard avant de publier une durée unique.
 - Les journaux Render sont conservés dans la région du service qui les a générés.
 - Le DPA Render prévoit l'utilisation du Data Privacy Framework lorsque celui-ci s'applique et, à défaut, des clauses contractuelles types de l'UE.
 - Render publie une liste de sous-traitants et un mécanisme de notification des changements sur son Trust Center.
@@ -52,7 +53,7 @@ Ce registre décrit les prestataires effectivement identifiés dans le code, la 
 | Jetons de réinitialisation | 1 heure | PASSWORD_RESET_TTL_HOURS = 1 |
 | Jetons de suppression | 24 heures | ACCOUNT_DELETION_TTL_HOURS = 24 |
 | Empreintes anti-abus e-mail/IP | 24 heures | Requêtes de purge window_start <= now - 1 day |
-| Logs de service Render Hobby | 7 jours, stockage dans la région du service | Documentation Render Logging ; workspace/service contrôlé |
+| Logs de service Render | Dépend du plan du workspace : Hobby 7 jours, Pro 14 jours, Scale/Enterprise 30 jours. Le service liftely-api est sur le compute Free, mais cela ne révèle pas le plan du workspace ; celui-ci n'a pas pu être lu via l'accès disponible. Stockage dans la région du service. | Documentation Render Logging ; plan du workspace à confirmer dans le Dashboard |
 | Logs projet Supabase Free | 1 jour en fonctionnement standard ; peut tomber à 1 heure en état dégradé après dépassement du quota de requêtes logs | Documentation Supabase Logs in Studio / Manage Logs usage |
 | Sauvegardes gérées Supabase | Non disponibles sur le plan Free contrôlé | Documentation Supabase Database Backups |
 | Artefacts de sauvegarde GitHub Actions | 7 jours après création | retention-days: 7 dans le workflow et artefact de production réellement observé |
@@ -108,4 +109,4 @@ La suppression efface les données de la base active. Une copie antérieure pré
 - [ ] Faire valider les bases légales, la qualification éventuelle des données de fitness comme données de santé au sens de l'article 9 du RGPD, et les mentions publiques par le responsable ou un conseil compétent.
 - [ ] Après ces contrôles seulement, définir LIFTELY_PRIVACY_APPROVED=true dans Render et déployer la version validée.
 
-**Conclusion :** les durées des logs et des archives automatisées sont maintenant documentées à partir des offres et exécutions réelles. Les DPA et garanties de transfert sont identifiés et reliés à leurs sources officielles. L'acceptation contractuelle des comptes et la validation juridique du responsable restent des preuves que seul le titulaire des comptes peut fournir.
+**Conclusion :** les durées Supabase Free, des empreintes anti-abus et des archives automatisées sont documentées à partir des offres et exécutions réelles. La durée Render est cadrée par plan mais le plan du workspace doit encore être confirmé (ne pas confondre avec le compute Free du service). Les DPA et garanties de transfert sont identifiés et reliés à leurs sources officielles. L'acceptation contractuelle des comptes et la validation juridique du responsable restent des preuves que seul le titulaire des comptes peut fournir.
