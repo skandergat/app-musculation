@@ -93,8 +93,6 @@ if "closeMenu" not in source or "event.key === 'Escape'" not in source:
     fail("The mobile navigation close handlers are missing")
 if "/* Mobile navigation */" not in source:
     fail("The mobile navigation responsive styles are missing")
-if False:
-    fail("The screenshot lightbox interaction is missing")
 if any(name in source for name in ("liftely-screen-login.webp", "liftely-screen-dashboard.webp", "liftely-screen-workout.webp")):
     fail("The gallery still references legacy WebP screenshots")
 if any(source_path != image_path for source_path, image_path in parser.gallery_pairs):
