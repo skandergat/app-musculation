@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useI18n } from '@/context/I18nContext';
 import { useAppColorScheme } from '@/context/ColorSchemeContext';
+import BrandLogo from '@/components/BrandLogo';
 import { useAuth } from '@/context/AuthContext';
 import { router } from 'expo-router';
 import { API_URL, apiFetch } from '@/config/api';
@@ -235,7 +236,7 @@ export default function HomeScreen() {
         <View style={styles.dashboardHeader}>
           <View>
             <Text style={[styles.brandKicker, dark && styles.mutedDark]}>TRAIN WITH INTENTION</Text>
-            <Text style={[styles.titreHome, dark && styles.textDark]}>LIFTELY<Text style={styles.brandDot}>.</Text></Text>
+            <BrandLogo variant={dark ? "dark" : "light"} size="medium" style={styles.homeBrandLogo} />
           </View>
           <Pressable
             accessibilityRole="button"
@@ -337,7 +338,7 @@ const styles = StyleSheet.create({
   dashboardContent:{paddingHorizontal:20,paddingTop:14,paddingBottom:34},
   dashboardHeader:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20},
   brandKicker:{fontSize:10,fontWeight:'800',letterSpacing:2.2,color:'#7A8A78'},
-  brandDot:{color:'#75B83C'},
+
   headerAction:{width:44,height:44,borderRadius:22,backgroundColor:'#F2F5EF',alignItems:'center',justifyContent:'center'},
   headerActionDark:{backgroundColor:'#1C251D'},
   headerActionText:{fontSize:22,color:'#263326'},
@@ -370,7 +371,7 @@ const styles = StyleSheet.create({
   quickLinkTitle:{fontSize:13,fontWeight:'800',color:'#172017'},
   quickLinkArrow:{position:'absolute',right:14,top:14,fontSize:16,color:'#73806F'},
   dashboardFooter:{textAlign:'center',fontSize:9,fontWeight:'700',letterSpacing:2,color:'#929B90',marginTop:30},
-  titreHome:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8},
+  homeBrandLogo:{alignSelf:'flex-start',marginTop:4},
   sousTitreHome:{fontSize:16,color:'#8A8A8E',marginTop:4,marginBottom:24},
   carte:{minHeight:170,backgroundColor:'#111',borderRadius:22,padding:22,flexDirection:'row',alignItems:'flex-end',marginBottom:14},
   carteCalisthenics:{backgroundColor:'#1A1A1C'},
