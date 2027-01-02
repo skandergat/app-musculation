@@ -1,0 +1,83 @@
+name: EAS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "EAS build profile"
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+        required: true
+      platform:
+        description: "Target platform"
+        type: choice
+        options:
+          - android
+          - ios
+          - all
+        default: android
+        required: true
+      confirm_production:
+        description: "Confirm a production build (does not submit to stores)"
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liftely-eas-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: EAS ${{ inputs.profile }} / ${{ inputs.platform }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Require Expo token
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Missing repository secret EXPO_TOKEN. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Guard production profile
+        if: inputs.profile == 'production' && inputs.confirm_production != true
+        run: |
+          echo "::error::To run a production build, set confirm_production=true. This workflow builds only; it never submits to App Store or Google Play."
+          exit 1
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: Validate Expo project
+        working-directory: mobile
+        run: |
+          npx expo install --check
+          npx expo-doctor
+          npm run check:android-permissions
+          npm run check:brand-assets
+      - name: Verify Expo account
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest whoami
+      - name: Build with EAS
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest build --profile "${{ inputs.profile }}" --platform "${{ inputs.platform }}" --non-interactive --wait

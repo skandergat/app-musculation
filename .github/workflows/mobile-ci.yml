@@ -2,8 +2,6 @@ name: LIFTELY mobile validation
 
 on:
   pull_request:
-    paths:
-      - "mobile/**"
   push:
     branches:
       - main
@@ -28,8 +26,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect mobile changes
+        id: changes
+        shell: bash
+        working-directory: ..
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            if git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -q '^mobile/'; then
+              changed=true
+            else
+              changed=false
+            fi
+          else
+            changed=true
+          fi
+          echo "mobile_changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "Mobile files changed: $changed"
+
+      - name: Skip full mobile validation for non-mobile PRs
+        if: steps.changes.outputs.mobile_changed != 'true'
+        run: echo "No mobile/** files changed; required mobile-validate check succeeds without reinstalling dependencies."
 
       - name: Setup Node.js
+        if: steps.changes.outputs.mobile_changed == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -37,42 +59,55 @@ jobs:
           cache-dependency-path: mobile/package-lock.json
 
       - name: Install locked dependencies
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm ci
 
       - name: Audit mobile dependencies
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm audit --audit-level=moderate
 
       - name: Check translation parity
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:translations
 
       - name: Check preview API isolation
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:preview-isolation
 
       - name: API URL configuration runtime tests
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run test:api-config
 
       - name: API timestamp timezone tests
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run test:dates
 
       - name: Store listing metadata character limits
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:store-metadata
 
       - name: Verify Android permission minimization
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:android-permissions
 
       - name: Verify brand icon assets
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run check:brand-assets
 
       - name: Lint
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npm run lint
 
       - name: TypeScript
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npx tsc --noEmit
 
       - name: Expo Doctor
+        if: steps.changes.outputs.mobile_changed == 'true'
         run: npx expo-doctor
 
       - name: Web production export
+        if: steps.changes.outputs.mobile_changed == 'true'
         env:
           EXPO_PUBLIC_API_URL: https://api.example.invalid
         run: npx expo export --platform web
