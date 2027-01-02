@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" role="img" aria-labelledby="title desc">
+<title id="title">Entraînement LIFTELY</title><desc id="desc">Maquette d'une séance LIFTELY avec exercices, séries, charges et répétitions.</desc><defs>
+  <linearGradient id="screenBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142019"/><stop offset=".52" stop-color="#0D120F"/><stop offset="1" stop-color="#080B09"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D1FF8A"/><stop offset="1" stop-color="#75B83C"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B251E"/><stop offset="1" stop-color="#121814"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="1080" height="1920" fill="#070A08"/>
+<circle cx="850" cy="260" r="330" fill="#75B83C" opacity=".10" filter="url(#shadow)"/>
+<rect x="132" y="38" width="816" height="1844" rx="118" fill="#030504" stroke="#39443B" stroke-width="8"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="url(#screenBg)"/>
+<rect x="160" y="66" width="760" height="1788" rx="92" fill="none" stroke="#202B23" stroke-width="3"/>
+<g font-family="Inter,Arial,sans-serif" fill="#F2F5F1">
+  <text x="220" y="142" font-size="29" font-weight="700">9:41</text>
+  <g transform="translate(770 112)" fill="#F2F5F1"><rect x="0" y="18" width="9" height="15" rx="3"/><rect x="16" y="11" width="9" height="22" rx="3"/><rect x="32" y="5" width="9" height="28" rx="3"/><path d="M66 12q22-22 44 0l-22 27z"/><rect x="124" y="8" width="44" height="25" rx="6" fill="none" stroke="#F2F5F1" stroke-width="3"/><rect x="168" y="15" width="5" height="11" rx="2"/><rect x="130" y="14" width="30" height="13" rx="3"/></g>
+</g>
+
+<g font-family="Inter,Arial,sans-serif">
+  <circle cx="260" cy="240" r="42" fill="#1B271E" stroke="#41513F" stroke-width="2"/>
+  <path d="M276 220l-20 20 20 20" fill="none" stroke="#F2F5F1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="330" y="230" font-size="25" fill="#AAB5AC">SÉANCE EN COURS</text>
+  <text x="330" y="282" font-size="38" font-weight="800">Upper body</text>
+  <rect x="220" y="360" width="640" height="145" rx="28" fill="#1A251D" stroke="#35463A" stroke-width="2"/>
+  <text x="260" y="420" font-size="22" fill="#C2F870" font-weight="700">TA SÉANCE</text>
+  <text x="260" y="470" font-size="27" font-weight="700">3 exercices · 10 séries prévues</text>
+  <text x="220" y="600" font-size="31" font-weight="800">Exercices</text>
+  <rect x="220" y="645" width="640" height="310" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
+  <text x="260" y="710" font-size="29" font-weight="800">Développé couché</text>
+  <text x="260" y="755" font-size="21" fill="#9AA69C">4 séries · Pectoraux</text>
+  <rect x="260" y="795" width="560" height="64" rx="15" fill="#202B22"/>
+  <text x="292" y="837" font-size="21" fill="#AAB5AC">Série</text><text x="450" y="837" font-size="21" fill="#AAB5AC">Charge</text><text x="690" y="837" font-size="21" fill="#AAB5AC">Rép.</text>
+  <text x="292" y="918" font-size="25" font-weight="700">01</text><text x="450" y="918" font-size="25">60 kg</text><text x="690" y="918" font-size="25">8</text>
+  <rect x="220" y="990" width="640" height="285" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
+  <text x="260" y="1055" font-size="29" font-weight="800">Rowing barre</text>
+  <text x="260" y="1100" font-size="21" fill="#9AA69C">3 séries · Dos</text>
+  <rect x="260" y="1140" width="560" height="64" rx="15" fill="#202B22"/>
+  <text x="292" y="1182" font-size="21" fill="#AAB5AC">Série</text><text x="450" y="1182" font-size="21" fill="#AAB5AC">Charge</text><text x="690" y="1182" font-size="21" fill="#AAB5AC">Rép.</text>
+  <text x="292" y="1250" font-size="25" font-weight="700">01</text><text x="450" y="1250" font-size="25">40 kg</text><text x="690" y="1250" font-size="25">10</text>
+  <rect x="220" y="1315" width="640" height="82" rx="20" fill="#17221A" stroke="#41513F" stroke-width="2"/>
+  <text x="540" y="1367" text-anchor="middle" font-size="25" font-weight="700" fill="#C2F870">+ Ajouter un exercice</text>
+  <rect x="220" y="1450" width="640" height="104" rx="24" fill="url(#green)"/>
+  <text x="540" y="1517" text-anchor="middle" font-size="29" font-weight="800" fill="#10160D">Terminer la séance</text>
+  <text x="540" y="1635" text-anchor="middle" font-size="22" fill="#89968D">Chaque série compte.</text>
+</g>
+<rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
+</svg>

@@ -1,0 +1,30 @@
+name: Website quality
+
+on:
+  push:
+    paths:
+      - "website/**"
+      - "scripts/validate_website.py"
+      - ".github/workflows/website-quality.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - "scripts/validate_website.py"
+      - ".github/workflows/website-quality.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate static site assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Validate HTML and screenshot assets
+        run: python scripts/validate_website.py
