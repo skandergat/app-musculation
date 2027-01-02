@@ -121,7 +121,7 @@ Aucun DSN, mot de passe, token, secret EAS, clé Brevo ou clé Supabase n'est in
 - Le fichier publié est `website/index.html`.
 - La section galerie utilise l'ancre `#screens`.
 - Trois figures sont présentes : connexion/accueil, tableau de bord, entraînement/activité.
-- Les images sont encodées directement dans les attributs `src` au format `data:image/jpeg;base64,...`. Cela évite les erreurs de chemin d'assets et rend le HTML autonome, mais augmente sa taille et rend la maintenance des images moins pratique.
+- Les images sont encodées directement dans les attributs `src` au format `data:image/jpeg;base64,...`. Une comparaison Base64 normalisée a confirmé que les trois images embarquées correspondent octet pour octet aux trois fichiers sources `liftely-reference-login.jpg`, `liftely-reference-dashboard.jpg` et `liftely-reference-workout.jpg` présents dans `website/assets/` sur la branche de développement. Cela évite les erreurs de chemin d'assets sur le site et rend le HTML autonome, mais augmente sa taille et rend la maintenance des images moins pratique.
 - Chaque image a un attribut `alt`, un chargement `lazy`, une légende et un texte expliquant qu'il s'agit de références de design, pas nécessairement de captures de fonctionnalités déjà disponibles.
 - La page intègre aussi la roadmap interactive, la section stores « bientôt disponible » et le contact provisoire.
 - Render confirme le déploiement `dep-dcsf980jo6nc73cb3br0` en état `live`, commit `2df07f12094077cdb49629ceb11550bace6d725d`.
