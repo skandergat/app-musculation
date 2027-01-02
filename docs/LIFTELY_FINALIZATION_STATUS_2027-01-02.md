@@ -194,7 +194,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - [ ] **#60** Générer les clips promotionnels
 - [ ] **#61** Assurer la cohérence visuelle entre les clips
 - [ ] **#62** Intégrer l'application réelle et le branding dans la vidéo
-- [ ] **#63** Assemble automatiquement les clips et le son avec des outils gratuits
+- [ ] **#63** Assembler automatiquement les clips et le son avec des outils gratuits
 - [ ] **#64** Finaliser la vidéo pour les réseaux sociaux
 - [x] **#65** Effectuer un dernier audit global
 - [ ] **#66** Préparer le lancement officiel de LIFTELY
