@@ -12,6 +12,10 @@
 - Une fonction d'export JSON authentifiée `GET /auth/data-export` est ajoutée dans la branche PR #135. Elle exporte le compte, les séances, exercices, séries et templates sans inclure hash de mot de passe ni jetons. L'écran Paramètres propose « Exporter mes données » via la feuille de partage native. Les préférences et mesures locales de profil ne sont pas envoyées au serveur et ne figurent pas dans l'export.
 - Suppression du compte dans l'application et demande Web sont déjà implémentées ; le parcours de suppression des données actives est couvert par les tests backend existants.
 
+### Supabase staging — contrôle complémentaire
+
+Le projet `liftely-staging` est `ACTIVE_HEALTHY`, avec deux migrations et 11 tables protégées par RLS, mais toutes les tables sont actuellement vides (0 exercice, 0 compte). Le service Render staging pointe encore vers une branche et un commit de novembre 2026. Ne pas utiliser cet environnement comme recette fonctionnelle complète tant que le catalogue d'exercices et la configuration e-mail n'ont pas été validés. Aucun compte de test ni donnée personnelle n'a été créé pendant cet audit.
+
 ## Données traitées
 
 | Donnée | Finalité | Stockage / traitement |
