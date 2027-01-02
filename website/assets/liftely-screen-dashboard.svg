@@ -16,7 +16,7 @@
 </g>
 
 <g font-family="Inter,Arial,sans-serif">
-  <text x="220" y="250" font-size="42" font-weight="800" letter-spacing="-2">LIFT<tspan fill="#C2F870">E</tspan>LY<tspan fill="#C2F870">.</tspan></text>
+  <g transform="translate(220 207) scale(.28)" fill="#C2F870"><path d="M64 16h72l-15 24H82L43 106h78l-15 26H5z"/><rect x="4" y="52" width="14" height="54" rx="3" transform="rotate(18 11 79)"/><rect x="24" y="42" width="14" height="65" rx="3" transform="rotate(18 31 74)"/><rect x="44" y="31" width="14" height="74" rx="3" transform="rotate(18 51 68)"/><path d="M98 76h95v12H98z"/><rect x="185" y="60" width="10" height="44" rx="2"/><rect x="201" y="53" width="12" height="58" rx="2"/></g><text x="295" y="250" font-size="42" font-style="italic" font-weight="800" letter-spacing="-2">LIFTELY</text>
   <circle cx="824" cy="226" r="42" fill="#1B271E" stroke="#41513F" stroke-width="2"/>
   <circle cx="824" cy="214" r="13" fill="#C2F870"/><path d="M798 251q26-32 52 0" fill="#C2F870"/>
   <text x="220" y="380" font-size="28" fill="#AAB5AC">Bonjour,</text>
@@ -30,17 +30,17 @@
   <text x="220" y="980" font-size="31" font-weight="800">Ton activité</text>
   <rect x="220" y="1020" width="305" height="190" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
   <rect x="555" y="1020" width="305" height="190" rx="26" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
-  <text x="258" y="1080" font-size="22" fill="#9AA69C">Séances</text>
+  <text x="258" y="1080" font-size="22" fill="#B4BDB5">Séances</text>
   <text x="258" y="1160" font-size="60" font-weight="800">03</text>
-  <text x="592" y="1080" font-size="22" fill="#9AA69C">Exercices</text>
+  <text x="592" y="1080" font-size="22" fill="#B4BDB5">Exercices</text>
   <text x="592" y="1160" font-size="60" font-weight="800">12</text>
   <text x="220" y="1320" font-size="31" font-weight="800">Dernières séances</text>
   <rect x="220" y="1360" width="640" height="128" rx="24" fill="#141D17" stroke="#2E3A31" stroke-width="2"/>
   <circle cx="286" cy="1424" r="35" fill="#243728"/><path d="M270 1424h32m-16-16v32" stroke="#C2F870" stroke-width="5" stroke-linecap="round"/>
   <text x="346" y="1412" font-size="27" font-weight="700">Dos &amp; biceps</text>
-  <text x="346" y="1455" font-size="21" fill="#9AA69C">Historique · Voir les détails</text>
+  <text x="346" y="1455" font-size="21" fill="#B4BDB5">Historique · Voir les détails</text>
   <path d="M810 1415l16 12-16 12" fill="none" stroke="#C2F870" stroke-width="4" stroke-linecap="round"/>
-  <text x="220" y="1580" font-size="22" fill="#89968D">Structure · Suivi · Progression</text>
+  <text x="220" y="1580" font-size="22" fill="#AAB5AC">Structure · Suivi · Progression</text>
 </g>
 <rect x="438" y="1815" width="204" height="10" rx="5" fill="#F2F5F1" opacity=".8"/>
 </svg>
