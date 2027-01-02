@@ -71,7 +71,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 - RLS activé sur les 11 tables ; zéro privilège de table accordé à `anon`, `authenticated` et `service_role` dans `information_schema.role_table_grants`. Aucune policy ou grant n'a été modifié.
 - Le backend utilise la connexion PostgreSQL serveur ; ne pas exposer les tables directement via la Data API sans concevoir et tester le modèle de policies.
 
-## Correctifs dans la PR #136
+## Correctifs intégrés par la PR #139
 
 ### Inscription / connexion Android
 
@@ -207,7 +207,7 @@ Branche cible : `chore/expo-sdk-58-upgrade`. Branche de travail actuelle : `work
 
 ## Prochaines étapes bloquantes
 
-1. Obtenir une CI verte sur PR #136 ; corriger toute régression.
+1. CI de la PR #139 verte ; la prochaine validation est la recette Android réelle après déploiement contrôlé du staging.
 2. Intégrer le backend de la PR dans un staging réellement déployé, puis reproduire et vérifier inscription/connexion sur Android.
 3. Vérifier dates, édition et suppression des séances sur Android.
 4. Finaliser les valeurs de rétention logs/sauvegardes, DPA, coordonnées juridiques et politique publique ; garder la page en noindex jusque-là.
