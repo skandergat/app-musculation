@@ -231,30 +231,30 @@ export default function HomeScreen() {
         <Text style={[styles.titreHome, dark && styles.textDark]}>LIFTELY</Text>
         <Text style={[styles.sousTitreHome, dark && styles.mutedDark]}>{t('chooseWorkout')}</Text>
 
-        <Pressable style={({pressed}) => [styles.carte, dark && styles.carteDark, pressed && styles.presse]} onPress={() => ouvrirCategorie('gym')}>
-          <View style={[styles.icone, dark && styles.iconeDark]}>
+        <Pressable style={({pressed}) => [styles.carte, pressed && styles.presse]} onPress={() => ouvrirCategorie('gym')}>
+          <View style={styles.icone}>
             <View style={styles.halteres}>
               <View style={styles.plateGauche}/><View style={styles.barreHalteres}/><View style={styles.plateDroite}/>
             </View>
           </View>
           <View style={styles.texteCarte}>
-            <Text style={[styles.titreCarte, dark && styles.textDark]}>{t('gym')}</Text>
-            <Text style={[styles.descriptionCarte, dark && styles.descriptionCarteDark]}>{t('gymDescription')}</Text>
+            <Text style={styles.titreCarte}>{t('gym')}</Text>
+            <Text style={styles.descriptionCarte}>{t('gymDescription')}</Text>
           </View>
-          <Text style={[styles.chevron, dark && styles.textDark]}>›</Text>
+          <Text style={styles.chevron}>›</Text>
         </Pressable>
 
-        <Pressable style={({pressed}) => [styles.carte, styles.carteCalisthenics, dark && styles.carteCalisthenicsDark, pressed && styles.presse]} onPress={() => ouvrirCategorie('calisthenics')}>
+        <Pressable style={({pressed}) => [styles.carte, styles.carteCalisthenics, pressed && styles.presse]} onPress={() => ouvrirCategorie('calisthenics')}>
           <View style={styles.icone}>
             <View style={styles.barreCalisthenics}/>
             <View style={styles.corpsCalisthenics}/>
             <View style={styles.brasCalisthenics}/>
           </View>
           <View style={styles.texteCarte}>
-            <Text style={[styles.titreCarte, dark && styles.textDark]}>{t('calisthenics')}</Text>
-            <Text style={[styles.descriptionCarte, dark && styles.descriptionCarteDark]}>{t('calisthenicsDescription')}</Text>
+            <Text style={styles.titreCarte}>{t('calisthenics')}</Text>
+            <Text style={styles.descriptionCarte}>{t('calisthenicsDescription')}</Text>
           </View>
-          <Text style={[styles.chevron, dark && styles.textDark]}>›</Text>
+          <Text style={styles.chevron}>›</Text>
         </Pressable>
       </View>
     </SafeAreaView>
@@ -263,20 +263,17 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container:{flex:1,backgroundColor:'#FFFFFF'},
-  containerDark:{backgroundColor:'#050806'},
+  containerDark:{backgroundColor:'#0B0B0D'},
   cardDark:{backgroundColor:'#1C1C1E'},
   textDark:{color:'#FFFFFF'},
   mutedDark:{color:'#A1A1A6'},
   centered:{flex:1,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center',padding:24},
-  contenu:{flex:1,paddingHorizontal:22,paddingTop:30,paddingBottom:24},
-  titreHome:{fontSize:34,fontWeight:'900',letterSpacing:2,color:'#111',marginTop:8},
+  contenu:{flex:1,padding:20},
+  titreHome:{fontSize:32,fontWeight:'700',color:'#111',marginTop:8},
   sousTitreHome:{fontSize:16,color:'#8A8A8E',marginTop:4,marginBottom:24},
-  carte:{minHeight:190,backgroundColor:'#F4F8F1',borderColor:'#DDE9D6',borderWidth:1,borderRadius:26,padding:22,flexDirection:'row',alignItems:'flex-end',marginBottom:16,shadowColor:'#000',shadowOpacity:0.08,shadowRadius:18,shadowOffset:{width:0,height:10},elevation:3},
-  carteDark:{backgroundColor:'#101712',borderColor:'#29372B',shadowOpacity:0.18,elevation:5},
-  carteCalisthenics:{backgroundColor:'#EAF4E2',borderColor:'#D1E4C5'},
-  carteCalisthenicsDark:{backgroundColor:'#172019',borderColor:'#314535'},
-  icone:{width:68,height:68,borderRadius:20,backgroundColor:'#75B83C',justifyContent:'center',alignItems:'center'},
-  iconeDark:{backgroundColor:'#C2F870'},
+  carte:{minHeight:170,backgroundColor:'#111',borderRadius:22,padding:22,flexDirection:'row',alignItems:'flex-end',marginBottom:14},
+  carteCalisthenics:{backgroundColor:'#1A1A1C'},
+  icone:{width:76,height:76,borderRadius:18,backgroundColor:'#2C2C2E',justifyContent:'center',alignItems:'center'},
   halteres:{width:52,height:34,flexDirection:'row',alignItems:'center',justifyContent:'center'},
   plateGauche:{width:10,height:28,borderRadius:3,backgroundColor:'#FFF'},
   barreHalteres:{width:26,height:7,borderRadius:3,backgroundColor:'#FFF'},
@@ -285,10 +282,9 @@ const styles = StyleSheet.create({
   corpsCalisthenics:{width:9,height:30,borderRadius:5,backgroundColor:'#FFF',transform:[{rotate:'18deg'}]},
   brasCalisthenics:{position:'absolute',width:44,height:7,borderRadius:4,backgroundColor:'#FFF',transform:[{rotate:'-28deg'}],marginTop:5},
   texteCarte:{flex:1,marginLeft:16},
-  titreCarte:{color:'#111A10',fontSize:25,fontWeight:'900',letterSpacing:-0.4},
-  descriptionCarte:{color:'#64715F',fontSize:14,lineHeight:20,marginTop:6},
-  descriptionCarteDark:{color:'#B9C5BA'},
-  chevron:{color:'#1B2A17',fontSize:36,fontWeight:'300',marginLeft:12},
+  titreCarte:{color:'#FFF',fontSize:26,fontWeight:'800'},
+  descriptionCarte:{color:'#D1D1D6',fontSize:14,marginTop:4},
+  chevron:{color:'#FFF',fontSize:36,fontWeight:'300',marginLeft:12},
   presse:{opacity:0.75,transform:[{scale:0.99}]},
   entete:{flexDirection:'row',alignItems:'center',paddingHorizontal:16,paddingTop:10,paddingBottom:14},
   boutonRetour:{width:42,height:42,borderRadius:21,backgroundColor:'#FFF',justifyContent:'center',alignItems:'center',marginRight:12},

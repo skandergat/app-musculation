@@ -87,7 +87,7 @@ export default function MotDePasseOublieScreen() {
           </Text>
         ) : null}
         <Pressable
-          style={[styles.button, loading && styles.disabled]}
+          style={[styles.button, dark && styles.buttonDark, loading && styles.disabled]}
           onPress={envoyerLien}
           disabled={loading}
         >
@@ -106,34 +106,37 @@ export default function MotDePasseOublieScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFFFFF' },
-  containerDark: { backgroundColor: '#0B0B0D' },
-  content: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  containerDark: { backgroundColor: '#050806' },
+  content: { flex: 1, justifyContent: 'center', alignSelf: 'center', width: '100%', maxWidth: 480, paddingHorizontal: 28, paddingVertical: 28 },
   back: { marginBottom: 24 },
   link: { color: '#75B83C', fontSize: 16, fontWeight: '600' },
-  title: { color: '#111111', fontSize: 28, fontWeight: '700', marginBottom: 8 },
+  title: { color: '#111111', fontSize: 30, fontWeight: '800', letterSpacing: -0.7, marginBottom: 8 },
   subtitle: { color: '#8A8A8E', fontSize: 15, lineHeight: 22, marginBottom: 24 },
   mutedDark: { color: '#A1A1A6' },
   textDark: { color: '#FFFFFF' },
   input: {
-    height: 52,
+    height: 54,
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E1E9DD',
+    borderRadius: 14,
     paddingHorizontal: 16,
     fontSize: 16,
     color: '#111111',
     marginBottom: 12,
   },
-  inputDark: { backgroundColor: '#1C1C1E', color: '#FFFFFF' },
+  inputDark: { backgroundColor: '#111813', color: '#FFFFFF', borderColor: '#2B3A2D' },
   button: {
-    height: 52,
-    borderRadius: 12,
+    height: 54,
+    borderRadius: 14,
     backgroundColor: '#75B83C',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
   },
+  buttonDark: { backgroundColor: '#C2F870' },
   disabled: { opacity: 0.7 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  buttonText: { color: '#0B1208', fontSize: 16, fontWeight: '800' },
   message: { color: '#C62828', fontSize: 14, lineHeight: 20, marginBottom: 8 },
   messageSuccess: { color: '#237A3B' },
   messageDark: { color: '#FF8A80' },

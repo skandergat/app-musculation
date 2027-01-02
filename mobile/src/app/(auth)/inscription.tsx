@@ -167,6 +167,7 @@ export default function InscriptionScreen() {
         <Pressable
           style={[
             styles.bouton,
+            dark && styles.boutonDark,
             loading && styles.boutonDesactive,
           ]}
           onPress={creerCompte}
@@ -202,14 +203,18 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#FFFFFF',
   },
-  containerDark: { backgroundColor: '#0B0B0D' },
+  containerDark: { backgroundColor: '#050806' },
   textDark: { color: '#FFFFFF' },
   mutedDark: { color: '#A1A1A6' },
-  inputDark: { backgroundColor: '#1C1C1E', color: '#FFFFFF' },
+  inputDark: { backgroundColor: '#111813', color: '#FFFFFF', borderColor: '#2B3A2D' },
   contenu: {
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 24,
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 480,
+    paddingHorizontal: 28,
+    paddingVertical: 28,
   },
   retour: {
     marginBottom: 24,
@@ -220,8 +225,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   titre: {
-    fontSize: 28,
-    fontWeight: '700',
+    fontSize: 30,
+    fontWeight: '800',
+    letterSpacing: -0.7,
     color: '#111111',
     marginBottom: 8,
   },
@@ -232,9 +238,11 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   input: {
-    height: 52,
+    height: 54,
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E1E9DD',
+    borderRadius: 14,
     paddingHorizontal: 16,
     fontSize: 16,
     color: '#111111',
@@ -246,20 +254,21 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   bouton: {
-    height: 52,
-    borderRadius: 12,
+    height: 54,
+    borderRadius: 14,
     backgroundColor: '#75B83C',
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 8,
   },
+  boutonDark: { backgroundColor: '#C2F870' },
   boutonDesactive: {
     opacity: 0.7,
   },
   boutonTexte: {
-    color: '#FFFFFF',
+    color: '#0B1208',
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   connexionContainer: {
     alignItems: 'center',
