@@ -78,7 +78,7 @@ if len(parser.dialogs) != 1 or parser.dialogs[0] != "screen-lightbox":
     fail("The accessible screenshot dialog is missing")
 if "dialog.showModal()" not in source:
     fail("The screenshot lightbox interaction is missing")
-if re.search(r"liftely-screen-(?:login|dashboard|workout)\\.webp", source):
+if any(name in source for name in ("liftely-screen-login.webp", "liftely-screen-dashboard.webp", "liftely-screen-workout.webp")):
     fail("The gallery still references legacy WebP screenshots")
 
 print(f"[OK] {len(parser.images)} image(s) checked")
